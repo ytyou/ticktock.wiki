@@ -58,3 +58,25 @@ Here are some of the more important configurations that you should pay attention
 ### Partition configurations
 * `cluster.servers` A list of servers in the cluster. Each server in the list must have an _ID_ and a host name or IP address. Optionally you can also specify port numbers that are different than the default ones, which are **6181** for TCP Server, and **6182** for HTTP Server. Use JSON list to specify servers. For example: `cluster.servers = [{"id": 0, "address": "172.16.16.100"}, {"id": 1, "address": "172.16.16.101", "tcp_port": 6181, "http_port": 6182}]`
 * `cluster.partitions` A list of partitions in JSON format. Each partition is defined by 2 words; metrics whose name is between these 2 words, alphabetically, belongs to this partition. For example: `cluster.partitions = [{"from": "a", "to": "n", "servers": [0]}, {"from": "n", "to": "{", "servers": [1]}]`. Here, all metrics starting with a-m (not 'n') belongs to the first partition; while metrics starting with n-z belongs to the second partition. A list of server (id) also needs to be specified for each partition.
+
+## Writing Data
+Use [TCollector](https://github.com/OpenTSDB/tcollector/), [collectd](https://collectd.org/)'s _write_tsdb_ plugin, or any other agent that is compatible with OpenTSDB. Remember to change the port number from 4242 to 6181 (or whatever port number you are using).
+
+## Query Data
+List of supported aggregators can be found by querying `/api/aggregators`. Here is the list of (possibly outdated) aggregators that are currently supported.
+* avg
+* count
+* dev
+* max
+* min
+* p50
+* p90
+* p95
+* p98
+* p99
+* p999
+* sum
+
+Note that none of these use interpolation, as in OpenTSDB. And those percentiles are arbitrary; we can support any p###. We plan to make them configurable in the future.
+
+As of now (March 2021), if you do partition by metric names, then you need to create multiple data sources in Grafana, one for each server in the cluster. And when you create dashboards in Grafana, select the correct data source where the metric is located. In the future, you should be able to query any server for any metric, and the server should be able to forward the requests to another server if it does not have the data locally. Coming soon.
