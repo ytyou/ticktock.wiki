@@ -62,7 +62,7 @@ Here are some of the more important configurations that you should pay attention
 ## Writing Data
 Use [TCollector](https://github.com/OpenTSDB/tcollector/), [collectd](https://collectd.org/)'s _write_tsdb_ plugin, or any other agent that is compatible with OpenTSDB. Remember to change the port number from 4242 to 6181 (or whatever port number you are using).
 
-## Query Data
+## Querying Data
 List of supported aggregators can be found by querying `/api/aggregators`. Here is the list of (possibly outdated) aggregators that are currently supported.
 * avg
 * count
