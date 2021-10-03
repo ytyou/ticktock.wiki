@@ -66,6 +66,8 @@ List of supported aggregators can be found by querying `/api/aggregators`. Here 
 * avg
 * count
 * dev
+* first
+* last
 * max
 * min
 * p50
