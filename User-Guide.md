@@ -31,7 +31,7 @@ On Ubuntu 18 and up, run
 ## Running in Docker Container
 For Docker users, you can run it right now (note that the current versions are not production ready):
 
-`$ docker run -d -v ticktock:/var/lib/ticktock --network=host --name ticktock ytyou/ticktock:latest`
+`$ docker run -d --name ticktock -p 6181-6182:6181-6182 -p 6181:6181/udp ytyou/ticktock:latest`
 
 This will automatically download the latest version of TickTock from [Docker Hub](https://hub.docker.com/repository/docker/ytyou/ticktock).
 
