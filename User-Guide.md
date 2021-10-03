@@ -77,6 +77,7 @@ List of supported aggregators can be found by querying `/api/aggregators`. Here 
 * p99
 * p999
 * sum
+* twa (time weighted average, coming soon)
 
 Note that none of these use interpolation, as in OpenTSDB. And those percentiles are arbitrary; we can support any p###. We plan to make them configurable in the future.
 
