@@ -4,7 +4,6 @@ TickTock is an [OpenTSDB](opentsdb.net)-like time series database. It is compati
 # Runtime Requirements
 <pre>$ ldd ticktock
 	linux-vdso.so.1 =>  (0x00007fffdbb67000)
-	/usr/lib64/libSegFault.so (0x00007f6e6dc7e000)
 	libpthread.so.0 => /lib64/libpthread.so.0 (0x00007f6e6da62000)
 	libz.so.1 => /lib64/libz.so.1 (0x00007f6e6d847000)
 	libstdc++.so.6 => /lib64/libstdc++.so.6 (0x00007f6e6d53f000)
