@@ -66,11 +66,13 @@ If all goes well, you can now run TickTock,
 
 Use the option `-d` to run TickTock as daemon.
 
-## 1.5 Verify TickTock running successfully
+## 1.5 Verify TickTock Running Successfully
 
 Make sure TickTock process is running.
 
-    ps -ef | grep ticktock
+    curl -XPOST 'http://<host>:<port>/api/admin?cmd=ping'
+
+If TickTock is healthy, it should response with `pong`.
 
 Write a data point to ticktock.
 
