@@ -1,13 +1,13 @@
-# **Table of contents**
+# **Table of Contents**
 
 # 1. [Introduction](https://github.com/ytyou/ticktock/wiki/Introduction)
 
-# 2. [Quick start with a Docker Demo](https://github.com/ytyou/ticktock/wiki/Docker-Demo)
+# 2. [Quick Start with a Docker Demo](https://github.com/ytyou/ticktock/wiki/Docker-Demo)
 
-# 3. [User guide](https://github.com/ytyou/ticktock/wiki/User-Guide)
+# 3. [User Guide](https://github.com/ytyou/ticktock/wiki/User-Guide)
 
-# 4. [Developer guide](https://github.com/ytyou/ticktock/wiki/Developer-Guide)
+# 4. [Developer Guide](https://github.com/ytyou/ticktock/wiki/Developer-Guide)
 
-# 5. [Performance benchmarks](https://github.com/ytyou/ticktock/wiki/Perf-Benchmarks)
+# 5. [Performance Benchmarks](https://github.com/ytyou/ticktock/wiki/Perf-Benchmarks)
 
 # 6. [Releases](https://github.com/ytyou/ticktock/wiki/Releases)
