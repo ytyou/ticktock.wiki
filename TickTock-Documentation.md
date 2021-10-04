@@ -1,4 +1,4 @@
-**Table of contents**
+# **Table of contents**
 
 # 1. [Introduction](https://github.com/ytyou/ticktock/wiki/Introduction)
 
