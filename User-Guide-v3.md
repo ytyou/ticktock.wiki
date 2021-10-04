@@ -67,6 +67,29 @@ If all goes well, you can now run TickTock,
 Use the option `-d` to run TickTock as daemon.
 
 # 2. Configuration
+
+Use the `-c` command line option to tell TickTock the location of your configuration file.
+The configuration file `conf/tt.conf` containers all the supported configurations, together
+with their default values.
+
+## 2.1 Format of the Configuration File
+
+Each line in the configuration file specifies one configuration, with the format
+
+    <configuration.name> = <value>
+
+Value can be numbers, boolean (true or false), or string. Please do _NOT_ quote strings.
+Sometimes numbers are appended with a unit, e.g. 2s, which means 2 seconds.
+
+## 2.2 List of Supported Configurations
+
+Here's a complete list of supported configurations, with descriptions.
+
+| Configuration Name | Type    | Required | Description                                   | Default |
+| ------------------ | ------- | -------- | --------------------------------------------- | ------- |
+| append.log.dir     | String  | Optional | Directory under which append logs will reside | . (`CWD`) |
+| append.log.enabled | Boolean | Optional | Enable append log                             | False   |
+
 # 3. Writing Data to TickTock
 # 4. Querying Data from TickTock
 # 5. Visualizing Data using Grafana
