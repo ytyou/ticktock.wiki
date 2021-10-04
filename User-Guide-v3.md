@@ -69,4 +69,4 @@ Use the option `-d` to run TickTock as daemon.
 # 2. Configuration
 # 3. Writing Data to TickTock
 # 4. Querying Data from TickTock
-# 5. Visualize Data using Grafana
+# 5. Visualizing Data using Grafana
