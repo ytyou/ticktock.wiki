@@ -1,0 +1,26 @@
+# 1. Installation
+
+The quickest way to get TickTock up and running is to run TickTock inside a Docker container. You can also install TickTock from a binary package (coming soon). Compiling from the source is another option.
+
+## 1.1 Runtime Requirements
+
+To run TickTock, you will need,
+
+> * A Linux system (e.g. Ubuntu, CentOS, etc.). We tested both Ubuntu and CentOS. Other Linux systems are not tested yet.
+> * glibc 2.17 or up
+> * zlib 1.2.11 or up
+
+
+    $ ldd ticktock
+        linux-vdso.so.1 (0x00007ffe701a4000)
+        libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f6ae9b28000)
+        libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f6ae9946000)
+        libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f6ae97f7000)
+        libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f6ae97dc000)
+        libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f6ae97b9000)
+        libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f6ae95c7000)
+        /lib64/ld-linux-x86-64.so.2 (0x00007f6ae9bc9000)
+
+## 1.2 Running TickTock inside Docker Container
+## 1.3 Install TickTock from a Binary Package
+## 1.4 Compile TickTock from Source
