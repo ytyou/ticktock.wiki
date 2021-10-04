@@ -60,6 +60,12 @@ Now clone the source code from GitHub, and build it,
     make all (on CentOS)
     make -f Makefile.ubuntu all (on Ubuntu)
 
+If all goes well, you can now run TickTock,
+
+    bin/tt -c conf/tt.conf [-d]
+
+Use the option `-d` to run TickTock as daemon.
+
 # 2. Configuration
 # 3. Writing Data to TickTock
 # 4. Querying Data from TickTock
