@@ -69,7 +69,7 @@ Use the option `-d` to run TickTock as daemon.
 # 2. Configuration
 
 Use the `-c` command line option to tell TickTock the location of your configuration file.
-The configuration file `conf/tt.conf` containers all the supported configurations, together
+The configuration file `conf/tt.conf` contains all the supported configurations, together
 with their default values.
 
 ## 2.1 Format of the Configuration File
