@@ -1,15 +1,13 @@
-TickTock is an open source Time Series DataBase (TSDB) for DevOps, Internet of Things (IoT), and financial data.
-
 **Table of contents**
 
-# 1. Introduction
+# 1. [Introduction] (https://github.com/ytyou/ticktock/wiki/Introduction)
 
 # 2. [Quick start with a Docker Demo](https://github.com/ytyou/ticktock/wiki/Docker-Demo)
 
-# 3. User guides
+# 3. [User guides](https://github.com/ytyou/ticktock/wiki/User-Guide)
 
-# 4. Developer guides
+# 4. [Developer guides](https://github.com/ytyou/ticktock/wiki/Developer-Guide)
 
-# 5. Performance benchmarks
+# 5. [Performance benchmarks](https://github.com/ytyou/ticktock/wiki/Perf-Benchmarks)
 
-# 6. Misc
+# 6. [Releases](https://github.com/ytyou/ticktock/wiki/Releases)
