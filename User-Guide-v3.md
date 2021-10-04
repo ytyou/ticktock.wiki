@@ -103,10 +103,45 @@ with a unit, e.g. 2s, which means 2 seconds.
 
 Here's a complete list of supported configurations, with descriptions.
 
-| Configuration Name | Type    | Required | Description                                   | Default |
-| ------------------ | ------- | -------- | --------------------------------------------- | ------- |
-| append.log.dir     | String  | Optional | Directory under which append logs will reside | . (`CWD`) |
-| append.log.enabled | Boolean | Optional | Enable append log                             | False   |
+| Configuration Name            | Type      | Required | Description                                   | Default      |
+| ----------------------------- | --------- | -------- | --------------------------------------------- | ------------ |
+| append.log.dir                | String    | Optional | Directory under which append logs will reside | `.` (`CWD`)  |
+| append.log.enabled            | Boolean   | Optional | Enable append log                             | `false`      |
+| append.log.flush.frequency    | Time      | Optional | How often to flush append logs to disk        | `2s` (2 sec) |
+| append.log.rotation.frequency | Time      | Optional | How often to rotate append logs (create new)  | `1h` (2 hour)|
+| append.log.retention.count    | Integer   | Optional | How many append logs to keep                  | `2`          |
+| http.listener.count           | Integer   | Optional | #threads to monitor incoming HTTP requests (connection & requests) | `2` |
+| http.request.format           | String    | Optional | Either `plain` or `json`                      | `plain`      |
+| http.responders.per.listener  | Integer   | Optional | #threads to process requests, per listener    | `2`          |
+| http.server.port              | Integer   | Optional | HTTP Server port number                       | `6182`  \    |
+| log.file                      | File Path | Optional | Where to write logs to                        | `/var/log/ticktock.log` |
+| log.level                     | Enum      | Optional | `TRACE\|DEBUG\|INFO\|WARN\|ERROR\|FATAL`      | `INFO`       |
+| log.retention.count           | Integer   | Optional | How many old log files to keep                | `10`         |
+| log.rotation.size             | Integer   | Optional | When log file reached this size, create new   | `10mb`       |
+| query.executor.queue.size     | Integer   | Optional | Size of queue to store pending query requests | `1024`       |
+| query.executor.thread.count   | Integer   | Optional | #threads to process query requests            | `8`          |
+| tcp.connection.idle.timeout   | Time      | Optional | Duration of inactivity before disconnect      | `10min`      |
+| tcp.listener.count            | Integer   | Optional | #threads to monitor incoming TCP requests (connection & requests) | `2` |
+| tcp.max.epoll.events          | Integer   | Optional | Max number of pending TCP requests to keep before dropping | `128` |
+| tcp.buffer.size               | Bytes     | Optional | Needs to be big enough to hold biggest request | `1mb`       |
+| tcp.responders.per.listener   | Integer   | Optional | #threads to process TCP requests (write requests) | `2`      |
+| tcp.server.port               | Integer   | Optional | TCP Server port number                        | `6181`       |
+| tcp.socket.rcvbuf.size        | Integer   | Optional | Used to set socket SO_RCVBUF option           | none         |
+| tcp.socket.sndbuf.size        | Integer   | Optional | Used to set socket SO_SNDBUF option           | none         |
+| tsdb.archive.threshold        | Time      | Optional | Data and meta-data older than this will be purged out of memory | `1w` (1 week) |
+| tsdb.compact.frequency        | Time      | Optional | How often to check for things to compact?     | `2h`         |
+| tsdb.data.dir                 | Dir Path  | Optional | Where to store TSDB data?                     | `.` (`CWD`)  |
+| tsdb.page.count               | Integer   | Optional | Number of 4KB pages in one data file. This decides size of each data file. | `65536` |
+| tsdb.flush.frequency          | Time      | Optional | How often to flush data to disk?              | `5min`       |
+| tsdb.read_only.threshold      | Time      | Optional | Data (not meta-data) older than this will be purged out of memory | `1h` (1 hour) |
+| tsdb.retention.threshold      | Time      | Optional | Data older than this will be permanently deleted. | none (keep forever) |
+| tsdb.rotation.frequency       | Time      | Optional | How often to create a new data file?          | `1d` (1 day) |
+| tsdb.self_meter.enabled       | Boolean   | Optional | Shall we collect TickTock's own metrics?      | `false`      |
+| tsdb.timestamp.resolution     | Enum      | Optional | `second\|millisecond`                         | `second`     |
+| udp.listener.count            | Integer   | Optional | #threads to monitor UDP requests              | `2`          |
+| udp.batch.size                | Integer   | Optional | Max #msgs in one UDP batch request            | `256`        |
+| udp.server.enabled            | Boolean   | Optional | Shall we start a UDP server?                  | `false`      |
+| udp.server.port               | Integer   | Optional | UDP Server port number                        | `6181`       |
 
 # 3. Writing Data to TickTock
 # 4. Querying Data from TickTock
