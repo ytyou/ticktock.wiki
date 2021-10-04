@@ -151,13 +151,19 @@ Use OpenTSDB's official [TCollector](https://github.com/OpenTSDB/tcollector),
 or [collectd](https://collectd.org/)'s write_tsdb plugin, or any other agent that is compatible with OpenTSDB.
 Remember to change the port number from 4242 to 6181 (or whatever port number you are using).
 
+## 3.1 Using TCollector
+
 To use _TCollector_ to collect metrics, simply download it and run,
 
     git clone https://github.com/OpenTSDB/tcollector.git
     cd tcollector
     ./tcollector start --host <ticktock-host> --port <ticktock-port> (default: 6181)
 
+## 3.2 Using collectd
+
 To use _collectd_, ...
+
+## 3.3 Doing it Yourself
 
 If you are interested in send data to TickTock yourself, the TCP Server inside TickTock accepts
 data in the following format:
