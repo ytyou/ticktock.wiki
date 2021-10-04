@@ -160,4 +160,7 @@ To use _TCollector_ to collect metrics, simply download it and run,
 To use _collectd_, ...
 
 # 4. Querying Data from TickTock
+
+For details, see [OpenTSDB's documentation](http://opentsdb.net/docs/build/html/user_guide/query/index.html).
+
 # 5. Visualizing Data Using Grafana
