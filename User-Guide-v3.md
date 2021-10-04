@@ -113,7 +113,7 @@ Here's a complete list of supported configurations, with descriptions.
 | http.listener.count           | Integer   | Optional | #threads to monitor incoming HTTP requests (connection & requests) | `2` |
 | http.request.format           | String    | Optional | Either `plain` or `json`                      | `plain`      |
 | http.responders.per.listener  | Integer   | Optional | #threads to process requests, per listener    | `2`          |
-| http.server.port              | Integer   | Optional | HTTP Server port number                       | `6182`  \    |
+| http.server.port              | Integer   | Optional | HTTP Server port number                       | `6182`       |
 | log.file                      | File Path | Optional | Where to write logs to                        | `/var/log/ticktock.log` |
 | log.level                     | Enum      | Optional | `TRACE\|DEBUG\|INFO\|WARN\|ERROR\|FATAL`      | `INFO`       |
 | log.retention.count           | Integer   | Optional | How many old log files to keep                | `10`         |
