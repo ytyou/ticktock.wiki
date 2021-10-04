@@ -66,6 +66,21 @@ If all goes well, you can now run TickTock,
 
 Use the option `-d` to run TickTock as daemon.
 
+## 1.5 Verify TickTock running successfully
+
+Make sure TickTock process is running.
+
+    ps -ef | grep ticktock
+
+Write a data point to ticktock.
+
+    curl ....
+
+Read the data point from ticktock
+
+    curl ....
+
+
 # 2. Configuration
 
 Use the `-c` command line option to tell TickTock the location of your configuration file.
