@@ -159,6 +159,21 @@ To use _TCollector_ to collect metrics, simply download it and run,
 
 To use _collectd_, ...
 
+If you are interested in send data to TickTock yourself, the TCP Server inside TickTock accepts
+data in the following format:
+
+    <metric-name> <timestamp> <value> <tag1>=<val1> <tag2>=<val2> ...
+
+Where `<timestamp>` is Unix timestamp (number of seconds/milliseconds since Epoch), and `<value>`
+can be either integer or floating point number. Supported floating point number formats include,
+
+* Decimal floating point numbers, e.g. `+1.23`, `-0.45`, `15e16`
+* Hexdecimal floating point numbers, e.g. `0x12`, `-0x1afp-2`
+
+Do not put quotes anywhere. Tag names and values cannot contain spaces.
+
+Metric names, tag names and values all has to be ASCII encoded. TickTock does not support unicode, yet.
+
 # 4. Querying Data from TickTock
 
 For details, see [OpenTSDB's documentation](http://opentsdb.net/docs/build/html/user_guide/query/index.html).
