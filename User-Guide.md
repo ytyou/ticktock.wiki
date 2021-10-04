@@ -58,6 +58,12 @@ Here are some of the more important configurations that you should pay attention
 * `cluster.servers` A list of servers in the cluster. Each server in the list must have an _ID_ and a host name or IP address. Optionally you can also specify port numbers that are different than the default ones, which are **6181** for TCP Server, and **6182** for HTTP Server. Use JSON list to specify servers. For example: `cluster.servers = [{"id": 0, "address": "172.16.16.100"}, {"id": 1, "address": "172.16.16.101", "tcp_port": 6181, "http_port": 6182}]`
 * `cluster.partitions` A list of partitions in JSON format. Each partition is defined by 2 words; metrics whose name is between these 2 words, alphabetically, belongs to this partition. For example: `cluster.partitions = [{"from": "a", "to": "n", "servers": [0]}, {"from": "n", "to": "{", "servers": [1]}]`. Here, all metrics starting with a-m (not 'n') belongs to the first partition; while metrics starting with n-z belongs to the second partition. A list of server (id) also needs to be specified for each partition.
 
+| Configuration Name | Type    | Required | Description                                   | Default |
+| ------------------ | ------- | -------- | --------------------------------------------- | ------- |
+| append.log.dir     | String  | Optional | Directory under which append logs will reside | . (CWD) |
+| append.log.enabled | Boolean | Optional | Enable append log                             | False   |
+
+
 ## 4.3 Writing Data
 Use [TCollector](https://github.com/OpenTSDB/tcollector/), [collectd](https://collectd.org/)'s _write_tsdb_ plugin, or any other agent that is compatible with OpenTSDB. Remember to change the port number from 4242 to 6181 (or whatever port number you are using).
 
