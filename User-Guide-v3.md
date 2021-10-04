@@ -146,5 +146,14 @@ Here's a complete list of supported configurations, with descriptions.
 | udp.server.port               | Integer   | Optional | UDP Server port number                        | `6181`       |
 
 # 3. Writing Data to TickTock
+
+Use OpenTSDB's official TCollector, or collectd's write_tsdb plugin, or any other agent that is compatible with OpenTSDB. Remember to change the port number from 4242 to 6181 (or whatever port number you are using).
+
+To use TCollector to collect metrics, simply download it and run,
+
+    git clone https://github.com/OpenTSDB/tcollector.git
+    cd tcollector
+    ./tcollector start --host <ticktock-host> --port <ticktock-port> (default: 6181)
+
 # 4. Querying Data from TickTock
 # 5. Visualizing Data using Grafana
