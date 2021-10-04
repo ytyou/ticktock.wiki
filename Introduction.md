@@ -1,5 +1,7 @@
 TickTock is an open source Time Series DataBase (TSDB) for DevOps, Internet of Things (IoT), and financial data. Based on many years of unsatisfied experience with TSDBs, we set our **design goals** of TickTock as:
 
+## Design Goals
+
 * **Low resource requirement:**
   - It can run even with very low resources.
 * **High performance:** 
