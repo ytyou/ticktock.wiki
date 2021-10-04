@@ -34,3 +34,5 @@ before running it.
 
 ## 1.3 Install TickTock from a Binary Package (coming soon)
 ## 1.4 Compile TickTock from Source
+
+# 2. Configuration
