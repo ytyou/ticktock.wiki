@@ -4,7 +4,7 @@ TickTock is an open source Time Series DataBase (TSDB) for DevOps, Internet of T
 
 # 1. Introduction
 
-# 2. Quick start with a Docker Demo
+# 2. [Quick start with a Docker Demo](https://github.com/ytyou/ticktock/wiki/Docker-Demo)
 
 # 3. User guides
 
