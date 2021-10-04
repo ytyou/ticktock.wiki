@@ -164,3 +164,17 @@ To use _collectd_, ...
 For details, see [OpenTSDB's documentation](http://opentsdb.net/docs/build/html/user_guide/query/index.html).
 
 # 5. Visualizing Data Using Grafana
+
+If you are a Docker user, you can see a demo setup of Grafana consuming data from TickTock by,
+
+    docker run -d --name ticktock -p 3000:3000 -p 6181-6182:6181-6182 ytyou/ticktock:latest-grafana
+
+After the container starts, point your browser to your docker host at port 3000 to see the demo.
+When prompted, use the initial username/password of `admin/admin` to login. Click on the pre-built
+dashboard `TickTock Demo`. Inside the docker container we have,
+
+> * Latest version of TickTock
+> * Grafana version 8.1.5
+> * OpenTSDB's TCollector (as of Oct, 2021)
+
+The TCollector collects metrics of the Linux host running inside the container, and send them to TickTock.
