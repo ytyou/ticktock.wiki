@@ -25,7 +25,7 @@ Here's the list of shared object dependencies, from `ldd`.
 ## 1.2 Running TickTock inside Docker Container
 
 You need to install Docker Engine first (see [instructions](https://docs.docker.com/engine/install/)).
-You can run Docker Engine on any platform. Once Docker Engine is installed, simply run
+You can run Docker Engine on any platform that supports it. Once Docker Engine is installed, simply run
 
     docker run -d --name ticktock -p 6181-6182:6181-6182 -p 6181:6181/udp ytyou/ticktock:latest
 
