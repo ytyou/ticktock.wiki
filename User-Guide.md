@@ -145,6 +145,8 @@ Here's a complete list of supported configurations, with descriptions.
 | udp.server.enabled            | Boolean   | Optional | Shall we start a UDP server?                  | `false`      |
 | udp.server.port               | Integer   | Optional | UDP Server port number                        | `6181`       |
 
+## 2.3 Performance Tuning
+
 For maximum performance, the total number of requests processing threads should be the same as,
 or slightly above, the number of cores of the host. For example, if the host has 8 cores, then
 `tcp.listener.count = 2` and `tcp.responders.per.listener = 4`.
