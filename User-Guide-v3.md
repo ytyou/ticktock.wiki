@@ -10,6 +10,7 @@ To run TickTock, you will need,
 > * glibc 2.17 or up
 > * zlib 1.2.11 or up
 
+Here's the list of shared object dependencies, from `ldd`.
 
     $ ldd ticktock
         linux-vdso.so.1 (0x00007ffe701a4000)
