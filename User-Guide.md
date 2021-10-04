@@ -164,8 +164,8 @@ data in the following format:
 
     <metric-name> <timestamp> <value> <tag1>=<val1> <tag2>=<val2> ...
 
-Where `<timestamp>` is Unix timestamp (number of seconds/milliseconds since Epoch), and `<value>`
-can be either integer or floating point number. Supported floating point number formats include,
+One data point per line, where `<timestamp>` is Unix timestamp (number of seconds/milliseconds since Epoch),
+and `<value>` can be either integer or floating point number. Supported floating point number formats include,
 
 * Decimal floating point numbers, e.g. `88`, `+1.23`, `-0.45`, `15e16`
 * Hexdecimal floating point numbers, e.g. `0x12`, `-0x1afp-2`
