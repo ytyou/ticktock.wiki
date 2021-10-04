@@ -80,8 +80,9 @@ Each line in the configuration file specifies one configuration, with the format
 
     <configuration.name> = <value>
 
-Value can be numbers, boolean (true or false), or string. Please do _NOT_ quote strings.
-Sometimes numbers are appended with a unit, e.g. 2s, which means 2 seconds.
+Value can be numbers, boolean (true or false), or string. Please do _NOT_ quote strings,
+or any other type of values, even when they contain spaces. Sometimes numbers are appended
+with a unit, e.g. 2s, which means 2 seconds.
 
 ## 2.2 List of Supported Configurations
 
