@@ -1,6 +1,6 @@
 **Table of contents**
 
-# 1. [Introduction] (https://github.com/ytyou/ticktock/wiki/Introduction)
+# 1. [Introduction](https://github.com/ytyou/ticktock/wiki/Introduction)
 
 # 2. [Quick start with a Docker Demo](https://github.com/ytyou/ticktock/wiki/Docker-Demo)
 
