@@ -167,7 +167,7 @@ data in the following format:
 Where `<timestamp>` is Unix timestamp (number of seconds/milliseconds since Epoch), and `<value>`
 can be either integer or floating point number. Supported floating point number formats include,
 
-* Decimal floating point numbers, e.g. `+1.23`, `-0.45`, `15e16`
+* Decimal floating point numbers, e.g. `88`, `+1.23`, `-0.45`, `15e16`
 * Hexdecimal floating point numbers, e.g. `0x12`, `-0x1afp-2`
 
 Do not put quotes anywhere. Tag names and values cannot contain spaces.
