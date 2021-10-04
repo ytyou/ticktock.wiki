@@ -88,5 +88,3 @@ List of supported aggregators can be found by querying `/api/aggregators`. Here 
 Note that none of these use interpolation, as in OpenTSDB. And those percentiles are arbitrary; we can support any p###. We plan to make them configurable in the future.
 
 As of now (March 2021), if you do partition by metric names, then you need to create multiple data sources in Grafana, one for each server in the cluster. And when you create dashboards in Grafana, select the correct data source where the metric is located. In the future, you should be able to query any server for any metric, and the server should be able to forward the requests to another server if it does not have the data locally. Coming soon.
-
-# 5. Benchmark
