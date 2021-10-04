@@ -36,3 +36,6 @@ before running it.
 ## 1.4 Compile TickTock from Source
 
 # 2. Configuration
+# 3. Writing Data to TickTock
+# 4. Querying Data from TickTock
+# 5. Visualize Data using Grafana
