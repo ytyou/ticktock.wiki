@@ -35,6 +35,31 @@ before running it.
 ## 1.3 Install TickTock from a Binary Package (coming soon)
 ## 1.4 Compile TickTock from Source
 
+You will need
+
+> * A Linux system (Ubuntu or CentOS)
+> * Git
+> * Make
+> * GCC
+> * Zlib 1.2.11 or later
+
+On Ubuntu, install these tools with
+
+    apt install git zlib1g-dev
+    apt install build-essential
+
+On CentOS, do this
+
+    yum install git zlib-devel
+    yum groupinstall "Development Tools"
+
+Now clone the source code from GitHub, and build it,
+
+    git clone https://github.com/ytyou/ticktock.git
+    cd ticktock
+    make all (on CentOS)
+    make -f Makefile.ubuntu all (on Ubuntu)
+
 # 2. Configuration
 # 3. Writing Data to TickTock
 # 4. Querying Data from TickTock
