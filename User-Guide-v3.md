@@ -23,5 +23,14 @@ Here's the list of shared object dependencies, from `ldd`.
         /lib64/ld-linux-x86-64.so.2 (0x00007f6ae9bc9000)
 
 ## 1.2 Running TickTock inside Docker Container
-## 1.3 Install TickTock from a Binary Package
+
+You need to install Docker Engine first (see [instructions](https://docs.docker.com/engine/install/)).
+You can run Docker Engine on any platform. Once Docker Engine is installed, simply run
+
+    docker run -d --name ticktock -p 6181-6182:6181-6182 -p 6181:6181/udp ytyou/ticktock:latest
+
+The first time you run this command, it will pull down the official TickTock image from Docker Hub
+before running it.
+
+## 1.3 Install TickTock from a Binary Package (coming soon)
 ## 1.4 Compile TickTock from Source
