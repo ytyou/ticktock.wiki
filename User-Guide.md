@@ -70,18 +70,17 @@ Use the option `-d` to run TickTock as daemon.
 
 Make sure TickTock process is running.
 
-    curl -XPOST 'http://<host>:<port>/api/admin?cmd=ping'
+    curl -XPOST 'http://<host>:6182/api/admin?cmd=ping'
 
 If TickTock is healthy, it should response with `pong`.
 
 Write a data point to ticktock.
 
-    curl ....
+    curl -v -XPOST 'http://localhost:6182/api/put' -d 'put testM1 1633412175 123 host=foo'
 
 Read the data point from ticktock
 
-    curl ....
-
+    curl -v 'http://localhost:6182/api/query?start=1600000000&m=avg:testM1'
 
 # 2. Configuration
 
