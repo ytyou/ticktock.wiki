@@ -151,6 +151,13 @@ For maximum performance, the total number of requests processing threads should 
 or slightly above, the number of cores of the host. For example, if the host has 8 cores, then
 `tcp.listener.count = 2` and `tcp.responders.per.listener = 4`.
 
+If, for some reason, TickTock was terminated abnormally, you will lose the last few minutes of
+data that can only be restored if you have append log enabled. Exactly how much data will be
+lost depends on the `tsdb.flush.frequency` setting, which has a default value of 5 minutes.
+A smaller value here will mean less data will be lost in the event of abnormal termination,
+but at a cost. Our experiment shows that anything less than 1 minute will have a significant
+impact on performance.
+
 # 3. Writing Data to TickTock
 
 Use OpenTSDB's official [TCollector](https://github.com/OpenTSDB/tcollector),
