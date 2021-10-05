@@ -187,8 +187,8 @@ One data point per line (ended with `\n`), where `<timestamp>` is Unix timestamp
 (number of seconds/milliseconds since Epoch), and `<value>` can be either integer or
 floating point number. Supported floating point number formats include,
 
-* Decimal floating point numbers, e.g. `88`, `+1.23`, `-0.45`, `15e16`
-* Hexdecimal floating point numbers, e.g. `0x12`, `-0x1afp-2`
+> * Decimal floating point numbers, e.g. `88`, `+1.23`, `-0.45`, `15e16`
+> * Hexdecimal floating point numbers, e.g. `0x12`, `-0x1afp-2`
 
 Do **not** put quotes anywhere, even around metric names, tag names, or tag values.
 Metric name, tag names, and tag values all cannot contain spaces.
