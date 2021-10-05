@@ -134,7 +134,7 @@ Here's a complete list of supported configurations, with descriptions.
 | tsdb.compact.frequency        | Time      | Optional | How often to check for things to compact?     | `2h`         |
 | tsdb.data.dir                 | Dir Path  | Optional | Where to store TSDB data?                     | `.` (`CWD`)  |
 | tsdb.page.count               | Integer   | Optional | Number of 4KB pages in one data file. This decides size of each data file. | `65536` |
-| tsdb.flush.frequency          | Time      | Optional | How often to flush data to disk?              | `5min`       |
+| tsdb.flush.frequency          | Time      | Optional | How often to flush data to disk? This determines how much data will be lost in the event of abnormal termination. | `5min`       |
 | tsdb.read_only.threshold      | Time      | Optional | Data (not meta-data) older than this will be purged out of memory | `1h` (1 hour) |
 | tsdb.retention.threshold      | Time      | Optional | Data older than this will be permanently deleted. | none (keep forever) |
 | tsdb.rotation.frequency       | Time      | Optional | How often to create a new data file?          | `1d` (1 day) |
