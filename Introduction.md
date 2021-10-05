@@ -11,7 +11,7 @@ TickTock is an open source Time Series DataBase (TSDB) for DevOps, Internet of T
 * **Replication and Scalability supports:**
   - TickTock provides replication and partition features in its open source versions.
 * **Compatible with OpenTSDB APIs:** 
-  - OpenTSDB is one of the most widely used TSDBs. TickTock includes storing and querying APIs compatible with [OpenTSDB](http://opentsdb.net). You can use OpenTSDB's [TCollector](https://github.com/OpenTSDB/tcollector) to collect data and use [Grafana](https://grafana.com) to visualize data.
+  - OpenTSDB is one of the most widely used TSDBs. TickTock reuses some of storing and querying APIs in [OpenTSDB](http://opentsdb.net). At the least, you can use OpenTSDB's [TCollector](https://github.com/OpenTSDB/tcollector) to collect data and use [Grafana](https://grafana.com) to visualize data.
 
 ## Highlights
 
