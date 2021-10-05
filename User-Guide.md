@@ -53,12 +53,12 @@ On CentOS, do this
     yum install git zlib-devel
     yum groupinstall "Development Tools"
 
-Now clone the source code from GitHub, and build it,
+Now clone the source code from GitHub, and build it using either `Makefile.ubuntu`
+or `Makefile.centos`, depending on your platform,
 
     git clone https://github.com/ytyou/ticktock.git
     cd ticktock
-    make all (on CentOS)
-    make -f Makefile.ubuntu all (on Ubuntu)
+    make -f Makefile.<os> all
 
 If all goes well, you can now run TickTock,
 
