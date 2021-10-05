@@ -80,13 +80,13 @@ Write a data point (metric=testM1, timestamp=1633412175, value=123, tag: host=fo
 
     curl -v -XPOST 'http://localhost:6182/api/put' -d 'put testM1 1633412175 123 host=foo'
 
-   ![Example: write a data point](https://github.com/ytyou/ticktock/blob/main/docs/images/dockerWriteData.jpg)
+   ![Example: write a data point](https://github.com/ytyou/ticktock/blob/main/docs/images/DockerWriteData.jpg)
 
 Read the data point from ticktock
 
     curl -v 'http://localhost:6182/api/query?start=1600000000&m=avg:testM1'
 
-   ![Example: query the data point](https://github.com/ytyou/ticktock/blob/main/docs/images/dockerQueryData.jpg)
+   ![Example: query the data point](https://github.com/ytyou/ticktock/blob/main/docs/images/DockerQueryData.jpg)
 
 # 2. Configuration
 
@@ -200,13 +200,13 @@ Metric name, tag names, and tag values all cannot contain spaces.
 
 Metric names, tag names, and tag values all has to be ASCII encoded. TickTock does not support unicode, yet.
 
-   ![Example: write a data point](https://github.com/ytyou/ticktock/blob/main/docs/images/dockerWriteData.jpg)
+   ![Example: write a data point](https://github.com/ytyou/ticktock/blob/main/docs/images/DockerWriteData.jpg)
 
 # 4. Querying Data from TickTock
 
 For details, see [OpenTSDB's documentation](http://opentsdb.net/docs/build/html/user_guide/query/index.html). Example:
 
-   ![Example: query data](https://github.com/ytyou/ticktock/blob/main/docs/images/dockerQueryData.jpg)
+   ![Example: query data](https://github.com/ytyou/ticktock/blob/main/docs/images/DockerQueryData.jpg)
 
 # 5. Visualizing Data Using Grafana
 
