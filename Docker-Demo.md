@@ -1,7 +1,7 @@
 We prepare a TickTock Demo in a docker image. With a single command to launch the docker, there will be a fully functional demo in the docker,
 - A TickTock TSDB; 
 - A Tcollector collecting OS metrics of the docker and sending to TickTock; 
-- A Grafana providing metric dashboard to visualize the metrics.
+- A Grafana providing metric dashboards to visualize the metrics.
 
 ## To run TickTock Demo:
 
@@ -11,6 +11,12 @@ We prepare a TickTock Demo in a docker image. With a single command to launch th
        docker run -d --name ticktock -p 3000:3000 -p 6181-6182:6181-6182 -p 6181:6181/udp ytyou/ticktock:latest-grafana
     
    ![Docker command execution example](https://github.com/ytyou/ticktock/blob/main/docs/images/dockerDemoCmd.jpg)
+
+   **You can login to the docker as a root, and view processes running there.**
+       
+       docker exec -u 0 -it <containerId> /bin/bash
+
+   ![Docker Demo: Login container as root](https://github.com/ytyou/ticktock/blob/main/docs/images/dockerDemoRootLogin.jpg)
     
 ### 3. To see the pre-built dashboard, point your browser to your docker host at port 3000 (e.g. http://localhost:3000).
    The initial username/password is admin/admin. 
