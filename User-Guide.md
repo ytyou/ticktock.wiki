@@ -204,7 +204,9 @@ Metric names, tag names, and tag values all has to be ASCII encoded. TickTock do
 
 # 4. Querying Data from TickTock
 
-For details, see [OpenTSDB's documentation](http://opentsdb.net/docs/build/html/user_guide/query/index.html). Example:
+For details, see [OpenTSDB's documentation](http://opentsdb.net/docs/build/html/user_guide/query/index.html).
+Currently we do not support functions and expressions in query. We hope to add those supports in the future.
+Example:
 
    ![Example: query data](https://github.com/ytyou/ticktock/blob/main/docs/images/DockerQueryData.jpg)
 
