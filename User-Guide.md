@@ -43,10 +43,10 @@ You will need
 > * GCC
 > * Zlib 1.2.11 or later
 
-On Ubuntu, install these tools with
-
-    apt install git zlib1g-dev
-    apt install build-essential
+On Ubuntu (latest version tested: Ubuntu 20.04.3 LTS), install these tools with
+    apt update
+    apt install -y git zlib1g-dev
+    apt install -y build-essential
 
 On CentOS, do this
 
