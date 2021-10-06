@@ -69,7 +69,15 @@ Use the option `-d` to run TickTock as daemon.
 
 ## 1.5 Verify TickTock Running Successfully
 
-Make sure TickTock process is running.
+### 1.5.1 You may need to install 'curl' if you haven't.
+For ubuntu:
+
+    apt install -y curl
+For centos:
+
+    yum install -y curl
+
+### 1.5.2 Make sure TickTock process is running.
 
     curl -XPOST 'http://<host>:6182/api/admin?cmd=ping'
 
@@ -77,13 +85,13 @@ If TickTock is healthy, it should response with `pong`.
 
    ![Docker Ping](https://github.com/ytyou/ticktock/blob/main/docs/images/dockerPing.jpg)
 
-Write a data point (metric=testM1, timestamp=1633412175, value=123, tag: host=foo) to ticktock.
+### 1.5.3 Write a data point (metric=testM1, timestamp=1633412175, value=123, tag: host=foo) to ticktock.
 
     curl -v -XPOST 'http://localhost:6182/api/put' -d 'put testM1 1633412175 123 host=foo'
 
    ![Example: write a data point](https://github.com/ytyou/ticktock/blob/main/docs/images/DockerWriteData.jpg)
 
-Read the data point from ticktock
+### 1.5.4 Read the data point from ticktock
 
     curl -v 'http://localhost:6182/api/query?start=1600000000&m=avg:testM1'
 
