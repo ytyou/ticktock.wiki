@@ -89,6 +89,13 @@ Read the data point from ticktock
 
    ![Example: query the data point](https://github.com/ytyou/ticktock/blob/main/docs/images/DockerQueryData.jpg)
 
+or:
+ 
+    curl -v -g 'http://localhost:6182/api/query?start=1600000000&m=avg:testM1{host=foo}'
+
+Note **the additional option "-g"** is to encode '{' and '}' in curl.
+
+
 # 2. Configuration
 
 Use the `-c` command line option to tell TickTock the location of your configuration file.
