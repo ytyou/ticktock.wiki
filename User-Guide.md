@@ -222,7 +222,8 @@ Currently we do not support functions and expressions in query. We hope to add t
 
 To use Grafana to consume TickTock data, treat TickTock as if it is OpenTSDB. When creating data source in
 Grafana, select the type `OpenTSDB`, and specify the URL to point to the HTTP Server port (default 6182).
-An example URL would be: `http://localhost:6182`.
+An example URL would be: `http://localhost:6182`. Note that we are currently compatible with OpenTSDB 2.2,
+as far as Grafana is concerned.
 
 Once the data source is created, you can proceed to create your favorite dashboard using the data source.
 If you are a Docker user, you can check out our demo container (refer to our front page for details).
