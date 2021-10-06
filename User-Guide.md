@@ -79,7 +79,7 @@ For centos:
 
 ### 1.5.2 Make sure TickTock process is running.
 
-    curl -XPOST 'http://<host>:6182/api/admin?cmd=ping'
+    curl -XPOST 'http://localhost:6182/api/admin?cmd=ping'
 
 If TickTock is healthy, it should response with `pong`.
 
