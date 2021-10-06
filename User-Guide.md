@@ -49,10 +49,10 @@ On Ubuntu (latest version tested: Ubuntu 20.04.3 LTS), install these tools with
     apt install -y git zlib1g-dev
     apt install -y build-essential
 
-On CentOS, do this
+On CentOS (latest version tested: 8), do this
 
-    yum install git zlib-devel
-    yum groupinstall "Development Tools"
+    yum install -y git zlib-devel
+    yum groupinstall -y "Development Tools"
 
 Now clone the source code from GitHub, and build it using either `Makefile.ubuntu`
 or `Makefile.centos`, depending on your platform,
