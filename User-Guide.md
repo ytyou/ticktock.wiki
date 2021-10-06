@@ -218,6 +218,8 @@ Metric names, tag names, and tag values all has to be ASCII encoded. TickTock do
 
 **Example:**
 
+    curl -v -XPOST 'http://localhost:6182/api/put' -d 'put testM1 1633412175 123 host=foo'
+
    ![Example: write a data point](https://github.com/ytyou/ticktock/blob/main/docs/images/DockerWriteData.jpg)
 
 **Note:**
@@ -242,6 +244,8 @@ Currently we do not support functions and expressions in query. We hope to add t
 ## 4.1 Querying TickTock on Command Line
 
 Example:
+
+    curl -v 'http://localhost:6182/api/query?start=1600000000&m=avg:testM1'
 
    ![Example: query data](https://github.com/ytyou/ticktock/blob/main/docs/images/DockerQueryData.jpg)
 
