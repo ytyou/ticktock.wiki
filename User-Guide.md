@@ -216,15 +216,19 @@ Metric name, tag names, and tag values all cannot contain spaces.
 
 Metric names, tag names, and tag values all has to be ASCII encoded. TickTock does not support unicode, yet.
 
+**Example:**
+
    ![Example: write a data point](https://github.com/ytyou/ticktock/blob/main/docs/images/DockerWriteData.jpg)
 
 **Note:**
-> * The Data point will be stored in data files located in a data directory specified as `tsdb.data.dir` (default: /tmp) in config/tt.conf. 
+> * The Data point will be stored in data files located in a data directory specified as `tsdb.data.dir` (default: /tmp) in conf/tt.conf. 
 > * There is a data file (1633392000.1633478400.0) and a metadata file (1633392000.1633478400.meta) in /tmp for the date of the written data point at 1633412175. Each file has a prefix as <fromSecond>.<toSecond>, where:
+> > * _fromSecond: the first second of a day_
+> > * _toSecond: the first second of the next day_
 
-> 'fromSecond: the first second of a day' 
-> 'toSecond: the first second of the next day'
-> * There may be more than 1 data file for a day if there are more data points than a data file size. They will be postfixed as ".1", ".2", etc. The data file size is determined by `tsdb.page.count` (each page 4kB) in config/tt.conf. There will be only meta file for a day no matter how may data files in a day.
+   ![Example: Data and metadata files](https://github.com/ytyou/ticktock/blob/main/docs/images/config/dataFile.jpg)
+
+> * There may be more than 1 data file for a day if there are more data points than a data file size. They will be postfixed as ".1", ".2", etc. The data file size is determined by `tsdb.page.count` (each page 4kB) in conf/tt.conf. There will be only meta file for a day no matter how may data files in a day.
 > * You can specify the granularity you want to start a new meta file as `tsdb.rotation.frequency` (default: 1d). 
 
 # 4. Querying Data from TickTock
