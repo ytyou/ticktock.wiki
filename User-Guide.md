@@ -204,8 +204,23 @@ Metric names, tag names, and tag values all has to be ASCII encoded. TickTock do
 
 # 4. Querying Data from TickTock
 
-For details, see [OpenTSDB's documentation](http://opentsdb.net/docs/build/html/user_guide/query/index.html).
+We try to use the same query syntax as that of OpenTSDB as much as possible, although we do not support all
+the syntax that OpenTSDB support. Even so, as reference, you can check out
+[OpenTSDB's documentation](http://opentsdb.net/docs/build/html/user_guide/query/index.html).
+
 Currently we do not support functions and expressions in query. We hope to add those supports in the future.
+
+## 4.1 Querying TickTock via Grafana
+
+To use Grafana to consume TickTock data, treat TickTock as if it is OpenTSDB. When creating data source in
+Grafana, select the type `OpenTSDB`, and specify the URL to point to the HTTP Server port (default 6182).
+An example URL would be: `http://localhost:6182`.
+
+Once the data source is created, you can proceed to create your favorite dashboard using the data source.
+If you are a Docker user, you can check out our demo container (refer to our front page for details).
+
+## 4.2 Querying TickTock on Command Line
+
 Example:
 
    ![Example: query data](https://github.com/ytyou/ticktock/blob/main/docs/images/DockerQueryData.jpg)
