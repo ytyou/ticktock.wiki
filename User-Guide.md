@@ -85,7 +85,7 @@ If TickTock is healthy, it should response with `pong`.
 
    ![Docker Ping](https://github.com/ytyou/ticktock/blob/main/docs/images/dockerPing.jpg)
 
-### 1.5.3 Write a data point (metric=testM1, timestamp=1633412175, value=123, tag: host=foo) to ticktock.
+### 1.5.3 Write a data point to ticktock.
 
     curl -v -XPOST 'http://localhost:6182/api/put' -d 'put testM1 1633412175 123 host=foo'
 
@@ -218,6 +218,15 @@ Metric names, tag names, and tag values all has to be ASCII encoded. TickTock do
 
    ![Example: write a data point](https://github.com/ytyou/ticktock/blob/main/docs/images/DockerWriteData.jpg)
 
+**Note:**
+> * The Data point will be stored in data files located in a data directory specified as `tsdb.data.dir` (default: /tmp) in config/tt.conf. 
+> * There is a data file (1633392000.1633478400.0) and a metadata file (1633392000.1633478400.meta) in /tmp for the date of the written data point at 1633412175. Each file has a prefix as <fromSecond>.<toSecond>, where:
+
+> 'fromSecond: the first second of a day' 
+> 'toSecond: the first second of the next day'
+> * There may be more than 1 data file for a day if there are more data points than a data file size. They will be postfixed as ".1", ".2", etc. The data file size is determined by `tsdb.page.count` (each page 4kB) in config/tt.conf. There will be only meta file for a day no matter how may data files in a day.
+> * You can specify the granularity you want to start a new meta file as `tsdb.rotation.frequency` (default: 1d). 
+
 # 4. Querying Data from TickTock
 
 We try to use the same query syntax as that of OpenTSDB as much as possible, although we do not support all
@@ -226,17 +235,7 @@ the syntax that OpenTSDB support. Even so, as reference, you can check out
 
 Currently we do not support functions and expressions in query. We hope to add those supports in the future.
 
-## 4.1 Querying TickTock via Grafana
-
-To use Grafana to consume TickTock data, treat TickTock as if it is OpenTSDB. When creating data source in
-Grafana, select the type `OpenTSDB`, and specify the URL to point to the HTTP Server port (default 6182).
-An example URL would be: `http://localhost:6182`. Note that we are currently compatible with OpenTSDB 2.2,
-as far as Grafana is concerned.
-
-Once the data source is created, you can proceed to create your favorite dashboard using the data source.
-If you are a Docker user, you can check out our demo container (refer to our front page for details).
-
-## 4.2 Querying TickTock on Command Line
+## 4.1 Querying TickTock on Command Line
 
 Example:
 
@@ -244,16 +243,11 @@ Example:
 
 # 5. Visualizing Data Using Grafana
 
-If you are a Docker user, you can see a demo setup of Grafana consuming data from TickTock by,
+To use Grafana to consume TickTock data, treat TickTock as if it is OpenTSDB. When creating data source in
+Grafana, select the type `OpenTSDB`, and specify the URL to point to the HTTP Server port (default 6182).
+An example URL would be: `http://localhost:6182`. Note that we are currently compatible with OpenTSDB 2.2,
+as far as Grafana is concerned.
 
-    docker run -d --name ticktock -p 3000:3000 -p 6181-6182:6181-6182 ytyou/ticktock:latest-grafana
+Once the data source is created, you can proceed to create your favorite dashboard using the data source.
 
-After the container starts, point your browser to your docker host at port 3000 to see the demo.
-When prompted, use the initial username/password of `admin/admin` to login. Click on the pre-built
-dashboard `TickTock Demo`. Inside the docker container we have,
-
-> * Latest version of TickTock
-> * Grafana version 8.1.5
-> * OpenTSDB's TCollector (as of Oct, 2021)
-
-The TCollector collects metrics of the Linux host running inside the container, and send them to TickTock.
+If you are a Docker user, you can check out our demo container (refer to our front page for details).
