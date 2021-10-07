@@ -46,3 +46,4 @@ you will need to change the DB_SWITCH and PORT accordingly.
     ./benchmark.sh
 
 ## 1.2. Benchmark Results
+## 1.3. Reference
