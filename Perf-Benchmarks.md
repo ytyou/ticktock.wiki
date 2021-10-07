@@ -25,7 +25,7 @@ Next, make preparations to run the benchmark. Edit the file
 as follows,
 
     DB_SWITCH=OpenTSDB
-    HOST=<your-docker-host>
+    HOST=http://<your-docker-host>
     PORT=6182
     IS_DELETE_DATA=false
     INSERT_DATATYPE_PROPORTION=0:1:1:1:1:0
