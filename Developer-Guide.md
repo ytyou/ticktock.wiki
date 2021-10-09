@@ -12,7 +12,7 @@ To get on to the Docker container, run,
 
     docker exec -it tt-dev /bin/bash
 
-## 1.2 Build from Source
+## 1.2. Build from Source
 
 Once you are inside the Docker container, you can find the TickTock source code under
 
@@ -23,6 +23,8 @@ The code may not be up-to-date. To get the latest code, and build it, do
     cd /home/ticktock/src/ticktock
     git pull
     make all
+
+## 1.3. Running Tests
 
 To run unit tests,
 
