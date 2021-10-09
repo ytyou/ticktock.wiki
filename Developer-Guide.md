@@ -1,0 +1,43 @@
+# 1. Quick Start
+
+## 1.1. Setup the Development Environment
+
+The quickest way to setup a development environment for TickTock is to run
+the official TickTock developer's container. You will need to install
+Docker Engine first. Assuming the Docker Engine is already installed, run
+
+    docker run -d --name tt-dev -h tt -p 4242:4242 -p 6181-6182:6181-6182 -p 16010:16010 ytyou/tt-dev:latest
+
+To get on to the Docker container, run,
+
+    docker exec -it tt-dev /bin/bash
+
+## 1.2 Build from Source
+
+Once you are inside the Docker container, you can find the TickTock source code under
+
+    /home/ticktock/src/ticktock
+
+The code may not be up-to-date. To get the latest code, and build it, do
+
+    cd /home/ticktock/src/ticktock
+    git pull
+    make all
+
+To run unit tests,
+
+    cd /home/ticktock/src/ticktock
+    bin/all_tests
+
+To run integration tests, you need to first start the OpenTSDB in the container,
+
+    cd /home/ticktock/src/ticktock/scripts
+    ./opentsdb.sh
+
+Now open another terminal, get on the container, and run
+
+    cd /home/ticktock/src/ticktock
+    test/int_test.py
+
+After the integration tests complete, which takes about 2 and half hours, the
+test results will be shown on the console.
