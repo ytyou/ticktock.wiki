@@ -41,5 +41,9 @@ Now open another terminal, get on the container, and run
     cd /home/ticktock/src/ticktock
     test/int_test.py
 
-After the integration tests complete, which takes about 2 and half hours, the
-test results will be shown on the console.
+After the integration test is complete, you can stop the OpenTSDB by simply hit
+Ctrl-C. It will stop the OpenTSDB, but it will not stop the HBase that was started
+when you started OpenTSDB. To stop the hbase, and cleanup all its data,
+
+    cd /home/ticktock/src/ticktock/scripts
+    ./stop-hbase.sh
