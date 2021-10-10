@@ -47,3 +47,16 @@ when you started OpenTSDB. To stop the hbase, and cleanup all its data,
 
     cd /home/ticktock/src/ticktock/scripts
     ./stop-hbase.sh
+
+## 1.4. Running TickTock
+
+To run the TickTock server,
+
+    cd /home/ticktock/src/ticktock
+    bin/tt -c conf/tt.test.conf -d
+
+To send metrics to it,
+
+    /opt/tcollector/tcollector start --port 6181
+
+To view metrics in TickTock, point your browser to the docker host at port 3000.
