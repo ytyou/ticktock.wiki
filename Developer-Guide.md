@@ -6,7 +6,7 @@ The quickest way to setup a development environment for TickTock is to run
 the official TickTock developer's container. You will need to install
 Docker Engine first. Assuming the Docker Engine is already installed, run
 
-    docker run -d --name tt-dev -h tt -p 4242:4242 -p 6181-6182:6181-6182 -p 16010:16010 -p 16030:16030 ytyou/tt-dev:latest
+    docker run -d --name tt-dev -h tt -p 3000:3000 -p 4242:4242 -p 6181-6182:6181-6182 -p 16010:16010 -p 16030:16030 ytyou/tt-dev:latest
 
 To get on to the Docker container, run,
 
