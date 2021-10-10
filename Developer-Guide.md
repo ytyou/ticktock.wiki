@@ -48,6 +48,9 @@ when you started OpenTSDB. To stop the hbase, and cleanup all its data,
     cd /home/ticktock/src/ticktock/scripts
     ./stop-hbase.sh
 
+You have to stop hbase before you can start another run of integration tests, so that
+no left-over data from last run remains.
+
 ## 1.4. Running TickTock
 
 To run the TickTock server,
