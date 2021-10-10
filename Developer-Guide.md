@@ -26,12 +26,12 @@ The code may not be up-to-date. To get the latest code, and build it, do
 
 ## 1.3. Running Tests
 
-To run unit tests,
+To run **unit tests**,
 
     cd /home/ticktock/src/ticktock
     bin/all_tests
 
-To run integration tests, you need to first start the OpenTSDB in the container,
+To run **integration tests**, you need to first start the OpenTSDB in the container,
 
     cd /home/ticktock/src/ticktock/scripts
     ./opentsdb.sh
