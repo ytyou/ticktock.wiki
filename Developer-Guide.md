@@ -63,3 +63,29 @@ To send metrics to it,
     /opt/tcollector/tcollector start --port 6181
 
 To view metrics in TickTock, point your browser to the docker host at port 3000.
+
+# 2. Setup Your Own Environment
+
+Currently we support CentOS and Ubuntu only.
+
+## 2.1 Setup CentOS
+
+First, install necessary tools and libraries,
+
+    yum install zlib-devel
+    yum groupinstall "Development Tools"
+
+Then, under the root directory of the TickTock repo, run
+
+    make -f Makefile.centos
+
+## 2.2. Setup Ubuntu
+
+First, install necessary tools and libraries,
+
+    apt install zlib1g-dev
+    apt install build-essential
+
+Then, under the root directory of the TickTock repo, run
+
+    make -f Makefile.ubuntu
