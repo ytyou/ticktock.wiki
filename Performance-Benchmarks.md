@@ -9,6 +9,7 @@ The following are common setups that apply to all benchmark scenarios below.
 > * Client runs on a separate VM hosted on the same physical host;
 > * All benchmark results are average of 3 runs;
 > * TickTock v0.3.1;
+> * Iotdb-benchmark source code can be found at https://github.com/thulab/iotdb-benchmark.git;
 > * Iotdb-benchmark configuration changes (from defaults):
 
     LOOP=50000000
