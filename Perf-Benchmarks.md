@@ -34,3 +34,24 @@ The following are throughput (data-point/sec) according to iotdb-benchmark.
 |    TDengine |           |           |          |              |               |            |
 |    TickTock |           |           |          |              |               |            |
 | TimescaleDB |           |           |          |              |               |            |
+
+## 1.3. Scenario 2
+
+### 1.3.1. Scenario Specific Setups
+
+> * Latest iotdb-benchmark, main branch, as Oct. 31, 2021, with the following modifications;
+> * OpenTSDB/TickTock: Apache `PoolingHttpClientConnectionManager` for query; Telnet put command for writing;
+> * TDengine: ... 
+
+### 1.3.2. Benchmark Results
+
+The following are throughput (data-point/sec) according to iotdb-benchmark.
+
+|        TSDB | INGESTION | AGG_RANGE | GROUP_BY | LATEST_POINT | PRECISE_POINT | TIME_RANGE |
+|-------------|-----------|-----------|----------|--------------|---------------|------------|
+|    InfluxDB |           |           |          |              |               |            |
+|       IotDB |           |           |          |              |               |            |
+|    OpenTSDB |           |           |          |              |               |            |
+|    TDengine |           |           |          |              |               |            |
+|    TickTock |           |           |          |              |               |            |
+| TimescaleDB |           |           |          |              |               |            |
