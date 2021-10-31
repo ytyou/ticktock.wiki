@@ -40,8 +40,9 @@ The following are throughput (data-point/sec) according to iotdb-benchmark.
 ### 1.3.1. Scenario Specific Setups
 
 > * Latest iotdb-benchmark, main branch, as Oct. 31, 2021, with the following modifications;
-> * OpenTSDB/TickTock: Apache `PoolingHttpClientConnectionManager` for query; OpenTSDB's telnet `put` command for writing;
-> * TDengine: ... 
+> * InfluxDB: Use Apache `PoolingHttpClientConnectionManager`;
+> * OpenTSDB/TickTock: Use Apache `PoolingHttpClientConnectionManager` for query; OpenTSDB's telnet `put` command for writing;
+> * TDengine: Use `HikariDataSource` for connection pooling;
 
 ### 1.3.2. Benchmark Results
 
