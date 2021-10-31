@@ -51,7 +51,7 @@ The following are throughputs (data-point/sec) according to iotdb-benchmark.
 
 The following are throughputs (data-point/sec) according to iotdb-benchmark (with modifications described in 1.3.1 above).
 
-|        TSDB | INGESTION | AGG_RANGE | GROUP_BY | LATEST_POINT | PRECISE_POINT | TIME_RANGE |
+|        TSDB | Ingestion | Agg_Range | Group_By | Latest_Point | Precise_Point | Time_Range |
 |------------:|----------:|----------:|---------:|-------------:|--------------:|-----------:|
 |    InfluxDB |           |           |          |              |               |            |
 |       IotDB |           |           |          |              |               |            |
