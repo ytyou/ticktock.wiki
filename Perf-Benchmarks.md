@@ -32,7 +32,7 @@ The following are throughput (data-point/sec) according to iotdb-benchmark.
 |       IotDB |           |           |          |              |               |            |
 |    OpenTSDB |           |           |          |              |               |            |
 |    TDengine |           |           |          |              |               |            |
-|    TickTock |           |           |          |              |               |            |
+|**TickTock** |           |           |          |              |               |            |
 | TimescaleDB |           |           |          |              |               |            |
 
 ## 1.3. Scenario 2
@@ -53,5 +53,5 @@ The following are throughput (data-point/sec) according to iotdb-benchmark (with
 |       IotDB |           |           |          |              |               |            |
 |    OpenTSDB |           |           |          |              |               |            |
 |    TDengine |           |           |          |              |               |            |
-|    TickTock |           |           |          |              |               |            |
+|**TickTock** |           |           |          |              |               |            |
 | TimescaleDB |           |           |          |              |               |            |
