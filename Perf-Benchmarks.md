@@ -1,49 +1,36 @@
 # 1. iotdb-benchmark
 
-## 1.1. How to Setup and Run iotdb-benchmark
+## 1.1. Common Setups
 
-### 1.1.1. Prerequisites
+The following are common setups that apply to all benchmark scenarios below.
 
-> * Java 8
-> * Maven
-> * Docker Engine
+> * All TSDBs run inside docker containers;
+> * Docker engine runs on a 1/2 (cores/threads) VM with 4GB of RAM;
+> * Client runs on a separate VM hosted on the same physical host;
+> * All benchmark results are average of 3 runs;
+> * TickTock v0.3.1;
+> * Iotdb-benchmark configuration changes (from defaults):
 
-We run TSDBs inside Docker containers.
-
-### 1.1.2. Prepare iotdb-benchmark
-
-Clone the project from GitHub and build it,
-
-    git clone https://github.com/thulab/iotdb-benchmark.git
-    cd iotdb-benchmark
-    mvn clean package -Dmaven.test.skip=true
-
-Next, make preparations to run the benchmark. Edit the file
-
-    iotdb-benchmark/opentsdb/target/opentsdb-0.0.1/conf/config.properties
-
-as follows,
-
-    DB_SWITCH=OpenTSDB
-    HOST=http://<your-docker-host>
-    PORT=6182
+    LOOP=50000000
     IS_DELETE_DATA=false
     INSERT_DATATYPE_PROPORTION=0:1:1:1:1:0
     OPERATION_PROPORTION=5:1:1:0:1:0:0:1:1:0:0
 
-Leave everything else as is. If you are benchmarking against a different TSDB,
-you will need to change the DB_SWITCH and PORT accordingly.
+## 1.2. Scenario 1
 
-### 1.1.3. Run the Benchmark
+### 1.2.1. Scenario Specific Setups
 
-> 1. Start the TSDB in Docker. For example, you can run TickTock with,
+> * Latest iotdb-benchmark, main branch, as Oct. 31, 2021;
 
-    docker run -d --name ticktock -p 6181-6182:6181-6182 ytyou/ticktock:latest 
+### 1.2.2. Benchmark Results
 
-> 2. Run the benchmark,
+The following are throughput (data-point/sec) according to iotdb-benchmark.
 
-    cd iotdb-benchmark/opentsdb/target/opentsdb-0.0.1
-    ./benchmark.sh
-
-## 1.2. Benchmark Results
-## 1.3. Reference
+|        TSDB | INGESTION | AGG_RANGE | GROUP_BY | LATEST_POINT | PRECISE_POINT | TIME_RANGE |
+|-------------|-----------|-----------|----------|--------------|---------------|------------|
+|    InfluxDB |           |           |          |              |               |            |
+|       IotDB |           |           |          |              |               |            |
+|    OpenTSDB |           |           |          |              |               |            |
+|    TDengine |           |           |          |              |               |            |
+|    TickTock |           |           |          |              |               |            |
+| TimescaleDB |           |           |          |              |               |            |
