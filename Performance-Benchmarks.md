@@ -1,4 +1,4 @@
-# 1. iotdb-benchmark
+# 1. Iotdb-benchmark
 
 ## 1.1. Common Setups
 
