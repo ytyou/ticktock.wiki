@@ -24,7 +24,7 @@ The following are common setups that apply to all benchmark scenarios below.
 
 ### 1.2.2. Benchmark Results
 
-The following are throughput (data-point/sec) according to iotdb-benchmark.
+The following are throughputs (data-point/sec) according to iotdb-benchmark.
 
 |        TSDB | INGESTION | AGG_RANGE | GROUP_BY | LATEST_POINT | PRECISE_POINT | TIME_RANGE |
 |------------:|----------:|----------:|---------:|-------------:|--------------:|-----------:|
@@ -47,7 +47,7 @@ The following are throughput (data-point/sec) according to iotdb-benchmark.
 
 ### 1.3.2. Benchmark Results
 
-The following are throughput (data-point/sec) according to iotdb-benchmark (with modifications described in 1.3.1).
+The following are throughputs (data-point/sec) according to iotdb-benchmark (with modifications described in 1.3.1).
 
 |        TSDB | INGESTION | AGG_RANGE | GROUP_BY | LATEST_POINT | PRECISE_POINT | TIME_RANGE |
 |------------:|----------:|----------:|---------:|-------------:|--------------:|-----------:|
