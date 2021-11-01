@@ -8,7 +8,7 @@ The following are common setups that apply to all benchmark scenarios below.
 > * Docker engine runs on a 1/2 (cores/threads) VM with 4GB of RAM;
 > * Client runs on a separate VM hosted on the same physical host;
 > * All benchmark results are average of 3 runs;
-> * TickTock v0.3.1;
+> * All TSDBs are latest versions from official image on Docker Hub (except OpenTSDB);
 > * Iotdb-benchmark source code can be found at https://github.com/thulab/iotdb-benchmark.git;
 > * Iotdb-benchmark configuration changes (from defaults):
 
@@ -25,7 +25,7 @@ The following are common setups that apply to all benchmark scenarios below.
 
 ### 1.2.2. Benchmark Results
 
-The following are throughputs (data-point/sec) according to iotdb-benchmark.
+The following are throughputs (data-point/sec) according to iotdb-benchmark (unfinished).
 
 |        TSDB | Ingestion | Agg_Range | Group_By | Latest_Point | Precise_Point | Time_Range |
 |------------:|----------:|----------:|---------:|-------------:|--------------:|-----------:|
@@ -49,7 +49,7 @@ The following are throughputs (data-point/sec) according to iotdb-benchmark.
 
 ### 1.3.2. Benchmark Results
 
-The following are throughputs (data-point/sec) according to iotdb-benchmark (with modifications described in 1.3.1 above).
+The following are throughputs (data-point/sec) according to iotdb-benchmark (with modifications described in 1.3.1 above) (unfinished).
 
 |        TSDB | Ingestion | Agg_Range | Group_By | Latest_Point | Precise_Point | Time_Range |
 |------------:|----------:|----------:|---------:|-------------:|--------------:|-----------:|
