@@ -16,6 +16,7 @@ The following are common setups that apply to all benchmark scenarios below.
     IS_DELETE_DATA=false
     INSERT_DATATYPE_PROPORTION=0:1:1:1:1:0
     OPERATION_PROPORTION=5:1:1:0:1:0:0:1:1:0:0
+    START_TIME=1973-3-10T00:00:00+08:00
 
 ## 1.2. Scenario 1
 
