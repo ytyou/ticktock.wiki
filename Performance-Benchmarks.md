@@ -6,6 +6,7 @@ The following are common setups that apply to all benchmark scenarios below.
 
 > * All TSDBs run inside docker containers;
 > * Docker engine runs on a 1/2 cores/threads VM with 4GB of RAM;
+> * Hard disk is a SSD connected to the host via USB;
 > * Client runs on a separate VM hosted on the same physical host;
 > * All benchmark results are average of 3 runs;
 > * All TSDBs are latest versions from official image on Docker Hub (except OpenTSDB);
