@@ -178,6 +178,8 @@ The command above has two additional configuration options setup. Note that they
 > * Timestamp of data points in PUT and GET are in the millisecond format.
 * --http.request.format json
 > * PUT requests must be in json format:
+
+Now you can write a data point like this:
     
     curl -v -XPOST 'http://localhost:6182/api/put' -d '[{"metric":"testM1","value":2.33266,"timestamp":1514779734000,"tags":{"host":"foo"}}]'
 
