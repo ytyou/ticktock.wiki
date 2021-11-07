@@ -166,7 +166,26 @@ Here's a complete list of supported configurations, with descriptions.
 | udp.server.enabled            | Boolean   | Optional | Shall we start a UDP server?                  | `false`      |
 | udp.server.port               | Integer   | Optional | UDP Server port number                        | `6181`       |
 
-## 2.3 Performance Tuning
+### 2.3 Set configuration options in TickTock docker
+
+You can set configuration options when running a TickTock docker, e.g., 
+    
+    docker run -d --name ticktock -h ticktock -p 6182:6182 -p 6181:6181 --cpus 1 -m 8GB --memory-reservation 6GB ytyou/ticktock:latest --tsdb.timestamp.resolution millisecond --http.request.format json
+
+The command above has two additional configuration options setup. Note that they must be after "ytyou/ticktock:latest".
+
+* --tsdb.timestamp.resolution millisecond 
+> * Timestamp of data points in PUT and GET are in the millisecond format.
+* --http.request.format json
+> * PUT requests must be in json format:
+    
+    ticktock@ticktock:/tmp$ curl -v -XPOST 'http://localhost:6182/api/put' -d '[{"metric":"testM1","value":2.33266,"timestamp":1514779734000,"tags":{"host":"foo"}}]'
+
+instead of plain format:
+
+    ticktock@ticktock:/tmp$ curl -v -XPOST 'http://localhost:6182/api/put' -d 'put testM1 1633412175 123 host=foo'
+
+## 2.4 Performance Tuning
 
 For maximum performance, the total number of requests processing threads should be the same as,
 or slightly above, the number of cores of the host. For example, if the host has 8 cores, then
