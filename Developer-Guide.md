@@ -64,6 +64,24 @@ To send metrics to it,
 
 To view metrics in TickTock, point your browser to the docker host at port 3000.
 
+## 1.5. logs location and online setting
+
+Logs are specified in the config file (e.g., conf/tt.test.conf).
+
+    # Logging level
+    ; log.level = INFO
+
+    # Log file (full path)
+    log.file = /tmp/tt/log/ticktock.log
+
+The default log location of [ytyou/ticktock:latest docker](https://github.com/ytyou/ticktock/wiki/User-Guide#12-running-ticktock-inside-docker-container) is `/var/lib/ticktock/log` .
+
+**Note that you can online update log.level by curl**:
+
+    curl -XPOST "http://localhost:6182/api/admin?cmd=log&level=debug"
+
+Your log file will output DEBUG level logs without restarting TickTock. 
+
 # 2. Setup Your Own Environment
 
 Currently we support CentOS and Ubuntu only.
