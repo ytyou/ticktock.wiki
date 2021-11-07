@@ -103,6 +103,9 @@ or:
 
 Note **the additional option "-g"** is to encode '{' and '}' in curl.
 
+### 1.5.5 Log locations and online setting
+
+If you are interested in TickTock's logs, you can go to [Deleveoper Guides](https://github.com/ytyou/ticktock/wiki/Developer-Guide#15-logs-location-and-online-setting). The default log location for ytyou/ticktock is `/var/lib/ticktock/log/ticktock.log`.
 
 # 2. Configuration
 
