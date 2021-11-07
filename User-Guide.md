@@ -179,11 +179,11 @@ The command above has two additional configuration options setup. Note that they
 * --http.request.format json
 > * PUT requests must be in json format:
     
-    ticktock@ticktock:/tmp$ curl -v -XPOST 'http://localhost:6182/api/put' -d '[{"metric":"testM1","value":2.33266,"timestamp":1514779734000,"tags":{"host":"foo"}}]'
+    curl -v -XPOST 'http://localhost:6182/api/put' -d '[{"metric":"testM1","value":2.33266,"timestamp":1514779734000,"tags":{"host":"foo"}}]'
 
 instead of plain format:
 
-    ticktock@ticktock:/tmp$ curl -v -XPOST 'http://localhost:6182/api/put' -d 'put testM1 1633412175 123 host=foo'
+    curl -v -XPOST 'http://localhost:6182/api/put' -d 'put testM1 1633412175 123 host=foo'
 
 ## 2.4 Performance Tuning
 
@@ -218,8 +218,10 @@ To use _collectd_, ...
 
 ## 3.3 Doing it Yourself
 
+### 3.3.1 by default, data point in plain format
+
 If you are interested in send data to TickTock yourself, the TCP Server inside TickTock accepts
-data in the following format:
+data in the following format by default (default configuration option: `--http.request.format=plain`):
 
     put <metric-name> <timestamp> <value> <tag1>=<val1> <tag2>=<val2> ...
 
@@ -251,6 +253,10 @@ Metric names, tag names, and tag values all has to be ASCII encoded. TickTock do
 
 > * There may be more than 1 data file for a day if there are more data points than a data file size. They will be postfixed as ".1", ".2", etc. The data file size is determined by `tsdb.page.count` (each page 4kB) in conf/tt.conf. There will be only meta file for a day no matter how may data files in a day.
 > * You can specify the granularity you want to start a new meta file as `tsdb.rotation.frequency` (default: 1d). 
+
+### 3.3.2 data point in json format
+
+If you want to use json format in PUT requests as Opentsdb APIs, you can run TickTock with configuration `--http.request.format=json`. Please refer to [section 2.3](https://github.com/ytyou/ticktock/wiki/User-Guide#23-set-configuration-options-in-ticktock-docker) above.
 
 # 4. Querying Data from TickTock
 
