@@ -32,7 +32,7 @@ The following are throughputs (data-point/sec) according to iotdb-benchmark (unf
 |        TSDB | Ingestion | Agg_Range | Group_By | Latest_Point | Precise_Point | Time_Range |
 |------------:|----------:|----------:|---------:|-------------:|--------------:|-----------:|
 |    InfluxDB |           |           |          |              |               |            |
-|       IotDB |           |           |          |              |               |            |
+|       IotDB | 188532.04 |    377.02 |  4901.62 |       377.01 |        377.08 |   19235.96 |
 |    OpenTSDB |           |           |          |              |               |            |
 |    TDengine |           |           |          |              |               |            |
 |**TickTock** |           |           |          |              |               |            |
