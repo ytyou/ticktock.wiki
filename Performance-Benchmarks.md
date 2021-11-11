@@ -105,7 +105,11 @@ The following are common setups that apply to all benchmark scenarios below.
 
 ## 2.2. Benchmark Results
 
-## 2.2.1. Write Throughput (data points/second)
+## 2.2.1. Test1: Writes
+
+Each wind farm has 50 devices and each device has 50 sensors. For every 7 seconds, the test will collect a data point per sensor (2500 for a farm), and write them into TSDB.
+
+The benchmark measures write Throughput (data points/second) while increasing number of farms. Each farm is handled by a thread. 
 
 |   TSDB\farm |    1      |    2      |    4      |    8      |    16     |    32     |    64     |    128    |
 |------------:|----------:|----------:|----------:|----------:|----------:|----------:|----------:|----------:|
@@ -115,6 +119,37 @@ The following are common setups that apply to all benchmark scenarios below.
 |    TDengine |           |
 |**TickTock** |   54431   |     89321 |    231357 |    428414 |    632432 |   1080718 |   1152823 |    183626 |
 | TimescaleDB |           |
+
+## 2.2.2. Test2: Writes
+
+[description: todo]
+
+The benchmark measures write Throughput (data points/second) while increasing number of devices. Each farm is handled by a thread. 
+
+| TSDB\device |    50     |    100    |   150     |    200    |    250    |    300    | 
+|------------:|----------:|----------:|----------:|----------:|----------:|----------:|
+|    InfluxDB |           |
+|       IotDB |    435935 |    231161 |    231206 |    218353 |    242201 |   114637 |
+|    OpenTSDB |           |
+|    TDengine |           |
+|**TickTock** |    429748 |    602842 |    383565 |    143964 |    229316 |   116049 | 
+| TimescaleDB |           |
+
+## 2.2.3. Test3: Query
+
+[description: todo]
+
+The benchmark measures query throughput (data points/second) while increasing number of devices. Each farm is handled by a thread. 
+
+|TSDB\query type| query 1 |  query 2  |   query 3 |  query 4  |  query 5  | 
+|------------:|----------:|----------:|----------:|----------:|----------:|
+|    InfluxDB |           |
+|       IotDB |        11 |       138 |         0 |       392 |      2270 | 
+|    OpenTSDB |           |
+|    TDengine |           |
+|**TickTock** |       111 |         0 |      5491 |       301 |       673 | 
+| TimescaleDB |           |
+
 
 
   
