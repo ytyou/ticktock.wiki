@@ -13,7 +13,8 @@ The following are common setups that apply to all benchmark scenarios below.
 > * Iotdb-benchmark source code can be found at https://github.com/thulab/iotdb-benchmark.git;
 > * Iotdb-benchmark configuration changes (from defaults):
 
-    LOOP=50000000
+    LOOP=50000000 (for IotDB, TickTock)
+    LOOP=1000000 (for InfluxDB, OpenTSDB, TDengine, TimescaleDB)
     IS_DELETE_DATA=false
     INSERT_DATATYPE_PROPORTION=0:1:1:1:1:0
     OPERATION_PROPORTION=5:1:1:0:1:0:0:1:1:0:0
@@ -44,7 +45,7 @@ The following are throughputs (data-point/sec) according to iotdb-benchmark (unf
 
 > * Latest iotdb-benchmark, main branch, as Oct. 31, 2021, with the following modifications;
 > * InfluxDB: Use Apache `PoolingHttpClientConnectionManager`;
-> * OpenTSDB/TickTock: Use Apache `PoolingHttpClientConnectionManager` for query; OpenTSDB's telnet `put` command for writing;
+> * OpenTSDB/TickTock: Use Apache `PoolingHttpClientConnectionManager` for query; OpenTSDB's `put` command format;
 > * TDengine: Use `HikariDataSource` for connection pooling, as recommended by TDengine author;
 > * `CLIENT_NUMBER=50`;
 > * Source code that contain these modifications can be found at https://github.com/ytyou/iotdb-benchmark.git)
