@@ -61,3 +61,61 @@ The following are throughputs (data-point/sec) according to iotdb-benchmark (wit
 |    TDengine |           |           |          |              |               |            |
 |**TickTock** |           |           |          |              |               |            |
 | TimescaleDB |           |           |          |              |               |            |
+
+# 2. TS-benchmark
+
+[TS-benchmark](https://github.com/dbiir/TS-Benchmark) was developed by a database lab in Renmin University of China since 2018. The related work is published in a paper, [TS-Benchmark: A Benchmark for Time Series Databases](https://www.semanticscholar.org/paper/TS-Benchmark%3A-A-Benchmark-for-Time-Series-Databases-Hao-Qin/2720525d38becd4c67cbb520239f456654561c09), accepted by a top database conference, **International Conference on Data Engineering (ICDE) 2001**. It covers lots of TSDBs, including not only those classics presented officially in the paper (i.e., **TimescaleDB, InfluxDB, Druid, and Opentsdb**), but also some newly developed TSDBs (e.g., **TDEngine, IotDB**).
+
+    @inproceedings{DBLP:conf/icde/HaoQCLSTZD21,
+     author    = {Yuanzhe Hao and
+               Xiongpai Qin and
+               Yueguo Chen and
+               Yaru Li and
+               Xiaoguang Sun and
+               Yu Tao and
+               Xiao Zhang and
+               Xiaoyong Du},
+     title     = {TS-Benchmark: {A} Benchmark for Time Series Databases},
+     booktitle = {37th {IEEE} International Conference on Data Engineering, {ICDE} 2021,
+               Chania, Greece, April 19-22, 2021},
+     pages     = {588--599},
+     publisher = {{IEEE}},
+     year      = {2021},
+     url       = {https://doi.org/10.1109/ICDE51399.2021.00057},
+     doi       = {10.1109/ICDE51399.2021.00057},
+     timestamp = {Mon, 28 Jun 2021 10:16:44 +0200},
+     biburl    = {https://dblp.org/rec/conf/icde/HaoQCLSTZD21.bib},
+     bibsource = {dblp computer science bibliography, https://dblp.org}
+    }
+
+We select this benchmark not only because of its academic background, but also because it is not from a TSDB provider. We hope it is independent and fair to all TSDBs. 
+
+## 2.1. Common Setups
+The following are common setups that apply to all benchmark scenarios below.
+
+> * All TSDBs run inside docker containers;
+> * Docker engine runs with resource limit as 1 core (2.9 GHz Dual-Core Intel Core i5) and 4GB of RAM (1867 MHz DDR3);
+> * Hard disk is a SSD
+> * All TSDBs are latest versions from official image on Docker Hub (except OpenTSDB);
+>> * IotDB:
+>> * InfluxDB: 
+>> * TDEngine:
+>> * OpentsDB: 
+> * We fixed some bugs and enhanced TS-benchmark. The original TS-benchmark only tests insertion for 35 seconds (5 timestamps with 7 seconds interval). It is too short to be convincing. So we increase each insertion test to last for 1 hour. The modified source codes can be found at https://github.com/ylin30/TS-Benchmark. We provide a docker image in dockerhub [here](TODO). 
+
+## 2.2. Benchmark Results
+
+## 2.2.1. Write Throughput (data points/second)
+
+|   TSDB\farm |    1      |    2      |    4      |    8      |    16     |    32     |    64     |    128    |
+|------------:|----------:|----------:|----------:|----------:|----------:|----------:|----------:|----------:|
+|    InfluxDB |           |
+|       IotDB |     52940 |    126523 |    211783 |    458357 |    628911 |   1080995 |    326386 |     54972 |
+|    OpenTSDB |           |
+|    TDengine |           |
+|**TickTock** |   54431   |     89321 |    231357 |    428414 |    632432 |   1080718 |   1152823 |    183626 |
+| TimescaleDB |           |
+
+
+  
+
