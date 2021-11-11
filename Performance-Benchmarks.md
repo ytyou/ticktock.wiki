@@ -139,7 +139,7 @@ The benchmark measures write Throughput (data points/second) while increasing nu
 
 [description: todo]
 
-The benchmark measures query throughput (data points/second) while increasing number of devices. Each farm is handled by a thread. 
+The benchmark measures query response time (milliecond) in 5 types of queries. 
 
 |TSDB\query type| query 1 |  query 2  |   query 3 |  query 4  |  query 5  | 
 |------------:|----------:|----------:|----------:|----------:|----------:|
