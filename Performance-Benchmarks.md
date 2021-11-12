@@ -13,8 +13,8 @@ The following are common setups that apply to all benchmark scenarios below.
 > * Iotdb-benchmark source code can be found at https://github.com/thulab/iotdb-benchmark.git;
 > * Iotdb-benchmark configuration changes (from defaults):
 
-    LOOP=50000000 (for IotDB, TickTock)
-    LOOP=1000000 (for InfluxDB, OpenTSDB, TDengine, TimescaleDB)
+    LOOP=50000000 (for IotDB, TDengine, TickTock)
+    LOOP=1000000 (for InfluxDB, OpenTSDB, TimescaleDB)
     IS_DELETE_DATA=false
     INSERT_DATATYPE_PROPORTION=0:1:1:1:1:0
     OPERATION_PROPORTION=5:1:1:0:1:0:0:1:1:0:0
