@@ -36,7 +36,7 @@ The following are throughputs (data-point/sec) according to iotdb-benchmark (unf
 |       IotDB | 188532.04 |    377.02 |  4901.62 |       377.01 |        377.08 |   19235.96 |
 |    OpenTSDB |  38404.49 |     77.01 |   978.41 |        76.72 |         76.89 |      76.72 |
 |    TDengine |  43140.66 |     86.50 |  1163.73 |        86.18 |         86.38 |    4395.45 |
-|**TickTock** |           |           |          |              |               |            |
+|**TickTock** | 204650.67 |    409.25 |  5218.36 |       409.24 |        409.32 |     409.42 |
 | TimescaleDB |  32335.63 |     64.84 |   839.96 |        64.60 |         64.74 |    3294.56 |
 
 ## 1.3. Scenario 2
