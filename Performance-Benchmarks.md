@@ -60,11 +60,11 @@ The following are throughputs (data-point/sec) according to iotdb-benchmark (wit
 |        TSDB | Ingestion | Agg_Range | Group_By | Latest_Point | Precise_Point | Time_Range |
 |------------:|----------:|----------:|---------:|-------------:|--------------:|-----------:|
 |    InfluxDB |           |           |          |              |               |            |
-|       IotDB |           |           |          |              |               |            |
+|       IotDB | 188532.04 |    377.02 |  4901.62 |       377.01 |        377.08 |   19235.96 |
 |    OpenTSDB |           |           |          |              |               |            |
 |    TDengine |           |           |          |              |               |            |
 |**TickTock** |           |           |          |              |               |            |
-| TimescaleDB |           |           |          |              |               |            |
+| TimescaleDB |  32335.63 |     64.84 |   839.96 |        64.60 |         64.74 |    3294.56 |
 
 # 2. TS-benchmark
 
