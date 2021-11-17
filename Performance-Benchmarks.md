@@ -40,7 +40,7 @@ The following are throughputs (data-point/sec) according to iotdb-benchmark (unf
 | TimescaleDB |  32335.63 |     64.84 |   839.96 |        64.60 |         64.74 |    3294.56 |
 
 Note: The reason OpenTSDB and TickTock have a much lower throughput in the Time_Range category
-is because there's a but in the iotdb-benchmark, where an extra downsampler is added to the query.
+is because there's a bug in the iotdb-benchmark, where an extra downsampler is added to the query.
 
 ## 1.3. Scenario 2
 
