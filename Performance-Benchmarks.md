@@ -50,7 +50,8 @@ is because there's a bug in the iotdb-benchmark, where an extra downsampler is a
 > * InfluxDB: Use Apache `PoolingHttpClientConnectionManager`;
 > * OpenTSDB/TickTock: Use Apache `PoolingHttpClientConnectionManager` for query; OpenTSDB's `put` command format; Fixed the bug that causes OpenTSDB and TickTock to have much lower throughput in the Time_Range category.
 > * TDengine: Use `HikariDataSource` for connection pooling, as recommended by TDengine author;
-> * `CLIENT_NUMBER=100`;
+> * `CLIENT_NUMBER=100` (for IotDB, TickTock);
+> * `CLIENT_NUMBER=10` (for InfluxDB, OpenTSDB, TDengine, TimescaleDB);
 > * Source code that contain these modifications can be found at https://github.com/ytyou/iotdb-benchmark.git)
 
 ### 1.3.2. Benchmark Results
