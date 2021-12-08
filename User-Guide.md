@@ -213,9 +213,11 @@ Remember to change the port number from 4242 to 6181 (or whatever port number yo
 
 To use _TCollector_ to collect metrics, simply download it and run,
 
-    git clone https://github.com/OpenTSDB/tcollector.git
+    git clone https://github.com/ylin30/tcollector.git
     cd tcollector
     ./tcollector start --host <ticktock-host> --port <ticktock-port> (default: 6181)
+
+We suggest our forked version in https://github.com/ylin30/tcollector since the office tcollector (https://github.com/opentsdb/tcollector) has bugs, especially not supporting python3. We also add detailed usage guides in our tcollector repo.
 
 ## 3.2 Using collectd
 
