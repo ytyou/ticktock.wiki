@@ -14,7 +14,8 @@ inside and around a house located in Germany. The sensors send data to TickTock 
 Please visit [Thomas's project ](http://coto.p7.de/g/d/ZaP5wJmgk/environment) to watch all his fun stuffs. Below we attach some of snapshots taken from his project using mobile phone.
 
 ```diff
-+ Please be mercy not to stressfully load the dashboard. It may be crashed as PI-0-W is such a small device.
++ Please be mercy not to stressfully load the dashboard. 
++ It may be crashed as PI-0-W is such a small device.
 ```
 
 
