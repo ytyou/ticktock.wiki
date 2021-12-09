@@ -31,3 +31,7 @@ TickTock is an open source Time Series DataBase (TSDB) for DevOps, Internet of T
   - Start running in seconds; no installation required.
 * **Open Source** 
   - You can redistribute it and/or modify it under the terms of the GNU General Public License. For details, see below.
+
+## Success stories
+
+Here are [some success stories](https://github.com/ytyou/ticktock/wiki/Success-Stories) for your interests.
