@@ -8,6 +8,8 @@
 
 # 4. [Developer Guide](https://github.com/ytyou/ticktock/wiki/Developer-Guide)
 
-# 5. [Performance Benchmarks](https://github.com/ytyou/ticktock/wiki/Performance-Benchmarks)
+# 5. [Success stories](https://github.com/ytyou/ticktock/wiki/Success-Stories)
 
-# 6. [Releases](https://github.com/ytyou/ticktock/wiki/Releases)
+# 6. [Performance Benchmarks](https://github.com/ytyou/ticktock/wiki/Performance-Benchmarks)
+
+# 7. [Releases](https://github.com/ytyou/ticktock/wiki/Releases)
