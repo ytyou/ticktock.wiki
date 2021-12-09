@@ -1,6 +1,6 @@
 # Environmental sensors with TickTock running on Raspberry PI zero wireless, Germany
 
-Big thanks to [Thomas Runge](https://github.com/thomasrunge) for showing this very interesting project with TickTock. It runs many sensors to collect many environmental metrics such as 
+Big thanks to [Thomas Runge](https://github.com/thomasrunge) for showing this very interesting project with TickTock. It runs many sensors to collect various environmental metrics such as 
 * temperature, 
 * humidity, 
 * moisture, 
