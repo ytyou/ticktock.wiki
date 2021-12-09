@@ -13,9 +13,9 @@ inside and around a house located in Germany. The sensors send data to TickTock 
 
 Please visit [Thomas's project ](http://coto.p7.de/g/d/ZaP5wJmgk/environment) to watch all his fun stuffs.  Below we attach some of snapshots taken from his project using mobile phone.
 
-<img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/projectDescription1.jpeg" alt="Project Description" width="480"/>
-<img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/projectDescription2.jpeg" alt="Software used" width="480"/>
-<img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/camera.png" alt="Metrics snapshot" width="480"/>
-<img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/metric1.jpeg" alt="Metrics snapshot" width="480"/>
-<img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/metric2.jpeg" alt="Metrics snapshot" width="480"/>
-<img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/metric3.jpeg" alt="Metrics snapshot" width="480"/>
+<img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/projectDescription1.jpeg" alt="Project Description" width="300"/>
+<img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/projectDescription2.jpeg" alt="Software used" width="300"/>
+<img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/camera.png" alt="Metrics snapshot" width="300"/>
+<img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/metric1.jpeg" alt="Metrics snapshot" width="300"/>
+<img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/metric2.jpeg" alt="Metrics snapshot" width="300"/>
+<img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/metric3.jpeg" alt="Metrics snapshot" width="300"/>
