@@ -16,6 +16,6 @@ Please visit [Thomas's project ](http://coto.p7.de/g/d/ZaP5wJmgk/environment) to
 <img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/projectDescription1.jpeg" alt="Project Description" width="280"/>
 <img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/projectDescription2.jpeg" alt="Software used" width="280"/>
 <img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/camera.png" alt="Metrics snapshot" width="280"/>
-<img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/metric1.jpeg" alt="Metrics snapshot" width="300"/>
-<img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/metric2.jpeg" alt="Metrics snapshot" width="300"/>
-<img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/metric3.jpeg" alt="Metrics snapshot" width="300"/>
+<img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/metric1.jpeg" alt="Metrics snapshot" width="280"/>
+<img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/metric2.jpeg" alt="Metrics snapshot" width="280"/>
+<img src="https://github.com/ytyou/ticktock/blob/main/docs/Thomasrunge/metric3.jpeg" alt="Metrics snapshot" width="280"/>
