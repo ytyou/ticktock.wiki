@@ -1,0 +1,21 @@
+```
+$ cat /etc/os-release
+PRETTY_NAME="Raspbian GNU/Linux 11 (bullseye)"
+NAME="Raspbian GNU/Linux"
+VERSION_ID="11"
+VERSION="11 (bullseye)"
+VERSION_CODENAME=bullseye
+ID=raspbian
+ID_LIKE=debian
+HOME_URL="http://www.raspbian.org/"
+SUPPORT_URL="http://www.raspbian.org/RaspbianForums"
+BUG_REPORT_URL="http://www.raspbian.org/RaspbianBugs"
+$ sudo apt update
+$ sudo apt upgrade
+$ curl -sL https://repos.influxdata.com/influxdb.key | sudo apt-key add -
+$ sudo apt install apt-transport-https
+$ echo "deb https://repos.influxdata.com/debian $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
+$ sudo apt update
+$ sudo apt install influxdb
+$ sudo sysmtemctl start influxdb
+```
