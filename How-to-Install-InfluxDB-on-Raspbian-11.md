@@ -18,4 +18,14 @@ $ sudo apt update
 $ sudo apt install influxdb
 $ sudo sysmtemctl start influxdb
 $ curl -G http://localhost:8086/query --data-urlencode "q=SHOW DATABASES"
+$ influx
+Connected to http://localhost:8086 version 1.8.10
+InfluxDB shell version: 1.8.10
+> show DATABASES;
+name: databases
+name
+----
+_internal
+> quit
+$ 
 ```
