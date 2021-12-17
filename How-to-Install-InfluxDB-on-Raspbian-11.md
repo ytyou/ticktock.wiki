@@ -12,9 +12,8 @@ SUPPORT_URL="http://www.raspbian.org/RaspbianForums"
 BUG_REPORT_URL="http://www.raspbian.org/RaspbianBugs"
 $ sudo apt update
 $ sudo apt upgrade
-$ curl -sL https://repos.influxdata.com/influxdb.key | sudo apt-key add -
-$ sudo apt install apt-transport-https
-$ echo "deb https://repos.influxdata.com/debian $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
+$ curl https://repos.influxdata.com/influxdb.key | gpg --dearmor | sudo tee /usr/share/keyrings/influxdb-archive-keyring.gpg >/dev/null
+$ echo "deb [signed-by=/usr/share/keyrings/influxdb-archive-keyring.gpg] https://repos.influxdata.com/debian $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
 $ sudo apt update
 $ sudo apt install influxdb
 $ sudo sysmtemctl start influxdb
