@@ -17,4 +17,5 @@ $ echo "deb [signed-by=/usr/share/keyrings/influxdb-archive-keyring.gpg] https:/
 $ sudo apt update
 $ sudo apt install influxdb
 $ sudo sysmtemctl start influxdb
+$ curl -G http://localhost:8086/query --data-urlencode "q=SHOW DATABASES"
 ```
