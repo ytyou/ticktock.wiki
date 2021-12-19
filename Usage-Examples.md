@@ -74,7 +74,14 @@ If you want to use json format in PUT requests as Opentsdb APIs, you can run Tic
 
    ![Example: query data](https://github.com/ytyou/ticktock/blob/main/docs/images/DockerQueryData.jpg)
 
-Note the `avg`, time series aggregator. It will aggregate all data points of the related time series at each timestamp to a single data point. In this example, testM1 has only 1 time series (it doesn't have tags), so you won't see the difference. The aggregator options are:
+Note the `avg`, time series aggregator. It will aggregate all data points of the related time series at each timestamp to a single data point. In this example, testM1 has only 1 time series (it doesn't have tags), so you won't see the difference. But let say, if we insert two data points:
+
+    curl -v -XPOST 'http://localhost:6182/api/put' -d 'put testM1 1633412175 123 host=foo'
+    curl -v -XPOST 'http://localhost:6182/api/put' -d 'put testM1 1633412175 321 host=goo'
+
+Metric testM1 will have two data points from two time series (host=foo and host=goo) at timestamp 1633412175. The above query `m=avg:testM1` will return the average value as `222` (i.e, (123+312)/2).
+
+The aggregator options are:
 * avg
 * sum
 * min
@@ -85,14 +92,28 @@ Note the `avg`, time series aggregator. It will aggregate all data points of the
 * p999
 * count
 
-## 2.5 READ a metric testM1 since 1600000000 epoch time (second) to 160000111. 
+## 2.5 READ a metric testM1 since 1600000000 epoch time (second) to 1633412176. 
 
-    curl -v 'http://localhost:6182/api/query?start=1600000000&end=16000111&m=avg:testM1'
+    curl -v 'http://localhost:6182/api/query?start=1600000000&end=1633412176&m=avg:testM1{host=foo}'
 
-Note the `end=16000111`. It can be a future epoch time. If you don't specify `end` (as in Example 2.4 above), it will be set to the current time by default. 
+Note the `end=1633412176`. It can be a future epoch time. If you don't specify `end` (as in Example 2.4 above), it will be set to the current time by default. 
 
-## 2.6 READ a metric testM1 with downsample aggregator since 1600000000 epoch time (second) to the current time. 
+## 2.6 READ a metric cpu.usr with downsample aggregator 
 
-    curl -v 'http://localhost:6182/api/query?start=1600000000&m=avg:1m-avg:testM1'
+    curl -v 'http://localhost:6182/api/query?start=1600000000&end=1600000060=avg:1m-avg:cpu.usr'
 
-Note the `1m-avg`, downsample aggregator. It will aggregate all data points of the related time series in 1 minute to a single data point. 
+Note the `1m-avg`, a downsample aggregator. It will aggregate all data points of the related time series in 1 minute to a single data point. It is different from the time series aggregator `avg` as explained in Example 2.4. Let say there are 4 data points within 1 minute (from 1600000000 to 1600000060) of cpu.usr:
+
+* 2 data points from host=foo, one at 1600000000 with value=50 and the other at 1600000030 with value=70, 
+* 2 data points from host=goo, one at 1600000000 with value=30 and the other at 1600000030 with value=50,
+
+The query `avg:1m-avg:cpu.usr` will return a single value 50 at timestamp 1600000000. It will downsample `1m-avg` of `host=foo` as (1600000000, 60) in which 60==(50+70)/2, and `host=goo` as (1600000000, 40) in which 40=(30+50)/2. Then it will calculate the `avg` of `host=foo` and `host=goo` as (1600000000, 50) in which 50=(60+40)/2.
+
+You can use, e.g.,
+* `1h-avg`, average of all data points in 1 hour
+* `1d-avg`, average of all data points in 1 day
+* `1w-avg`, average of all data points in 1 week
+* `10m-avg`, average of all data points in 10 minutes
+* `10m-count`, count of all data points in 10 minutes
+* `10m-max`, max value of all data points in 10 minutes
+
