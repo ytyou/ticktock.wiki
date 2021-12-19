@@ -225,6 +225,8 @@ To use _collectd_, ...
 
 ## 3.3 Doing it Yourself
 
+Please refer to [Usage Examples](https://github.com/ytyou/ticktock/wiki/Usage-Examples).
+
 ### 3.3.1 by default, data point in plain format
 
 If you are interested in send data to TickTock yourself, the TCP Server inside TickTock accepts
