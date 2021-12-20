@@ -152,7 +152,7 @@ Note the `1m-avg`, a downsample aggregator. It will aggregate all data points of
 
 The query `avg:1m-avg:cpu.usr` will return a single value 50 at timestamp 1600000000. It will downsample `1m-avg` of 
 * `host=foo` as (1600000000, 60) in which 60==(50+70)/2, and 
-* `host=goo` as (1600000000, 40) in which 40=(30+50)/2. 
+* `host=goo` as (1600000000, 40) in which 40==(30+50)/2. 
 
 Then it will calculate the `avg` of `host=foo` and `host=goo` as (1600000000, 50) in which 50=(60+40)/2.
 
