@@ -1,3 +1,9 @@
+Table of Contents
+
+[1 General Information](https://github.com/ytyou/ticktock/wiki/Usage-Examples#1-general-information)
+>[1.1 Support three protocols, TCP, UDP, and HTTP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#11-support-three-protocols-tcp-udp-and-http)
+>[1.2. Two data point formats, plain and json](https://github.com/ytyou/ticktock/wiki/Usage-Examples#12-two-data-point-formats-plain-and-json)
+
 # 1 General information
 ## 1.1 Support three protocols, TCP, UDP, and HTTP
 
@@ -43,7 +49,9 @@ If you want to use json format in PUT requests as Opentsdb APIs, you can run Tic
 
 # 2 CURL examples with HTTP 
 
-## 2.1 WRITE a data point (metric name: testM1, tag: host=foo, timestamp: 1633412175, value=123)
+## 2.1 WRITE a data point
+
+data point metric name: testM1, tag: host=foo, timestamp: 1633412175, value=123
 
     curl -v -XPOST 'http://localhost:6182/api/put' -d 'put testM1 1633412175 123 host=foo'
 
@@ -60,7 +68,9 @@ If you want to use json format in PUT requests as Opentsdb APIs, you can run Tic
 > * There may be more than 1 data file for a day if there are more data points than a data file size. They will be postfixed as ".1", ".2", etc. The data file size is determined by `tsdb.page.count` (each page 4kB) in conf/tt.conf. There will be only meta file for a day no matter how may data files in a day.
 > * You can specify the granularity you want to start a new meta file as `tsdb.rotation.frequency` (default: 1d). 
 
-## 2.2 WRITE one data point with two tags (metric name: test.cpu.usr, tag: host=foo cpu=1, timestamp: 1633412175, value=123)
+## 2.2 WRITE a data point with two tags 
+
+Data point metric name: test.cpu.usr, tag: host=foo cpu=1, timestamp: 1633412175, value=123
 
     curl -v -XPOST 'http://localhost:6182/api/put' -d 'put test.cpu.usr 1633412175 123 host=foo cpu=1'
 
