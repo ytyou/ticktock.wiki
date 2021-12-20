@@ -20,7 +20,7 @@ Table of Contents
 
 >[2.7 Query metric names](https://github.com/ytyou/ticktock/wiki/Usage-Examples#27-query-metric-names)
 
-[3 Python examples](https://github.com/ytyou/ticktock/wiki/Usage-Examples3-python-examples)
+[3 Python examples](https://github.com/ytyou/ticktock/wiki/Usage-Examples#3-python-examples)
 >[3.1 Write with TCP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#31-write-with-tcp)
 
 >[3.2 Write with UDP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#32-write-with-udp)
