@@ -5,6 +5,7 @@
 # 2. [Quick Start with a Docker Demo](https://github.com/ytyou/ticktock/wiki/Docker-Demo)
 
 # 3. [User Guide](https://github.com/ytyou/ticktock/wiki/User-Guide)
+>## 3.1 [Usage Examples](https://github.com/ytyou/ticktock/wiki/Usage-Examples)
 
 # 4. [Developer Guide](https://github.com/ytyou/ticktock/wiki/Developer-Guide)
 
