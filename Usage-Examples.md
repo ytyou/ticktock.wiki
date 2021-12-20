@@ -66,7 +66,7 @@ If you want to use json format in PUT requests as Opentsdb APIs, you can run Tic
 
 ## 2.3 WRITE two data points with two tags
 
-    curl -v -XPOST 'http://localhost:6182/api/put' --binary-data 'put test.cpu.usr 1633412175 123 host=foo cpu=1\nput test.cpu.sys 1633412175 123 host=foo cpu=1\n'
+    curl -v -XPOST 'http://localhost:6182/api/put' --data-binary 'put test.cpu.usr 1633412175 123 host=foo cpu=1\nput test.cpu.sys 1633412175 123 host=foo cpu=1\n'
 
 ## 2.4 READ a metric testM1 average value since 1600000000 epoch time (second) to the current time. 
 
