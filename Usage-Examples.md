@@ -38,7 +38,7 @@ Metric names, tag names, and tag values all has to be ASCII encoded. TickTock do
 
 ### 1.2.2 data point in json format
 
-If you want to use json format in PUT requests as Opentsdb APIs, you can run TickTock with configuration `--http.request.format=json`. Please refer to [Usage section 2.3](https://github.com/ytyou/ticktock/wiki/User-Guide#23-set-configuration-options-in-ticktock-docker) above.
+If you want to use json format in PUT requests as Opentsdb APIs, you can run TickTock with configuration `--http.request.format=json`. Please refer to [User Guide section 2.3](https://github.com/ytyou/ticktock/wiki/User-Guide#23-set-configuration-options-in-ticktock-docker) above.
 
 
 # 2 CURL examples with HTTP 
@@ -74,12 +74,12 @@ If you want to use json format in PUT requests as Opentsdb APIs, you can run Tic
 
    ![Example: query data](https://github.com/ytyou/ticktock/blob/main/docs/images/DockerQueryData.jpg)
 
-Note the `avg`, time series aggregator. It will aggregate all data points of the related time series at each timestamp to a single data point. In this example, testM1 has only 1 time series (it doesn't have tags), so you won't see the difference. But let say, if we insert two data points:
+Note the `avg`, time series aggregator. It will aggregate all data points of the related time series at each timestamp to a single data point. In this example, testM1 has only 1 time series (with tag host=foo), so you won't see the difference. But let say, if we insert two data points:
 
     curl -v -XPOST 'http://localhost:6182/api/put' -d 'put testM1 1633412175 123 host=foo'
-    curl -v -XPOST 'http://localhost:6182/api/put' -d 'put testM1 1633412175 321 host=goo'
+    curl -v -XPOST 'http://localhost:6182/api/put' -d 'put testM1 1633412175 125 host=goo'
 
-Metric testM1 will have two data points from two time series (host=foo and host=goo) at timestamp 1633412175. The above query `m=avg:testM1` will return the average value as `222` (i.e, (123+312)/2).
+Metric testM1 will have two data points from two time series (host=foo and host=goo) at timestamp 1633412175. The above query `m=avg:testM1` will return the average value as `124` (i.e, (123+125)/2).
 
 The aggregator options are:
 * avg
@@ -120,4 +120,120 @@ You can use, e.g.,
 * `10m-avg`, average of all data points in 10 minutes
 * `10m-count`, count of all data points in 10 minutes
 * `10m-max`, max value of all data points in 10 minutes
+
+# 3 Python Examples
+
+We provide several simple python examples below. If you want to use Python to talk with TickTock, we recommend tcollector, OpenTSDB official collector. If you use Python3, please use our forked version in https://github.com/ylin30/tcollector. The official TCollector has bugs with Python3 and doesn't work.
+
+## 3.1 WRITE with TCP
+
+This example writes two data points in plain format with TCP request. The code is checked in source code dir as `ticktock/api-examples/python/tcp_plain_writer.py`.
+
+    #!/usr/bin/env python3
+    
+    import socket
+    import sys
+    import time
+    
+    if len(sys.argv) != 3:
+        print("Usage: python tcp_plain_writer.py <host> <port>")
+        sys.exit(1);
+    else:
+        HOST = sys.argv[1]
+        PORT = int(sys.argv[2])
+
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM);
+        s.connect((HOST, PORT))
+        print('connect to', HOST, PORT)
+        put_data_point1 = 'put tcp.cpu.usr 1633412275 20 host=foo cpu=1';
+        put_data_point2 = 'put tcp.cpu.sys 1633412275 20 host=foo cpu=1';
+        # Note each PUT request must be ended with '\n'
+        req = put_data_point1 +'\n'+put_data_point2+'\n';
+
+        s.sendall(req.encode('utf-8'));
+
+        # We need to sleep a few seconds before close the socket in this example.
+        # Otherwise TickTock server might not be able to read data as the socket is closed too early.
+        time.sleep(5)
+
+        print("Done sending two put reqeuests:\n"+req);
+        s.close();
+    except socket.error as e:
+        print("Exception: %s", e)
+
+
+## 3.2 WRITE with UDP
+
+This example writes two data points in plain format with TCP request. The code is checked in source code dir as `ticktock/api-examples/python/udp_plain_writer.py`. **Note that you need to enable UDP write in TickTock config, `udp.server.enabled = true`**
+
+    #!/usr/bin/env python3
+    
+    import socket
+    import sys
+    import time
+    
+    if len(sys.argv) != 3:
+        print("Usage: python udp_plain_writer.py <host> <port>")
+        sys.exit(1);
+    else:
+        HOST = sys.argv[1]
+        PORT = int(sys.argv[2])
+
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM);
+        s.connect((HOST, PORT))
+        print('connect to', HOST, PORT)
+        put_data_point1 = 'put udp.cpu.usr 1633412275 20 host=foo cpu=1';
+        put_data_point2 = 'put udp.cpu.sys 1633412275 20 host=foo cpu=1';
+        # Note each PUT request must be ended with '\n'
+        req = put_data_point1 +'\n'+put_data_point2+'\n';
+
+        s.sendall(req.encode('utf-8'));
+
+        # We need to sleep a few seconds before close the socket in this example.
+        # Otherwise TickTock server might not be able to read data as the socket is closed too early.
+        time.sleep(5)
+
+        print("Done sending two put reqeuests:\n"+req);
+        s.close();
+    except socket.error as e:
+        print("Exception: %s", e)
+
+
+## 3.3 WRITE with HTTP, plain data format
+
+This example writes two data points in plain format with HTTP request. The code is checked in source code dir as `ticktock/api-examples/python/http_plain_writer.py`.
+
+    import sys
+
+    PY3 = sys.version_info[0] > 2
+    if PY3:
+        from urllib.request import Request, urlopen # pylint: disable=maybe-no-member,no-name-in-module,import-error
+        from urllib.error import HTTPError, URLError # pylint: disable=maybe-no-member,no-name-in-module,import-error
+    else:
+        from urllib2 import Request, urlopen, HTTPError, URLError # pylint: disable=maybe-no-member,no-name-in-module,import-error
+    
+    if len(sys.argv) != 3:
+        print("Usage: python http_plain_writer.py <host> <port>")
+        sys.exit(1);
+    else:
+        HOST = sys.argv[1]
+        PORT = sys.argv[2]
+    
+    try:
+        url = "http://%s:%s/api/put" % (HOST, PORT)
+        req = Request(url)
+        req.add_header('Content-type', 'application/text')
+
+        put_data_point1 = 'put http.cpu.usr 1633412175 20 host=foo cpu=1';
+        put_data_point2 = 'put http.cpu.sys 1633412175 20 host=foo cpu=1';
+        put_req = put_data_point1 +'\n'+put_data_point2+'\n';
+
+        response = urlopen(req, put_req.encode())
+        print("Received response:", response.getcode())
+    except HTTPError as e1:
+        print("HTTP Exception:", e1)
+    except URLError as e2:
+        print("URL Exception:", e2)
 
