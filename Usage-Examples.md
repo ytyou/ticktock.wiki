@@ -6,7 +6,19 @@ Table of Contents
 >[1.2. Two data point formats, plain and json](https://github.com/ytyou/ticktock/wiki/Usage-Examples#12-two-data-point-formats-plain-and-json)
 
 [2 Curl examples with HTTP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#2-curl-examples-with-http)
->
+>[2.1 write a data point](https://github.com/ytyou/ticktock/wiki/Usage-Examples#21-write-a-data-point)
+
+>[2.2 Write a data point with two tags](https://github.com/ytyou/ticktock/wiki/Usage-Examples#22-write-a-data-point-with-two-tags)
+
+>[2.3 Write two data points with two tags](https://github.com/ytyou/ticktock/wiki/Usage-Examples#23-write-two-data-points-with-two-tags)
+
+>[2.4 read a metric with start time](https://github.com/ytyou/ticktock/wiki/Usage-Examples#24-read-a-metric-testm1-average-value-since-1600000000-epoch-time-second-to-the-current-time)
+
+>[2.5 Read a metric with start & end time](https://github.com/ytyou/ticktock/wiki/Usage-Examples#25-read-a-metric-testm1-since-1600000000-epoch-time-second-to-1633412176)
+
+>[2.6 Read a metric with downsample aggregator](https://github.com/ytyou/ticktock/wiki/Usage-Examples#26-read-a-metric-cpuusr-with-downsample-aggregator)
+
+>[2.7 Query metric names](https://github.com/ytyou/ticktock/wiki/Usage-Examples#27-query-metric-names)
 
 [3 Python examples](https://github.com/ytyou/ticktock/wiki/Usage-Examples3-python-examples)
 >[3.1 Write with TCP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#31-write-with-tcp)
@@ -34,7 +46,7 @@ For **writes**, TickTock supports three protocols, TCP, UDP, and HTTP, at the sa
 > > A reliable streaming protocol providing _once and only once_ semantics. You don't need to worry if your data will be lost or received more than once in server side. However, keep in mind that TCP write requests will be returned immediately without waiting for server responses. The write requests must fail to be applied to disks even though they were received by TickTock server. So we call TCP write async write. 
 > > You can update port in config, `tcp.server.port = 6181`
 * UDP: 
-> > A unreliable connectionless protocol. Compared with TCP, UDP is faster but less reliable without _once and only once_ semantics, which means that requests might be received multiple times or lost by TickTock server. As TCP, UDP requests will be returned immediately without waiting for response.  
+> > An unreliable connectionless protocol. Compared with TCP, UDP is faster but less reliable without _once and only once_ semantics, which means that requests might be received multiple times or lost by TickTock server. As TCP, UDP requests will be returned immediately without waiting for response.  
 > > UDP is disabled by default. To enable UDP, you need to set explicitly in config, `udp.server.enabled = true`.
 > > It uses same port as TCP in config, `tcp.server.port = 6181`
 * HTTP
@@ -151,6 +163,17 @@ You can use, e.g.,
 * `10m-avg`, average of all data points in 10 minutes
 * `10m-count`, count of all data points in 10 minutes
 * `10m-max`, max value of all data points in 10 minutes
+
+## 2.7 Query metric names
+
+To query existing metric names starting with 'test':
+
+    curl -v 'http://localhost:6189/api/suggest?type=metrics&q=test'
+
+It will return, e.g., 
+
+    ["test.cpu.sys","test.cpu.sys1","test.cpu.usr","test.cpu.usr1"]
+
 
 # 3 Python Examples
 
