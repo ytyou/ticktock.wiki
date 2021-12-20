@@ -2,7 +2,18 @@ Table of Contents
 
 [1 General Information](https://github.com/ytyou/ticktock/wiki/Usage-Examples#1-general-information)
 >[1.1 Support three protocols, TCP, UDP, and HTTP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#11-support-three-protocols-tcp-udp-and-http)
+
 >[1.2. Two data point formats, plain and json](https://github.com/ytyou/ticktock/wiki/Usage-Examples#12-two-data-point-formats-plain-and-json)
+
+[2 Curl examples with HTTP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#2-curl-examples-with-http)
+>
+
+[3 Python examples](https://github.com/ytyou/ticktock/wiki/Usage-Examples3-python-examples)
+>[3.1 Write with TCP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#31-write-with-tcp)
+
+>[3.2 Write with UDP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#32-write-with-udp)
+
+>[3.3 Write with HTTP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#33-write-with-http)
 
 # 1 General information
 ## 1.1 Support three protocols, TCP, UDP, and HTTP
