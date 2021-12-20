@@ -15,6 +15,16 @@ Table of Contents
 
 >[3.3 Write with HTTP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#33-write-with-http)
 
+[4 Java examples](https://github.com/ytyou/ticktock/wiki/Usage-Examples#4-java-examples)
+
+[5 C/C++ examples](https://github.com/ytyou/ticktock/wiki/Usage-Examples#5-cc-examples)
+> [5.1 TCP client stress test](https://github.com/ytyou/ticktock/wiki/Usage-Examples#51-tcp-client-stress-test)
+
+> [5.2 Inspect client](https://github.com/ytyou/ticktock/wiki/Usage-Examples#52-inspect-client)
+
+> [5.3 Backfill client](https://github.com/ytyou/ticktock/wiki/Usage-Examples#53-backfill-client)
+
+
 # 1 General information
 ## 1.1 Support three protocols, TCP, UDP, and HTTP
 
@@ -222,7 +232,7 @@ This example writes two data points in plain format with TCP request. The code i
         print("Exception: %s", e)
 
 
-## 3.3 WRITE with HTTP, plain data format
+## 3.3 WRITE with HTTP
 
 This example writes two data points in plain format with HTTP request. The code is checked in source code dir as `ticktock/api-examples/python/http_plain_writer.py`.
 
@@ -257,4 +267,26 @@ This example writes two data points in plain format with HTTP request. The code 
         print("HTTP Exception:", e1)
     except URLError as e2:
         print("URL Exception:", e2)
+
+# 4 Java examples
+
+# 5 C/C++ examples
+## 5.1 TCP client stress test
+
+This example kicks off several threads to stress-test TickTock. Each thread writes data points continually to TickTock with TCP protocol. Data points are in plain format. The code is checked in source code dir as `ticktock/tools/client_tcp.c`.
+
+## 5.2 Inspect client
+
+This example inspects TickTock data files and metadata files. The code is checked in source code dir as `ticktock/tools/inspect.cpp`. If you build with 'make all', there will be a binary in `<ticktock>/bin/inspect`. Examples:
+
+    ./inspect /var/ticktock/data/1633392000.1633478400.0
+    ./inspect -a /var/ticktock/data/1633392000.1633478400.0
+
+BTW, metadata files are plain text files. You can open them with, e.g., `vim 1633392000.1633478400.meta`.
+
+## 5.3 Backfill client
+
+This example backfills data to TickTock by reading append log files. The code is checked in source code dir as `ticktock/tools/backfill.cpp`. If you build with 'make all', there will be a binary in `<ticktock>/bin/backfill`.
+
+
 
