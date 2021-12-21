@@ -79,6 +79,15 @@ Metric names, tag names, and tag values all has to be ASCII encoded. TickTock do
 
 If you want to use json format in PUT requests as Opentsdb APIs, you can run TickTock with configuration `--http.request.format=json`. Please refer to [User Guide section 2.3](https://github.com/ytyou/ticktock/wiki/User-Guide#23-set-configuration-options-in-ticktock-docker).
 
+A simple write in json is like this:
+    
+    curl -v -XPOST 'http://localhost:6182/api/put' -d '[{"metric":"testM1","value":2.33266,"timestamp":1514779734,"tags":{"host":"foo"}}]'
+
+Compared with plain format:
+
+    curl -v -XPOST 'http://localhost:6182/api/put' -d 'put testM1 1514779734 2.33266 host=foo'
+
+We strongly recommend our default format, plain, due to its simplicity and that Json consumes much more processing power.
 
 # 2 CURL examples with HTTP 
 
