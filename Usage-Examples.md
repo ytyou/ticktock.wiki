@@ -46,7 +46,7 @@ For **writes**, TickTock supports three protocols, TCP, UDP, and HTTP, at the sa
 > > A reliable streaming protocol providing _once and only once_ semantics. You don't need to worry about if your data will be lost or received more than once in server side. However, keep in mind that TCP write requests will be returned immediately without waiting for server responses. The write requests might fail to be applied to disks even though they were received by TickTock server. So we call TCP write async write. 
 > > You can update port in config, `tcp.server.port = 6181`
 * UDP: 
-> > An unreliable connectionless protocol. Compared with TCP, UDP is faster but less reliable without _once and only once_ semantics, which means that requests might be received multiple times or lost by TickTock server. As TCP, UDP requests will be returned immediately without waiting for response.  
+> > An unreliable connectionless protocol. Compared with TCP, UDP is faster but less reliable without _once and only once_ semantics, which means that requests might be received multiple times or not at all by TickTock server. As TCP, UDP requests will be returned immediately without waiting for response.  
 > > UDP is disabled by default. To enable UDP, you need to set explicitly in config, `udp.server.enabled = true`.
 > > It uses same port as TCP in config, `tcp.server.port = 6181`
 * HTTP
@@ -77,14 +77,14 @@ Metric names, tag names, and tag values all has to be ASCII encoded. TickTock do
 
 ### 1.2.2 data point in json format
 
-If you want to use json format in PUT requests as Opentsdb APIs, you can run TickTock with configuration `--http.request.format=json`. Please refer to [User Guide section 2.3](https://github.com/ytyou/ticktock/wiki/User-Guide#23-set-configuration-options-in-ticktock-docker) above.
+If you want to use json format in PUT requests as Opentsdb APIs, you can run TickTock with configuration `--http.request.format=json`. Please refer to [User Guide section 2.3](https://github.com/ytyou/ticktock/wiki/User-Guide#23-set-configuration-options-in-ticktock-docker).
 
 
 # 2 CURL examples with HTTP 
 
 ## 2.1 WRITE a data point
 
-data point metric name: testM1, tag: host=foo, timestamp: 1633412175, value=123
+Data point metric name: testM1, tag: host=foo, timestamp: 1633412175, value=123
 
     curl -v -XPOST 'http://localhost:6182/api/put' -d 'put testM1 1633412175 123 host=foo'
 
@@ -108,6 +108,8 @@ Data point metric name: test.cpu.usr, tag: host=foo cpu=1, timestamp: 1633412175
     curl -v -XPOST 'http://localhost:6182/api/put' -d 'put test.cpu.usr 1633412175 123 host=foo cpu=1'
 
 ## 2.3 WRITE two data points with two tags
+
+Note: please use `\n` between two put requests, and the `--data-binary` option (`-d` does not work as it will eat up `\n`).
 
     curl -v -XPOST 'http://localhost:6182/api/put' --data-binary 'put test.cpu.usr 1633412175 123 host=foo cpu=1\nput test.cpu.sys 1633412175 123 host=foo cpu=1\n'
 
