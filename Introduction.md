@@ -3,7 +3,7 @@ TickTock is an open source Time Series DataBase (TSDB) for DevOps, Internet of T
 ## Design Goals
 
 * **Low resource requirement:**
-  - It can run even with very low resources.
+  - It can run even with very low resources, e.g., Raspberry PI-zero with single core CPU(ARM 32bit) and 512MB memory, costing only $10.
 * **High performance:** 
   - At least 10X better than OpenTSDB, competitive to the best TSDBs like InfluxDB.
 * **Easy to install and maintain:** 
