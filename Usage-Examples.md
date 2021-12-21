@@ -43,7 +43,7 @@ Table of Contents
 For **writes**, TickTock supports three protocols, TCP, UDP, and HTTP, at the same time. We will provide examples in the rest of this wiki.
 
 * TCP: 
-> > A reliable streaming protocol providing _once and only once_ semantics. You don't need to worry about if your data will be lost or received more than once in server side. However, keep in mind that TCP write requests will be returned immediately without waiting for server responses. The write requests must fail to be applied to disks even though they were received by TickTock server. So we call TCP write async write. 
+> > A reliable streaming protocol providing _once and only once_ semantics. You don't need to worry about if your data will be lost or received more than once in server side. However, keep in mind that TCP write requests will be returned immediately without waiting for server responses. The write requests might fail to be applied to disks even though they were received by TickTock server. So we call TCP write async write. 
 > > You can update port in config, `tcp.server.port = 6181`
 * UDP: 
 > > An unreliable connectionless protocol. Compared with TCP, UDP is faster but less reliable without _once and only once_ semantics, which means that requests might be received multiple times or lost by TickTock server. As TCP, UDP requests will be returned immediately without waiting for response.  
