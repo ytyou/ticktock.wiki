@@ -304,6 +304,8 @@ This example writes two data points in plain format with HTTP request. The code 
 
 # 4 Java examples
 
+The example first writes two data points (HTTP in plain format) to TickTock, and then query the data point with HTTP request. The code is checked in source code dir [here](https://github.com/ytyou/ticktock/tree/main/api-examples/java/src/main/java/com/ticktock).
+
 # 5 C/C++ examples
 ## 5.1 TCP client stress test
 
