@@ -230,7 +230,7 @@ This example writes two data points in plain format with TCP request. The code i
 
 ## 3.2 WRITE with UDP
 
-This example writes two data points in plain format with TCP request. The code is checked in source code dir as `ticktock/api-examples/python/udp_plain_writer.py`. **Note that you need to enable UDP write in TickTock config, `udp.server.enabled = true`**
+This example writes two data points in plain format with UDP request. The code is checked in source code dir as `ticktock/api-examples/python/udp_plain_writer.py`. **Note that you need to enable UDP write in TickTock config, `udp.server.enabled = true`**
 
     #!/usr/bin/env python3
     
