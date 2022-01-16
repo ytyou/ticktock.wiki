@@ -6,10 +6,49 @@ Here we would like to present you TickTock performance on [RaspberryPI](https://
 * It is affordable, ranged from $4 to $75.
 * while it has cpu, memory, network, and disk, and runs a full OS. 
 
-The figure shows a [PI-zero-W](https://www.raspberrypi.com/products/raspberry-pi-zero-w/) with 1GHz single-core CPU (ARMv6), 512MB memory, 802.11 b/g/n wireless LAN, running Raspberry PI OS (RaspBian), a Debian-basedd 32 bit Linux OS. And it costs only $10. PI-zero-W is the lowest and cheapest PI model with a full OS and wireless LAN. PI pico is cheaper ($4) but it is a Micro Control Unit (MCU) and not designed to run general applications. In this performance evaluation, we used PI-zero-W to show how TickTock performs in such a small IoT device. 
+The figure shows a [PI-zero-W](https://www.raspberrypi.com/products/raspberry-pi-zero-w/) with 1GHz single-core CPU (ARMv6), 512MB memory, 802.11 b/g/n wireless LAN, running Raspberry PI OS (RaspBian), a Debian-basedd 32 bit Linux OS. And it costs only $10. 
 
-# 2. IotDB benchmark Introduction
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/PI-zero-w.jpeg" alt="alt textPI-zero-W single board computer" width="300">
+</p>
 
+PI-zero-W is the lowest and cheapest PI model with a full OS and wireless LAN. PI pico is cheaper ($4) but it is a Micro Control Unit (MCU) and not designed to run general applications. In this performance evaluation, we used PI-zero-W to show how TickTock performs in such a small IoT device. 
+
+# 2. IoTDB-benchmark Introduction
+
+We select [IoTDB-benchmark](https://github.com/thulab/iotdb-benchmark) for performance evaluation. IoTDB-benchmark is developed by THULAB in Tsinghua University, Beijing, to compare the performance of different TSDBs with flexible test settings and IoT industrial scenarios. It was published in CoRR 2019 (Computing Research Repository). You can download the [PDF paper here](https://arxiv.org/pdf/1901.08304.pdf). 
+
+> @article{DBLP:journals/corr/abs-1901-08304,
+>  author    = {Rui Liu and Jun Yuan},
+
+>  title     = {Benchmark Time Series Database with IoTDB-Benchmark for IoT Scenarios},
+
+>  journal   = {CoRR},
+
+>  volume    = {abs/1901.08304},
+
+>  year      = {2019},
+
+>  url       = {http://arxiv.org/abs/1901.08304},
+
+>  eprinttype = {arXiv},
+>  eprint    = {1901.08304},
+>  timestamp = {Sat, 02 Feb 2019 16:56:00 +0100},
+>  biburl    = {https://dblp.org/rec/journals/corr/abs-1901-08304.bib},
+>  bibsource = {dblp computer science bibliography, https://dblp.org}
+>}
+
+
+IoTDB-benchmark simulates a wind power company operating several wind farms. There are many wind turbines (i.e., devices) in a wind farm, and each device has many sensors to collect different metrics such as wind speed, temperature etc periodically and sent to TSDBs. 
+
+IoTDB-benchmark is a great benchmark due to the followings:
+
+* It provides detailed measurement metrics such as throughput, latency (average, p10, p25, median, p75, p95, p99, p999).
+* It provides adaptors to various TSDBs such as InfluxDB, OpenTSDB, TimescaleDB. TickTock reuses the adaptor for OpenTSDB. By the way, THULAB in Tsinghua University also developed a TSDB, [IoTDB](https://github.com/thulab/iotdb) which is an Apache project. So the benchmark also supports IoTDB.
+* It supports Out-Of-Order write which is a common scenario but not supported by many other TSDB benchmarks or TSDBs.
+* It provides various data distributions to simulate industrial scenarios. 
+
+IoTDB-benchmark provides an opened-source implementation in [github/iotdb-benchmark](https://github.com/thulab/iotdb-benchmark). We used a forked version of it in [github.com/ytyou/iotdb-benchmark](https://github.com/ytyou/iotdb-benchmark). Please read [the user guide](https://github.com/ytyou/iotdb-benchmark/wiki/User-Guide).
 
 # 3. Experiment settings
 # 4. Write-only cases
