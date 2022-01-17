@@ -82,7 +82,7 @@ We run a TickTock in a PI-zero-W, and IoTDB-benchmark in an Ubuntu laptop (spec:
 ## 4.1. Throughput (DataPoint/second)
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/WO_tcp_throughput.jpg" alt="Throughput (DataPoint/Second)" width="450">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/WO_tcp_throughput.jpg" alt="Throughput (DataPoint/Second)" width="420">
 </p>
 
 Based on our observation, the max throughput TickTock achieves is over 58K data points/second when client number is 5. The throughput of 1 client is lower since CPU is not saturated yet. The throughput of 9 clients degrades due to more concurrency. 
@@ -90,9 +90,9 @@ Based on our observation, the max throughput TickTock achieves is over 58K data 
 ## 4.2. Latency
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/WO_tcp_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="450">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/WO_tcp_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="450">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/WO_tcp_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="450">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/WO_tcp_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="420">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/WO_tcp_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="420">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/WO_tcp_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="420">
 </p>
 
 In average, write operations were responded very fast, less than 1 millisecond. The percentile latencies grow as percentile grows. There was a jump from P95 to P99 latency.
