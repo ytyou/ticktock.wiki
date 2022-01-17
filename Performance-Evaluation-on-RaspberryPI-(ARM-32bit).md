@@ -6,10 +6,15 @@ Here we would like to present you TickTock performance on [RaspberryPI](https://
 * It is affordable, ranged from $4 to $75.
 * while it has cpu, memory, network, and disk, and runs a full OS. 
 
-The figure shows a [PI-zero-W](https://www.raspberrypi.com/products/raspberry-pi-zero-w/) with 1GHz single-core CPU (ARMv6), 512MB memory, 802.11 b/g/n wireless LAN, running Raspberry PI OS (RaspBian), a Debian-basedd 32 bit Linux OS. And it costs only $10. 
+The figure shows a [PI-zero-W](https://www.raspberrypi.com/products/raspberry-pi-zero-w/), a Single Board Computer (SBC) with 
+* 1GHz single-core CPU (ARMv6), 
+* 512MB memory, 
+* 802.11 b/g/n wireless LAN, 
+* running Raspberry PI OS (RaspBian), a Debian-basedd 32 bit Linux OS. 
+* And it costs only **$10**. 
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/PI-zero-w.jpeg" alt="alt textPI-zero-W single board computer" width="300">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/PI-zero-w.jpeg" alt="PI-zero-W single board computer" width="300">
 </p>
 
 PI-zero-W is the lowest and cheapest PI model with a full OS and wireless LAN. PI pico is cheaper ($4) but it is a Micro Control Unit (MCU) and not designed to run general applications. In this performance evaluation, we used PI-zero-W to show how TickTock performs in such a small IoT device. 
@@ -72,11 +77,33 @@ We run a TickTock in a PI-zero-W, and IoTDB-benchmark in an Ubuntu laptop (spec:
 * Example Config for 5 clients: [config.properties](xxx)
 * Note that:
 >* It contains out-of-order writes (OUT_OF_ORDER_RATIO=0.5)
->* A test with 1M loops for 1 client will insert 100M data points, and 900M data points for a 9 clients test.
+>* A test with 1M loops for 1 client will insert **100M data points**, and **900M data points** for a 9 clients test.
 
 ## 4.1. Throughput (DataPoint/second)
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/WO_tcp_throughput.jpg" alt="Throughput (DataPoint/Second)" width="400">
+</p>
+
+Based on our observation, the max throughput TickTock achieves is over 58K data points/second when client number is 5. The throughput of 1 client is lower since CPU is not saturated yet. The throughput of 9 clients degrades due to more concurrency. 
+
 ## 4.2. Latency
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/WO_tcp_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/WO_tcp_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/WO_tcp_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="400">
+</p>
+
+In average, write operations were responded very fast, less than 1 millisecond. The percentile latencies grow as percentile grows. There was a jump from P95 to P99 latency.
+
 ## 4.3. CPU & Memory consumption
+<p align="center">
+<img src=" " alt=" " width="300">
+</p>
+
+Based on our observation, CPUs were saturated in all cases except 1 client case. There were still plenty memories available during the tests. This demonstrates that TickTock is very memory efficient while CPU intensive. 
+
 # 5. Read-Write mixed mode
 * We will increase number of client and number of device in each test.
 * Example Config for 5 clients: [config.properties](xxx)
@@ -94,22 +121,88 @@ We run a TickTock in a PI-zero-W, and IoTDB-benchmark in an Ubuntu laptop (spec:
 
 ## 5.1. Write operations (INGESTION)
 ### 5.1.1. Throughput (DataPoint/second)
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_W_throughput.jpg" alt="Throughput (DataPoint/Second)" width="400">
+</p>
+
+Compared with write throughput (over 50k data points/second) in Write-only mode, the write throughput of Read-Write mixed mode is less than half of it, about 22k data points/second. Write throughput of 1 client test is lower than other tests. But the throughput does not degrade at all when we increased client number. 
+
 ### 5.1.2. Latency
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_W_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_W_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_W_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="400">
+</p>
+
+The write latency is still very fast, less than 1 millisecond in most cases, even in case of P99 latency. This is much better than the write-only mode write latency.
+
 ## 5.2. Read operation 1 (PRECISE_POINT)
 ### 5.2.1. Throughput (DataPoint/second)
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R1_throughput.jpg" alt="Throughput (DataPoint/Second)" width="400">
+</p>
+
 ### 5.2.2. Latency
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R1_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R1_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R1_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="400">
+</p>
+
 ## 5.3. Read operation 2 (TIME_RANGE)
 ### 5.3.1. Throughput (DataPoint/second)
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R2_throughput.jpg" alt="Throughput (DataPoint/Second)" width="400">
+</p>
+
 ### 5.3.2. Latency
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R2_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R2_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R2_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="400">
+</p>
+
 ## 5.4. Read operation 3 (AGG_RANGE)
 ### 5.4.1. Throughput (DataPoint/second)
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R3_throughput.jpg" alt="Throughput (DataPoint/Second)" width="400">
+</p>
+
 ### 5.4.2. Latency
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R3_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R3_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R3_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="400">
+</p>
+
 ## 5.5. Read operation 4 (GROUP_BY)
 ### 5.5.1. Throughput (DataPoint/second)
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R4_throughput.jpg" alt="Throughput (DataPoint/Second)" width="400">
+</p>
+
 ### 5.5.2. Latency
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R4_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R4_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R4_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="400">
+</p>
+
 ## 5.6. Read operation 5 (LATEST_POINT)
 ### 5.6.1. Throughput (DataPoint/second)
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R5_throughput.jpg" alt="Throughput (DataPoint/Second)" width="400">
+</p>
+
 ### 5.6.2. Latency
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R5_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R5_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R5_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="400">
+</p>
+
 # 6. Compared with InfluxDB
 ## 6.1. Write operations (INGESTION)
 ### 6.1.1. Throughput (DataPoint/second)
