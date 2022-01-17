@@ -47,7 +47,7 @@ Table of Contents
 
 # 1. RaspberryPI Introduction
 
-Here we would like to present you TickTock performance on [RaspberryPI](https://www.raspberrypi.org/), the most popular IoT devices. RaspberryPI is a series of tiny and affordable single board computers developed in UK, which has been sold over 40 million units since 2012. It has been used extensively in hobby and industry projects like Robotics, environment monitoring etc. 
+Here we would like to present you TickTock performance on [RaspberryPI](https://www.raspberrypi.org/), the most popular IoT devices. RaspberryPI is a series of tiny and affordable Single Board Computers (SBC) developed in UK, which has been sold over 40 million units since 2012. It has been used extensively in hobby and industry projects like Robotics, environment monitoring etc. 
 
 * It is tiny, as shown in the figure below. 
 * It is affordable, ranged from $4 to $75.
@@ -117,6 +117,8 @@ We run a TickTock in a PI-zero-W, and IoTDB-benchmark in an Ubuntu laptop (spec:
 >>* Number of sensor per device: 10
 >>* We scale test loads by number of client (i.e., 1, 3, 5, 7, 9).
 >>* We bind each client to one device. So we will update CLIENT_NUMBER and DEVICE_NUMBER in config.properties for each test.
+
+As mentioned above, we chose 1M loops in all tests. A 9-client write-only test with 1M loop will have 900M data points inserted. And it runs for more than 2 hours. We could have chosen more loops but the whole evaluation will take much longer time to finish. We did compare test results of 1M loops with 10M loops in one case, and they are very closed (with 5% difference). 
 
 # 4. Test scenario 1: Write-only mode
 
