@@ -16,7 +16,7 @@ PI-zero-W is the lowest and cheapest PI model with a full OS and wireless LAN. P
 
 # 2. IoTDB-benchmark Introduction
 
-We select [IoTDB-benchmark](https://github.com/thulab/iotdb-benchmark) for performance evaluation. IoTDB-benchmark is developed by THULAB in Tsinghua University, Beijing, to compare the performance of different TSDBs with flexible test settings and IoT industrial scenarios. It was published in CoRR 2019 (Computing Research Repository). You can download the [PDF paper here](https://arxiv.org/pdf/1901.08304.pdf). 
+We select [IoTDB-benchmark](https://github.com/thulab/iotdb-benchmark) for performance evaluation. IoTDB-benchmark is developed by THULAB, Tsinghua University, Beijing, to compare the performance of different TSDBs with flexible test settings and IoT industrial scenarios. It was published in CoRR 2019 (Computing Research Repository). You can download the [PDF paper here](https://arxiv.org/pdf/1901.08304.pdf). 
 
     @article{DBLP:journals/corr/abs-1901-08304,
      author    = {Rui Liu and Jun Yuan},
@@ -46,11 +46,58 @@ IoTDB-benchmark is a great benchmark due to the followings:
 IoTDB-benchmark provides an opened-source implementation in [github/iotdb-benchmark](https://github.com/thulab/iotdb-benchmark). We used a forked version of it in [github.com/ytyou/iotdb-benchmark](https://github.com/ytyou/iotdb-benchmark). Please read [the user guide](https://github.com/ytyou/iotdb-benchmark/wiki/User-Guide).
 
 # 3. Experiment settings
+## 3.1. Hardware
+
+We run a TickTock in a PI-zero-W, and IoTDB-benchmark in an Ubuntu laptop (spec: xxx). The laptop connects a wireless router (spec: xxx) through a wired connection. The PI-zero-W connects the router with 2.4GHz wireless connection. 
+ 
+## 3.2. Software
+
+* TickTock
+>* Version: 0.3.8
+>* Config: [tt.conf](xxx)
+>* Important settings:
+>>* Use TCP protocol for writes, and HTTP for reads
+>>* Page count: 1024
+
+* IoTDB-benchmark
+>* Version: [github.com/ytyou/iotdb-benchmark/tree/dev](https://github.com/ytyou/iotdb-benchmark/tree/dev)
+>* We test two modes: 
+>>* Write-only: We aim to evaluate TickTock in the scenario of 100% writes.  
+>>* Read-Write: We aim to evaluate TickTock in the scenario of mixed reads(50%) and writes(50%).
+>* Important settings:
+>>* Loop: 1M (which keeps TickTock run for more than 2 hours in each test with specific client number and device number)
+>>* Number of sensor per device: 10
+>>* We scale test loads by number of client (i.e., 1, 3, 5, 7, 9).
+>>* We bind each client to one device. So we will update CLIENT_NUMBER and DEVICE_NUMBER in config.properties for each test.
+
 # 4. Write-only mode
+
+* We will increase number of client and number of device in each test.
+* Example Config for 5 clients: [config.properties](xxx)
+* Note that:
+>* It contains out-of-order writes (OUT_OF_ORDER_RATIO=0.5)
+>* A test with 1M loops for 1 client will insert 100M data points, and 900M data points for a 9 clients test.
+
 ## 4.1. Throughput (DataPoint/second)
 ## 4.2. Latency
 ## 4.3. CPU & Memory consumption
 # 5. Read-Write mixed mode
+* We will increase number of client and number of device in each test.
+* Example Config for 5 clients: [config.properties](xxx)
+* Note that:
+>* Read write distribution:
+>>* write(INGESTION): 50%
+>>* read: 50% whereas:
+>>>* PRECISE_POINT: 10%
+>>>* TIME_RANGE: 10%
+>>>* AGG_RANGE: 10%
+>>>* GROUP_BY: 10%
+>>>* LATEST_POINT: 10%
+
+>* It contains out-of-order writes (OUT_OF_ORDER_RATIO=0.5)
+>* A test with 1M loops for 1 client will insert 50M data points, and 450M data points for a 9 clients test.
+
+
 ## 5.1. Write operations (INGESTION)
 ### 5.1.1. Throughput (DataPoint/second)
 ### 5.1.2. Latency
