@@ -6,7 +6,7 @@ Table of Contents
 
 [3. Experiment Settings](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#3-experiment-settings)
 
-[4. Write-only Mode](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#4-write-only-mode)
+[4. Test scenario 1: Write-only Mode](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#4-write-only-mode)
 
 >[4.1 Throughput](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#41-throughput-datapointsecond)
 
@@ -14,7 +14,7 @@ Table of Contents
 
 >[4.3 CPU and Memory consumption](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#43-cpu--memory-consumption)
 
-[5. Read-Write Mixed Mode](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#5-read-write-mixed-mode)
+[5. Test scenario 2: Read-Write Mixed Mode](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#5-read-write-mixed-mode)
 
 >[5.1 Write operation](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#51-write-operations-ingestion)
 
@@ -28,7 +28,7 @@ Table of Contents
 
 >[5.6 Read operation 5 (LATEST_POINT)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#56-read-operation-5-latest_point)
 
-[6. Compared With Influxdb](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#6-compared-with-influxdb)
+[6. Test scenario 3: Compared With Influxdb](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#6-compared-with-influxdb)
 
 >[6.1 Write operation (INGESTION](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#61-write-operations-ingestion)
 
@@ -118,7 +118,7 @@ We run a TickTock in a PI-zero-W, and IoTDB-benchmark in an Ubuntu laptop (spec:
 >>* We scale test loads by number of client (i.e., 1, 3, 5, 7, 9).
 >>* We bind each client to one device. So we will update CLIENT_NUMBER and DEVICE_NUMBER in config.properties for each test.
 
-# 4. Write-only mode
+# 4. Test scenario 1: Write-only mode
 
 * We will increase number of client and number of device in each test.
 * Example Config for 5 clients: [config.properties](xxx)
@@ -156,7 +156,7 @@ The above figure shows the latency of 1 client test. Other client tests are simi
 
 Based on our observation, CPUs were saturated in all cases except 1 client case. There were still plenty memories available during the tests. This demonstrates that TickTock is very memory efficient while CPU intensive. 
 
-# 5. Read-Write mixed mode
+# 5. Test scenario 2: Read-Write mixed mode
 * We will increase number of client and number of device in each test.
 * Example Config for 5 clients: [config.properties](xxx)
 * Note that:
@@ -261,7 +261,7 @@ Other read operations below have very similar pattern as PRECISION_POINT read. W
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R5_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="430">
 </p>
 
-# 6. Compared with InfluxDB
+# 6. Test scenario 3: Compared with InfluxDB
 ## 6.1. Write operations (INGESTION)
 ### 6.1.1. Throughput (DataPoint/second)
 ### 6.1.2. Latency
