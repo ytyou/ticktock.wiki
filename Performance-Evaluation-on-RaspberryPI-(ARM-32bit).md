@@ -92,10 +92,15 @@ Based on our observation, the max throughput TickTock achieves is over 58K data 
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/WO_tcp_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="430">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/WO_tcp_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="430">
+</p>
+
+In average, write operations were responded very fast, less than 1 millisecond. Latency increases while client number increases. We think it is due to more concurrency in processing requests.
+
+<p>
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/WO_tcp_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="430">
 </p>
 
-In average, write operations were responded very fast, less than 1 millisecond. The percentile latencies grow as percentile grows. There was a jump from P95 to P99 latency.
+The above figure shows the latency of 1 client test. Other client tests are similar. The percentile latencies grow as percentile grows, as expected. There was a jump from P95 to P99 latency.
 
 ## 4.3. CPU & Memory consumption
 <p align="center">
