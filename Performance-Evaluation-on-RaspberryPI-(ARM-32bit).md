@@ -25,12 +25,8 @@ We select [IoTDB-benchmark](https://github.com/thulab/iotdb-benchmark) for perfo
      volume    = {abs/1901.08304},
      year      = {2019},
      url       = {http://arxiv.org/abs/1901.08304},
-     eprinttype = {arXiv},
-     eprint    = {1901.08304},
      timestamp = {Sat, 02 Feb 2019 16:56:00 +0100},
-     biburl    = {https://dblp.org/rec/journals/corr/abs-1901-08304.bib},
-     bibsource = {dblp computer science bibliography, https://dblp.org}
-    }
+     }
 
 
 IoTDB-benchmark simulates a wind power company operating several wind farms. There are many wind turbines (i.e., devices) in a wind farm, and each device has many sensors to collect different metrics such as wind speed, temperature etc periodically and sent to TSDBs. 
@@ -87,16 +83,14 @@ We run a TickTock in a PI-zero-W, and IoTDB-benchmark in an Ubuntu laptop (spec:
 * Note that:
 >* Read write distribution:
 >>* write(INGESTION): 50%
->>* read: 50% whereas:
->>>* PRECISE_POINT: 10%
->>>* TIME_RANGE: 10%
->>>* AGG_RANGE: 10%
->>>* GROUP_BY: 10%
->>>* LATEST_POINT: 10%
-
->* It contains out-of-order writes (OUT_OF_ORDER_RATIO=0.5)
->* A test with 1M loops for 1 client will insert 50M data points, and 450M data points for a 9 clients test.
-
+>>>* It contains out-of-order writes (OUT_OF_ORDER_RATIO=0.5)
+>>>* A test with 1M loops for 1 client will insert 50M data points, and 450M data points for a 9 clients test.
+>>* read: 50% evenly distributed in 5 types of reads:
+>>>* 10% PRECISE_POINT( i.e., select v1... from data where time=? and device in ?)
+>>>* 10% TIME_RANGE(i.e., select v1... from data where time > ? and time < ? and device in ?)
+>>>* 10% AGG_RANGE( i.e., select func(v1)... from data where device in ? and time > ? and time < ?, func() represents an aggregation function, such as avg, min, etc.)
+>>>* 10% GROUP_BY (Group by time range query)
+>>>* 10% LATEST_POINT( i.e., select time, v1... where device = ? and time = max(time))
 
 ## 5.1. Write operations (INGESTION)
 ### 5.1.1. Throughput (DataPoint/second)
