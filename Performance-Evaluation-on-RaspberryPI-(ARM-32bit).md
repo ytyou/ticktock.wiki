@@ -6,7 +6,7 @@ Table of Contents
 
 [3. Experiment Settings](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#3-experiment-settings)
 
-[4. Test scenario 1: Write-only Mode](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#4-write-only-mode)
+[4. Test scenario 1: Write-only Mode](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#4-test-scenario-1-write-only-mode)
 
 >[4.1 Throughput](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#41-throughput-datapointsecond)
 
@@ -14,7 +14,7 @@ Table of Contents
 
 >[4.3 CPU and Memory consumption](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#43-cpu--memory-consumption)
 
-[5. Test scenario 2: Read-Write Mixed Mode](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#5-read-write-mixed-mode)
+[5. Test scenario 2: Read-Write Mixed Mode](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#5-test-scenario-2-read-write-mixed-mode)
 
 >[5.1 Write operation](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#51-write-operations-ingestion)
 
@@ -28,7 +28,7 @@ Table of Contents
 
 >[5.6 Read operation 5 (LATEST_POINT)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#56-read-operation-5-latest_point)
 
-[6. Test scenario 3: Compared With Influxdb](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#6-compared-with-influxdb)
+[6. Test scenario 3: Compared With Influxdb](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#6-test-scenario-3-compared-with-influxdb)
 
 >[6.1 Write operation (INGESTION](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#61-write-operations-ingestion)
 
