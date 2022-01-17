@@ -123,7 +123,7 @@ Based on our observation, CPUs were saturated in all cases except 1 client case.
 ### 5.1.1. Throughput (DataPoint/second)
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_W_throughput.jpg" alt="Throughput (DataPoint/Second)" width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_W_throughput.jpg" alt="Throughput (DataPoint/Second)" width="430">
 </p>
 
 Compared with write throughput (over 50k data points/second) in Write-only mode, the write throughput of Read-Write mixed mode is less than half of it, about 22k data points/second. Write throughput of 1 client test is lower than other tests. But the throughput does not degrade at all when we increased client number. 
@@ -131,9 +131,9 @@ Compared with write throughput (over 50k data points/second) in Write-only mode,
 ### 5.1.2. Latency
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_W_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="500">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_W_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="500">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_W_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="500">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_W_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="430">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_W_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="430">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_W_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="430">
 </p>
 
 The write latency is still very fast, less than 1 millisecond in most cases, even in case of P99 latency. This is much better than the write-only mode write latency.
@@ -154,14 +154,14 @@ The write latency is still very fast, less than 1 millisecond in most cases, eve
 ## 5.3. Read operation 2 (TIME_RANGE)
 ### 5.3.1. Throughput (DataPoint/second)
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R2_throughput.jpg" alt="Throughput (DataPoint/Second)" width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R2_throughput.jpg" alt="Throughput (DataPoint/Second)" width="430">
 </p>
 
 ### 5.3.2. Latency
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R2_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="400">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R2_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="400">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R2_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R2_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="430">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R2_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="430">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R2_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="430">
 </p>
 
 ## 5.4. Read operation 3 (AGG_RANGE)
@@ -172,35 +172,35 @@ The write latency is still very fast, less than 1 millisecond in most cases, eve
 
 ### 5.4.2. Latency
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R3_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="400">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R3_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="400">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R3_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R3_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="430">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R3_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="430">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R3_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="430">
 </p>
 
 ## 5.5. Read operation 4 (GROUP_BY)
 ### 5.5.1. Throughput (DataPoint/second)
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R4_throughput.jpg" alt="Throughput (DataPoint/Second)" width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R4_throughput.jpg" alt="Throughput (DataPoint/Second)" width="430">
 </p>
 
 ### 5.5.2. Latency
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R4_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="400">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R4_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="400">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R4_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R4_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="430">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R4_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="430">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R4_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="430">
 </p>
 
 ## 5.6. Read operation 5 (LATEST_POINT)
 ### 5.6.1. Throughput (DataPoint/second)
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R5_throughput.jpg" alt="Throughput (DataPoint/Second)" width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R5_throughput.jpg" alt="Throughput (DataPoint/Second)" width="430">
 </p>
 
 ### 5.6.2. Latency
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R5_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="400">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R5_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="400">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R5_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="400">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R5_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="430">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R5_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="430">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R5_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="430">
 </p>
 
 # 6. Compared with InfluxDB
