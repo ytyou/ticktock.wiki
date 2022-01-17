@@ -12,5 +12,6 @@
 # 5. [Success stories](https://github.com/ytyou/ticktock/wiki/Success-Stories)
 
 # 6. [Performance Benchmarks](https://github.com/ytyou/ticktock/wiki/Performance-Benchmarks)
+>## 6.1 [Performance evaluation on RaspberryPI (ARM 32 bit)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit))
 
 # 7. [Releases](https://github.com/ytyou/ticktock/wiki/Releases)
