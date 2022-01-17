@@ -81,7 +81,7 @@ We select [IoTDB-benchmark](https://github.com/thulab/iotdb-benchmark) for perfo
      }
 
 
-IoTDB-benchmark simulates a wind power company operating several wind farms. There are many wind turbines (i.e., devices) in a wind farm, and each device has many sensors to collect different metrics such as wind speed, temperature etc periodically and sent to TSDBs. 
+IoTDB-benchmark simulates a wind power company operating several wind farms. There are many wind turbines (i.e., devices) in a wind farm, and each device has many sensors to collect different metrics such as wind speed, temperature etc periodically and send them to TSDBs. 
 
 IoTDB-benchmark is a great benchmark due to the followings:
 
