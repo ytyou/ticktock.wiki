@@ -16,7 +16,7 @@ Table of Contents
 
 [5. Test scenario 2: Read-Write Mixed Mode](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#5-test-scenario-2-read-write-mixed-mode)
 
->[5.1 Write operation](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#51-write-operations-ingestion)
+>[5.1 Write operation (INGESTION)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#51-write-operations-ingestion)
 
 >[5.2 Read operation 1 (PRECISION_POINT)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#52-read-operation-1-precise_point)
 
@@ -30,7 +30,7 @@ Table of Contents
 
 [6. Test scenario 3: Compared With Influxdb](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#6-test-scenario-3-compared-with-influxdb)
 
->[6.1 Write operation (INGESTION](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#61-write-operations-ingestion)
+>[6.1 Write operation (INGESTION)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#61-write-operations-ingestion)
 
 >[6.2 Read operation 1 (PRECISION_POINT)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#62-read-operation-1-precise_point)
 
