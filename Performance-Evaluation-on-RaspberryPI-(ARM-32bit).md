@@ -96,7 +96,7 @@ Based on our observation, the max throughput TickTock achieves is over 58K data 
 
 In average, write operations were responded very fast, less than 1 millisecond. Latency increases while client number increases. We think it is due to more concurrency in processing requests.
 
-<p>
+<p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/WO_tcp_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="430">
 </p>
 
