@@ -131,7 +131,7 @@ Based on our observation, CPUs were saturated in all cases except 1 client case.
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_W_throughput.jpg" alt="Throughput (DataPoint/Second)" width="430">
 </p>
 
-Compared with write throughput (over 50k data points/second) in Write-only mode, the write throughput of Read-Write mixed mode is less than half of it, about 22k data points/second. Write throughput of 1 client test is lower than other tests. But the throughput does not degrade at all when we increased client number. 
+Compared with write throughput (over 50k data points/second) in Write-only mode, the write throughput of Read-Write mixed mode is less than half of it, about 22k data points/second. Write throughput of 1 client test is lower than other tests. But the throughput does not degrade much when we increased the client number. 
 
 ### 5.1.2. Latency
 
@@ -141,7 +141,7 @@ Compared with write throughput (over 50k data points/second) in Write-only mode,
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_W_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="430">
 </p>
 
-The write latency is still very fast, less than 1 millisecond in most cases, even in case of P99 latency. This is much better than the write-only mode write latency.
+The write latency is still very fast, less than 1 millisecond in most cases, even in case of P99 latency. This is much better than the write-only mode whose P99 latency is over 100 milliseconds.
 
 ## 5.2. Read operation 1 (PRECISE_POINT)
 ### 5.2.1. Throughput (DataPoint/second)
@@ -149,12 +149,18 @@ The write latency is still very fast, less than 1 millisecond in most cases, eve
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R1_throughput.jpg" alt="Throughput (DataPoint/Second)" width="400">
 </p>
 
+Read throughput was stable while we increased the client number.
+
 ### 5.2.2. Latency
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R1_latency.jpg" alt="Percentile latencies (ms) of all client tests" width="400">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R1_latency_avg_p99.jpg" alt="Avg and P99 latency (ms) " width="400">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/RW_tcp_R1_latency_c1.jpg" alt="Percentile latencies of 1 client test" width="400">
 </p>
+
+Read latency of different percentiles grows as percentile grows, as expected. Unlike write operations, there is no big jump or cliff from percentile to next percentile. 
+
+Other read operations below have very similar pattern as PRECISION_POINT read. We won't add explanation below for simplicity.
 
 ## 5.3. Read operation 2 (TIME_RANGE)
 ### 5.3.1. Throughput (DataPoint/second)
