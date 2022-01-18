@@ -30,9 +30,9 @@ Table of Contents
 
 [6. Test scenario 3: Compared With Influxdb](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#6-test-scenario-3-compared-with-influxdb)
 
->[6.1 ](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#61-write-operations-ingestion)
+>[6.1 Throughput comparison](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#61-throughput-comparison-the-higher-the-better)
 
->[6.2 ](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#62-read-operation-1-precise_point)
+>[6.2 Latency comparison ](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#62-latency-comparison-the-lower-the-better)
 
 [7. Conclusion](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#7-conclusion)
 
