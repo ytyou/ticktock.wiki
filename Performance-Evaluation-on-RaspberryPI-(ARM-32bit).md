@@ -313,7 +313,7 @@ We compare TickTock with Influxdb in Read-Write mixed mode. We use the case of 5
 
 # 7. Conclusion
 
-* TickTock can run in the very tiny SBC PI-zero-W with ARM 32 bit OS.
+* TickTock can run in a very tiny IoT device, PI-zero-W, with ARM 32 bit OS.
 * We evaluated TickTock in both write-only mode and read-write mixed (50% to 50%) mode.
 >* TickTock can achieve over 58K data points/second write throughput in write-only mode, and 22k in read-write mixed mode.
 >* Read and write latency of TickTock is very fast. P95 and P99 of writes in write-only and mixed mode, respectively, can be done less than 1 millisecond. 
