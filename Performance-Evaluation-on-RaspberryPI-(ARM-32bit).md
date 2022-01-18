@@ -270,7 +270,9 @@ We compare TickTock with Influxdb in Read-Write mixed mode. We use the case of 5
 | -------- | ----- | ------ | ------ | ------ | ------ | ------ |
 | Influxdb | 1429.57 | 2.86 | 145.65 | 2.87 | 38.56 | 2.86 |
 | TickTock | 21631.48 | 43.31 | 2203.79 | 43.37 | 551.05 | 43.21 |
-| TickTock/Influxdb | 15.13 | 15.14 | 15.13 | 15.11 | 14.29 | 15.10 |
+| TickTock/InfluxDB | 15.13 | 15.14 | 15.13 | 15.11 | 14.29 | 15.10 |
+
+The test indicates that TickTock is consistently 15x better than InfluxDB in terms of throughput, in write and all reads.
 
 ## 6.2 Latency comparison (the lower the better)
 
@@ -309,6 +311,10 @@ We compare TickTock with Influxdb in Read-Write mixed mode. We use the case of 5
 | Influxdb	| 435.77| 19.37	| 176.43| 251.84| 370.98| 535.64| 778.53| 953.86| 1343.1| 2485.26| 24918.16|
 | TickTock	| 16.2	| 2.85	| 4.53	| 6.48	| 10.36	| 20.56	| 35.07	| 45.33	| 66.6	| 101.95| 1872.89|
 | Influxdb/TickTock	 |26.9	|6.80	|38.95	|38.86	|35.81	|26.05	|22.20	|21.04	|20.17	|24.38	|13.30|
+
+The tests indicate that TickTock latency is much faster than InfluxDB. The read latency of TickTock is about 3.20x to 38.95x faster. 
+
+The write latency gap is even higher. However, it is worthy of point out that TickTock's TCP writes are async, which means TickTock server responses after receiving write data and before applying the data. We suggest readers to read the difference of TCP and HTTP writes in our [document here](https://github.com/ytyou/ticktock/wiki/Usage-Examples#11-support-three-protocols-tcp-udp-and-http). For fair comparison, we should have used HTTP for writes. But we argue that IoT devices (e.g., PI-zero-W) very likely have very unstable network connections, and TCP writes should be better than HTTP writes, and be the default option. So we select TCP writes for this comparison. We will provide HTTP write results in the future.
 
 # 7. Conclusion
 
