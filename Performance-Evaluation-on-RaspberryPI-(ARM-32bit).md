@@ -112,6 +112,12 @@ We run a TickTock in a PI-zero-W, and IoTDB-benchmark in an Ubuntu laptop (spec:
 
 As mentioned above, we chose 1M loops in all tests. A 9-client write-only test with 1M loop will have 900M data points inserted. And it runs for more than 2 hours. We could have chosen more loops but the whole evaluation will take much longer time to finish. We did compare test results of 1M loops with 10M loops in one case, and they are very closed (with 5% difference). 
 
+For comparison purpose, we pick Influxdb since it is the most popular TSDB and one of very few TSDBs which can run in the very tiny ARM 32 bit SBC device, PI-zero-W. If you look up TSDB in RaspberryPI forum, Influxdb is the de facto option for TSDB. 
+
+* Influxdb
+>* Version: 1.8 (Note: its latest version 2.x does not support ARM 32 bit)
+>* Config: default
+ 
 # 4. Test scenario 1: Write-only mode
 
 * We will increase number of client and number of device in each test.
@@ -265,6 +271,7 @@ We compare TickTock with Influxdb in Read-Write mixed mode. We use the case of 5
 | -------- | ----- | ------ | ------ | ------ | ------ | ------ |
 | Influxdb | 1429.57 | 2.86 | 145.65 | 2.87 | 38.56 | 2.86 |
 | TickTock | 21631.48 | 43.31 | 2203.79 | 43.37 | 551.05 | 43.21 |
+| TickTock/Influxdb | 15.13 | 15.14 | 15.13 | 15.11 | 14.29 | 15.10 |
 
 ## 6.2 Latency comparison (the lower the better)
 
@@ -272,30 +279,44 @@ We compare TickTock with Influxdb in Read-Write mixed mode. We use the case of 5
 | ---------------- | ----- | ------ | ------ | ---- | ------ | ----- | ---- | ------ | ------ | ---- | ---- |
 |Influxdb | 160.37 | 19.51 | 75.35 | 100.43 |	135.46 | 182.13	| 240.99 | 293.6 | 777.67 |1846.86 | 9224.01 |
 |TickTock | 4.35   | 0.05 | 0.07 | 0.09 | 0.13 | 0.18 | 0.22 | 0.24 | 0.44 | 1602.04 | 14069.94 |
+| Influxdb/TickTock | 	36.86 | 	390.2	 | 1076.43	 | 1115.89	 | 1042	 | 1011.83	 | 1095.41 | 	1223.33 |	1767.43 | 	1.15 | 	0.66 |
 
 | Read 1 Latency(ms) |	avg |	min |	p10 |	p25 |	median | p75 |	p90 |	p95 |	p99 |	p999 |	max |
 | ---------------- | ----- | ------ | ------ | ---- | ------ | ----- | ---- | ------ | ------ | ---- | ---- |
 | Influxdb | 	111.95 | 10.58 | 45.06 | 63.25 | 90.69 | 136.63 | 191.93 | 234.39 | 383.2 | 1694.2 | 5996.93
 | TickTock |	15.9	|2.78|	4.46 | 6.37 | 	10.16 | 19.97	 | 34.28 | 44.47 | 65.68 | 102.34 | 1874.64 |
+| Influxdb/TickTock	 |7.04	 |3.81	 |10.10	 |9.93	 |8.93	 |6.84	 |5.60	 |5.27	 |5.83	 |16.55	 |3.20 |
 
 | Read 2 Latency(ms) |	avg |	min |	p10 |	p25 |	median | p75 |	p90 |	p95 |	p99 |	p999 |	max |
 | ---------------- | ----- | ------ | ------ | ---- | ------ | ----- | ---- | ------ | ------ | ---- | ---- |
-| Influxdb	| 136.33| 15.07	| 57.76	| 7978	| 117.95| 167.69| 223.22| 226.21| 424.42| 1714.44| 8672.53
-| TickTock	| 20.75	| 3.85	| 6.01	| 8.26	| 13.62	| 27.68	| 44.41	| 55.42	| 78.89	| 119.73| 1877.42
+| Influxdb	| 136.33| 15.07	| 57.76	| 79.78	| 117.95| 167.69| 223.22| 226.21| 424.42| 1714.44| 8672.53
+| TickTock	| 20.75	| 3.85	| 6.01	| 8.26	| 13.62	| 27.68	| 44.41	| 55.42	| 78.89	| 119.73| 1877.42 |
+| Influxdb/TickTock	 | 6.57	 |3.91	 |9.61	 |9.66	 |8.66	 |6.06	 |5.03	 |4.08	 |5.38	 |14.32	 |4.62 |
 
 | Read 3 Latency(ms) |	avg |	min |	p10 |	p25 |	median | p75 |	p90 |	p95 |	p99 |	p999 |	max |
 | ---------------- | ----- | ------ | ------ | ---- | ------ | ----- | ---- | ------ | ------ | ---- | ---- |
 | Influxdb	| 121.49| 11.62	| 48.54	| 67.52	| 98.6	| 149.29| 210.18| 256.79| 421.59| 1704.09| 13753.23|
 | TickTock	| 16.29	| 2.93	| 4.57	| 6.53	| 10.44	| 20.64	| 35.25	| 45.49	| 66.85	| 102.15| 1865.23|
+| Influxdb/TickTock	 |7.46	 |3.97	 |10.62	 |10.34	 |9.44	 |7.23	 |5.96	 |5.64	 |6.31	 |16.68	 |7.37 |
 
 | Read 4 Latency(ms) |	avg |	min |	p10 |	p25 |	median | p75 |	p90 |	p95 |	p99 |	p999 |	max |
 | ---------------- | ----- | ------ | ------ | ---- | ------ | ----- | ---- | ------ | ------ | ---- | ---- |
 | Influxdb	| 140.39| 14.6	| 56.48	| 78.97	| 120.19| 174.91| 235.33| 281.79| 456.09| 1705.75| 13099.8|
 | TickTock	| 17.75	| 3.2	| 5.05	| 7.13	| 11.47 | 22.9	| 38.26	| 48.71	| 71.15	| 110.13| 1873.88|
+| Influxdb/TickTock	 |7.91	|4.56	|11.18	|11.08	|10.48	|7.64	|6.15	|5.79	|6.41	|15.49	|6.99|
 
 | Read 5 Latency(ms) |	avg |	min |	p10 |	p25 |	median | p75 |	p90 |	p95 |	p99 |	p999 |	max |
 | ---------------- | ----- | ------ | ------ | ---- | ------ | ----- | ---- | ------ | ------ | ---- | ---- |
 | Influxdb	| 435.77| 19.37	| 176.43| 251.84| 370.98| 535.64| 778.53| 953.86| 1343.1| 2485.26| 24918.16|
-| TickTock	| 16.2	| 28.5	| 4.53	| 6.48	| 10.36	| 20.56	| 35.07	| 45.33	| 66.6	| 101.95| 1872.89|
+| TickTock	| 16.2	| 2.85	| 4.53	| 6.48	| 10.36	| 20.56	| 35.07	| 45.33	| 66.6	| 101.95| 1872.89|
+| Influxdb/TickTock	 |26.9	|6.80	|38.95	|38.86	|35.81	|26.05	|22.20	|21.04	|20.17	|24.38	|13.30|
 
 # 7. Conclusion
+
+* TickTock can run in the very tiny SBC PI-zero-W with ARM 32 bit OS.
+* We evaluated TickTock in both write-only mode and read-write mixed (50% to 50%) mode.
+>* TickTock can achieve over 58K data points/second write throughput in write-only mode, and 22k in read-write mixed mode.
+>* Read and write latency of TickTock is very fast. P95 and P99 of writes in write-only and mixed mode, respectively, can be done less than 1 millisecond. 
+* We compared TickTock with InfluxDB in Read-Write mixed mode, with 5 clients.
+>* TickTock is 15x better in terms of write throughput.
+>* TickTock is also faster than InfluxDB. Average write latency of TickTock is 36x faster than InfluxDB. Average read latency of TickTock is from 6x to 26x faster than InfluxDB.
