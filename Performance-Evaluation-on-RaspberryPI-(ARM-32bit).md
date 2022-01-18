@@ -105,7 +105,7 @@ We run a TickTock in a PI-zero-W, and IoTDB-benchmark in an Ubuntu laptop (spec:
 >>* Write-only: We aim to evaluate TickTock in the scenario of 100% writes.  
 >>* Read-Write: We aim to evaluate TickTock in the scenario of mixed reads(50%) and writes(50%).
 >* Important settings:
->>* Loop: 1M (which keeps TickTock run for more than 2 hours in each test with specific client number and device number)
+>>* Loop: 1M (which keeps TickTock run for more than 2 hours in each test with a specific client number and device number)
 >>* Number of sensor per device: 10
 >>* We scale test loads by number of client (i.e., 1, 3, 5, 7, 9).
 >>* We bind each client to one device. So we will update CLIENT_NUMBER and DEVICE_NUMBER in config.properties for each test.
@@ -159,17 +159,16 @@ Based on our observation, CPUs were saturated in all cases except 1 client case.
 # 5. Test scenario 2: Read-Write mixed mode
 * We will increase number of client and number of device in each test.
 * Example Config for 5 clients: [config.properties](xxx)
-* Note that:
->* Read write distribution:
->>* write(INGESTION): 50%
->>>* It contains out-of-order writes (OUT_OF_ORDER_RATIO=0.5)
->>>* A test with 1M loops for 1 client will insert 50M data points, and 450M data points for a 9 clients test.
->>* read: 50% evenly distributed in 5 types of reads:
->>>* 10% PRECISE_POINT( i.e., select v1... from data where time=? and device in ?)
->>>* 10% TIME_RANGE(i.e., select v1... from data where time > ? and time < ? and device in ?)
->>>* 10% AGG_RANGE( i.e., select func(v1)... from data where device in ? and time > ? and time < ?, func() represents an aggregation function, such as avg, min, etc.)
->>>* 10% GROUP_BY (Group by time range query)
->>>* 10% LATEST_POINT( i.e., select time, v1... where device = ? and time = max(time))
+* The mixed ratio:
+>* write(INGESTION): 50%
+>>* It contains out-of-order writes (OUT_OF_ORDER_RATIO=0.5)
+>>* A test with 1M loops for 1 client will insert 50M data points, and 450M data points for a 9 clients test.
+>* read: 50% evenly distributed in 5 types of reads below. Other read types in IoTDB-benchmark are not supported by TickTock yet.
+>>* 10% PRECISE_POINT( i.e., select v1... from data where time=? and device in ?)
+>>* 10% TIME_RANGE(i.e., select v1... from data where time > ? and time < ? and device in ?)
+>>* 10% AGG_RANGE( i.e., select func(v1)... from data where device in ? and time > ? and time < ?, func() represents an aggregation function, such as avg, min, etc.)
+>>* 10% GROUP_BY (Group by time range query)
+>>* 10% LATEST_POINT( i.e., select time, v1... where device = ? and time = max(time))
 
 ## 5.1. Write operations (INGESTION)
 ### 5.1.1. Throughput (DataPoint/second)
