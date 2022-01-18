@@ -30,17 +30,9 @@ Table of Contents
 
 [6. Test scenario 3: Compared With Influxdb](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#6-test-scenario-3-compared-with-influxdb)
 
->[6.1 Write operation (INGESTION)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#61-write-operations-ingestion)
+>[6.1 ](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#61-write-operations-ingestion)
 
->[6.2 Read operation 1 (PRECISION_POINT)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#62-read-operation-1-precise_point)
-
->[6.3 Read operation 2 (TIME_RANGE)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#63-read-operation-2-time_range)
-
->[6.4 Read operation 3 (AGG_RANGE)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#64-read-operation-3-agg_range)
-
->[6.5 Read operation 4 (GROUP_BY)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#65-read-operation-4-group_by)
-
->[6.6 Read operation 5 (LATEST_POINT)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#66-read-operation-5-latest_point)
+>[6.2 ](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#62-read-operation-1-precise_point)
 
 [7. Conclusion](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#7-conclusion)
 
@@ -264,23 +256,46 @@ Other read operations below have very similar pattern as PRECISION_POINT read. W
 </p>
 
 # 6. Test scenario 3: Compared with InfluxDB
-## 6.1. Write operations (INGESTION)
-### 6.1.1. Throughput (DataPoint/second)
-### 6.1.2. Latency
-## 6.2. Read operation 1 (PRECISION_POINT)
-### 6.2.1. Throughput (DataPoint/second)
-### 6.2.2. Latency
-## 6.3. Read operation 2 (TIME_RANGE)
-### 6.3.1. Throughput (DataPoint/second)
-### 6.3.2. Latency
-## 6.4. Read operation 3 (AGG_RANGE)
-### 6.4.1. Throughput (DataPoint/second)
-### 6.4.2. Latency
-## 6.5. Read operation 4 (GROUP_BY)
-### 6.5.1. Throughput (DataPoint/second)
-### 6.5.2. Latency
-## 6.6. Read operation 5 (LATEST_POINT)
-### 6.6.1. Throughput (DataPoint/second)
-### 6.6.2. Latency
+
+We compare TickTock with Influxdb in Read-Write mixed mode. We use the case of 5 clients and 5 devices only. Other scenarios are similar so we skip the results.
+
+## 6.1 Throughput comparison (the higher the better)
+
+| (DataPoint/sec)| Write | Read 1 | Read 2 | Read 3 | Read 4 | Read 5 |
+| -------- | ----- | ------ | ------ | ------ | ------ | ------ |
+| Influxdb | 1429.57 | 2.86 | 145.65 | 2.87 | 38.56 | 2.86 |
+| TickTock | 21631.48 | 43.31 | 2203.79 | 43.37 | 551.05 | 43.21 |
+
+## 6.2 Latency comparison (the lower the better)
+
+| write Latency(ms) |	avg |	min |	p10 |	p25 |	median | p75 |	p90 |	p95 |	p99 |	p999 |	max |
+| ---------------- | ----- | ------ | ------ | ---- | ------ | ----- | ---- | ------ | ------ | ---- | ---- |
+|Influxdb | 160.37 | 19.51 | 75.35 | 100.43 |	135.46 | 182.13	| 240.99 | 293.6 | 777.67 |1846.86 | 9224.01 |
+|TickTock | 4.35   | 0.05 | 0.07 | 0.09 | 0.13 | 0.18 | 0.22 | 0.24 | 0.44 | 1602.04 | 14069.94 |
+
+| Read 1 Latency(ms) |	avg |	min |	p10 |	p25 |	median | p75 |	p90 |	p95 |	p99 |	p999 |	max |
+| ---------------- | ----- | ------ | ------ | ---- | ------ | ----- | ---- | ------ | ------ | ---- | ---- |
+| Influxdb | 	111.95 | 10.58 | 45.06 | 63.25 | 90.69 | 136.63 | 191.93 | 234.39 | 383.2 | 1694.2 | 5996.93
+| TickTock |	15.9	|2.78|	4.46 | 6.37 | 	10.16 | 19.97	 | 34.28 | 44.47 | 65.68 | 102.34 | 1874.64 |
+
+| Read 2 Latency(ms) |	avg |	min |	p10 |	p25 |	median | p75 |	p90 |	p95 |	p99 |	p999 |	max |
+| ---------------- | ----- | ------ | ------ | ---- | ------ | ----- | ---- | ------ | ------ | ---- | ---- |
+| Influxdb	| 136.33| 15.07	| 57.76	| 7978	| 117.95| 167.69| 223.22| 226.21| 424.42| 1714.44| 8672.53
+| TickTock	| 20.75	| 3.85	| 6.01	| 8.26	| 13.62	| 27.68	| 44.41	| 55.42	| 78.89	| 119.73| 1877.42
+
+| Read 3 Latency(ms) |	avg |	min |	p10 |	p25 |	median | p75 |	p90 |	p95 |	p99 |	p999 |	max |
+| ---------------- | ----- | ------ | ------ | ---- | ------ | ----- | ---- | ------ | ------ | ---- | ---- |
+| Influxdb	| 121.49| 11.62	| 48.54	| 67.52	| 98.6	| 149.29| 210.18| 256.79| 421.59| 1704.09| 13753.23|
+| TickTock	| 16.29	| 2.93	| 4.57	| 6.53	| 10.44	| 20.64	| 35.25	| 45.49	| 66.85	| 102.15| 1865.23|
+
+| Read 4 Latency(ms) |	avg |	min |	p10 |	p25 |	median | p75 |	p90 |	p95 |	p99 |	p999 |	max |
+| ---------------- | ----- | ------ | ------ | ---- | ------ | ----- | ---- | ------ | ------ | ---- | ---- |
+| Influxdb	| 140.39| 14.6	| 56.48	| 78.97	| 120.19| 174.91| 235.33| 281.79| 456.09| 1705.75| 13099.8|
+| TickTock	| 17.75	| 3.2	| 5.05	| 7.13	| 11.47 | 22.9	| 38.26	| 48.71	| 71.15	| 110.13| 1873.88|
+
+| Read 5 Latency(ms) |	avg |	min |	p10 |	p25 |	median | p75 |	p90 |	p95 |	p99 |	p999 |	max |
+| ---------------- | ----- | ------ | ------ | ---- | ------ | ----- | ---- | ------ | ------ | ---- | ---- |
+| Influxdb	| 435.77| 19.37	| 176.43| 251.84| 370.98| 535.64| 778.53| 953.86| 1343.1| 2485.26| 24918.16|
+| TickTock	| 16.2	| 28.5	| 4.53	| 6.48	| 10.36	| 20.56	| 35.07	| 45.33	| 66.6	| 101.95| 1872.89|
 
 # 7. Conclusion
