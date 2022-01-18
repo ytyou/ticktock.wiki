@@ -117,6 +117,7 @@ For comparison purpose, we pick Influxdb since it is the most popular TSDB and o
 * Influxdb
 >* Version: 1.8 (Note: its latest version 2.x does not support ARM 32 bit)
 >* Config: default
+>* We provide a wiki on [how to install InfluxDB in Raspbian 11 here](https://github.com/ytyou/ticktock/wiki/How-to-Install-InfluxDB-on-Raspbian-11).
  
 # 4. Test scenario 1: Write-only mode
 
