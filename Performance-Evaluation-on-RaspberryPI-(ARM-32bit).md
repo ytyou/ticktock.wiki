@@ -152,10 +152,12 @@ The above figure shows the latency of 1 client test. Other client tests are simi
 
 ## 4.3. CPU & Memory consumption
 <p align="center">
-<img src=" " alt=" " width="300">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/WO_tcp_cpu_mem.jpg" alt="CPU and memory of all client tests" width="820">
 </p>
 
-Based on our observation, CPUs were saturated in all cases except 1 client case. There were still plenty memories available during the tests. This demonstrates that TickTock is very memory efficient while CPU intensive. 
+Based on our observation, CPUs were saturated in most cases. The 1-client (left most) still had some CPU idle throughout the test. So we can see its throughput lower than others. The 7-client case also didn't saturate the CPU in the early stage but fully saturated in the rest of test. Its throughput is better than 1-client but worse than 3 and 5-client.
+
+There were still plenty memories available during all tests, over 300MB (Note the total memory of PI-zero-W is 512MB). This demonstrates that TickTock is very memory efficient while CPU intensive. 
 
 # 5. Test scenario 2: Read-Write mixed mode
 * We will increase number of client and number of device in each test.
@@ -319,6 +321,18 @@ The write latency gap is even higher. However, it is worth noting that TickTock'
 
 We may provide HTTP write results in the future if we have time and resource. 
 
+## 6.3 CPU and Memory comparison
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/influxdbCpuMem.jpg" alt="CPU and memory consumption, TickTock v.s. InfluxDB" width="840">
+</p>
+
+The above figure shows the CPU and memory consumption in testing TickTock and InfluxDB. The TickTock test only took about 2.5 hours (11556 seconds actually) to finish 1M loops (inserting about 500M data points) while the InfluxDB test took about 2 days, because of their throughput difference.
+
+Both TickTock and InfluxDB used almost 100% of CPU. Note that TickTock uses less CPU.usr but more CPU.sys than InfluxDB. It is due to their difference in design and implementation.
+
+TickTock used about 208MB memory (the worst memavailable is 304MB). InfluxDB used much more memory (the worst memavailable was 55MB). And you can see InfluxDB used more and more memory, until the test finished. We actually observed that the benchmark test progress was slower and slower for InfluxDB. We didn't observe the same behavior in TickTock, even when running 10M loops (no shown in the above figure). 
+
 # 7. Conclusion
 
 * TickTock can run in a very tiny IoT device, PI-zero-W, with ARM 32 bit OS.
@@ -328,3 +342,4 @@ We may provide HTTP write results in the future if we have time and resource.
 * We compared TickTock with InfluxDB in Read-Write mixed mode, with 5 clients.
 >* TickTock is 15x better in terms of write throughput.
 >* TickTock is also faster than InfluxDB. Average write latency of TickTock is 36x faster than InfluxDB. Average read latency of TickTock is from 6x to 26x faster than InfluxDB.
+>* Both TickTock and InfluxDB consumed all CPUs. But TickTock consumes much less memory than InfluxDB. 
