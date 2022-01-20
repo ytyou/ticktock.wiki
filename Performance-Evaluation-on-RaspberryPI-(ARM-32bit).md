@@ -39,17 +39,17 @@ Table of Contents
 
 # 1. RaspberryPI Introduction
 
-Here we would like to present you TickTock performance on [RaspberryPI](https://www.raspberrypi.org/), the most popular IoT devices. RaspberryPI is a series of tiny and affordable Single Board Computers (SBC) developed in UK, which has been sold over 40 million units since 2012. It has been used extensively in hobby and industry projects like Robotics, environment monitoring etc. 
+Here we would like to present you TickTock performance on [RaspberryPI](https://www.raspberrypi.org/), the most popular IoT devices. RaspberryPI is a series of tiny and affordable Single Board Computers (SBC) developed in UK, which has been sold over 40 million units since 2012. It has been used extensively in hobby and industry projects like robotics, environment monitoring etc. 
 
 * It is tiny, as shown in the figure below. 
 * It is affordable, ranged from $4 to $75.
-* while it has cpu, memory, network, and disk, and runs a full OS. 
+* It has cpu, memory, network, and disk, and runs a full OS. 
 
 The figure shows a [PI-zero-W](https://www.raspberrypi.com/products/raspberry-pi-zero-w/), a Single Board Computer (SBC) with 
 * 1GHz single-core CPU (ARMv6), 
 * 512MB memory, 
 * 802.11 b/g/n wireless LAN, 
-* running Raspberry PI OS (RaspBian), a Debian-basedd 32 bit Linux OS. 
+* running Raspberry PI OS (RaspBian), a Debian-based 32 bit Linux OS. 
 * And it costs only **$10**. 
 
 <p align="center">
