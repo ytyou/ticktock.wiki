@@ -154,7 +154,7 @@ Note the `end=1633412176`. It can be a future epoch time. If you don't specify `
 
 ## 2.6 READ a metric cpu.usr with downsample aggregator 
 
-    curl -v 'http://localhost:6182/api/query?start=1600000000&end=1600000060=avg:1m-avg:cpu.usr'
+    curl -v 'http://localhost:6182/api/query?start=1600000000&end=1600000060&m=avg:1m-avg:cpu.usr'
 
 Note the `1m-avg`, a downsample aggregator. It will aggregate all data points of the related time series in 1 minute to a single data point. It is different from the time series aggregator `avg` as explained in Example 2.4. Let say there are 4 data points within 1 minute (from 1600000000 to 1600000060) of cpu.usr:
 
