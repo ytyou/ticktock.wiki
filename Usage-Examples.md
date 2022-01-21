@@ -20,6 +20,8 @@ Table of Contents
 
 >[2.7 Query metric names](https://github.com/ytyou/ticktock/wiki/Usage-Examples#27-query-metric-names)
 
+>[2.8 Query by POST request](https://github.com/ytyou/ticktock/wiki/Usage-Examples#28-query-by-post-request)
+
 [3 Python examples](https://github.com/ytyou/ticktock/wiki/Usage-Examples#3-python-examples)
 >[3.1 Write with TCP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#31-write-with-tcp)
 
@@ -184,6 +186,32 @@ To query existing metric names starting with 'test':
 It will return, e.g., 
 
     ["test.cpu.sys","test.cpu.sys1","test.cpu.usr","test.cpu.usr1"]
+
+## 2.8 Query by POST request
+
+To query by POST with detailed parameters in request body:
+
+    [Yi-Cloudwiz-MBP ticktock ]$ curl -XPOST http://localhost:6182/api/query -d '{
+        "start": 1356998400,
+        "end": 1641159300,
+        "queries": [
+           {
+               "aggregator": "avg",
+               "metric": "cpu.usr",
+               "tags": {
+                  "host": "*",
+                  "cpu": "*"
+               }
+           },
+           {
+               "aggregator": "avg",
+               "metric": "cpu.sys",
+               "tags": {
+                  "host": "*"
+               }
+           }
+        ]
+     }'
 
 
 # 3 Python Examples
