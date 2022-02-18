@@ -23,7 +23,7 @@ Table of Contents
 [3 Writing data to TickTock](https://github.com/ytyou/ticktock/wiki/User-Guide#3-writing-data-to-ticktock)
 >[3.1 Using TCollector](https://github.com/ytyou/ticktock/wiki/User-Guide#31-using-tcollector)
 
->[3.2 Using CollectD)(https://github.com/ytyou/ticktock/wiki/User-Guide#32-using-collectd)
+>[3.2 Using CollectD](https://github.com/ytyou/ticktock/wiki/User-Guide#32-using-collectd)
 
 >[3.3 Doing it yourself](https://github.com/ytyou/ticktock/wiki/User-Guide#33-doing-it-yourself)
 
