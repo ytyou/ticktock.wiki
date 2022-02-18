@@ -32,7 +32,42 @@ You can run Docker Engine on any platform that supports it. Once the Docker Engi
 The first time you run this command, it will pull down the official TickTock image from Docker Hub
 before running it.
 
-## 1.3 Install TickTock from a Binary Package (coming soon)
+## 1.3 Install TickTock from a Binary Package 
+
+1. Download package here: 
+
+* Raspberry PI (ARMv6 32 bit): [ticktock-RPI-32bit.tar.gz](https://github.com/ylin30/ticktock-wiki/blob/master/binaries/ticktock-RPI-32bit.tar.gz)
+* Raspberry PI (ARMv6 64 bit): [TBD]()
+* Ubuntu (X86 64bit): [TBD]()
+* Centos (X86 64bit): [TBD]()
+
+2. Extract the file, e.g, ticktock-rpi-32bit.tar.gz, into a folder, ticktock/
+
+       pi@raspberrypi:~/tmp $ gunzip ticktock-rpi-32bit.tar.gz
+       pi@raspberrypi:~/tmp $ tar xvf ticktock-rpi-32bit.tar.gz
+
+3. The structure of the ticktock is as:
+
+       pi@raspberrypi:~/tmp/ticktock $ ls -l
+       total 296
+       drwxr-xr-x 2 pi pi   4096 Feb 17 20:15 admin         // A list of scripts for admin
+       drwxr-xr-x 4 pi pi   4096 Feb 17 20:17 api-examples  // Java and python client examples
+       drwxr-xr-x 2 pi pi   4096 Feb 17 10:40 append        // append log dir in default config, conf/tt.conf
+       drwxr-xr-x 2 pi pi   4096 Feb 17 10:33 bin           // binaries
+       drwxr-xr-x 2 pi pi   4096 Feb 17 20:26 conf          // a default config, conf/tt.conf
+       drwxr-xr-x 2 pi pi  36864 Feb 17 20:28 data          // data dir in default config, conf/tt.conf
+       -rw-r--r-- 1 pi pi  35149 Feb 17 20:16 LICENSE
+       drwxr-xr-x 2 pi pi   4096 Feb 17 20:28 log           // log dir in default config, conf/tt.conf
+       drwxr-xr-x 2 pi pi   4096 Feb 17 20:15 scripts       // A list of helpful scripts 
+       drwxr-xr-x 2 pi pi   4096 Feb 17 20:17 tools         // A python file to collect metrics sent to Prometheus
+       pi@raspberrypi:~/tmp/ticktock $
+
+4. Run ticktock:
+
+       pi@raspberrypi:~/tmp/ticktock $ bin/tt -c conf/tt.conf
+
+Note that its data dir is `./data` and log dir is `./log`.
+
 ## 1.4 Compile TickTock from Source
 
 You will need
