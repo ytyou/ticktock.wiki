@@ -1,3 +1,37 @@
+Table of Contents
+
+[1 Installation](https://github.com/ytyou/ticktock/wiki/User-Guide#1-installation)
+>[1.1 Runtime Requirements](https://github.com/ytyou/ticktock/wiki/User-Guide#11-runtime-requirements)
+
+>[1.2 Running TickTock inside docker container](https://github.com/ytyou/ticktock/wiki/User-Guide#12-running-ticktock-inside-docker-container)
+
+>[1.3 Install TickTock from a binary package](https://github.com/ytyou/ticktock/wiki/User-Guide#13-install-ticktock-from-a-binary-package)
+
+>[1.4 Compile TickTock from source](https://github.com/ytyou/ticktock/wiki/User-Guide#14-compile-ticktock-from-source)
+
+>[1.5 Verify TickTock running successfully](https://github.com/ytyou/ticktock/wiki/User-Guide#15-verify-ticktock-running-successfully)
+
+[2 Configuration](https://github.com/ytyou/ticktock/wiki/User-Guide#2-configuration)
+>[2.1 Format of the configuration file](https://github.com/ytyou/ticktock/wiki/User-Guide#21-format-of-the-configuration-file)
+
+>[2.2 List of supported configurations](https://github.com/ytyou/ticktock/wiki/User-Guide#22-list-of-supported-configurations)
+
+>[2.3 Set configuration options in TickTock docker](https://github.com/ytyou/ticktock/wiki/User-Guide#23-set-configuration-options-in-ticktock-docker)
+
+>[2.4 Performance tuning](https://github.com/ytyou/ticktock/wiki/User-Guide#24-performance-tuning)
+
+[3 Writing data to TickTock](https://github.com/ytyou/ticktock/wiki/User-Guide#3-writing-data-to-ticktock)
+>[3.1 Using TCollector](https://github.com/ytyou/ticktock/wiki/User-Guide#31-using-tcollector)
+
+>[3.2 Using CollectD)(https://github.com/ytyou/ticktock/wiki/User-Guide#32-using-collectd)
+
+>[3.3 Doing it yourself](https://github.com/ytyou/ticktock/wiki/User-Guide#33-doing-it-yourself)
+
+[4 Querying from TickTock](https://github.com/ytyou/ticktock/wiki/User-Guide#4-querying-data-from-ticktock)
+>[4.1 Querying TickTock on command line](https://github.com/ytyou/ticktock/wiki/User-Guide#41-querying-ticktock-on-command-line)
+
+[5 Visualizing data using Grafana](https://github.com/ytyou/ticktock/wiki/User-Guide#5-visualizing-data-using-grafana)
+
 # 1. Installation
 
 The quickest way to get TickTock up and running is to run TickTock inside a Docker container. You can also install TickTock from a binary package (coming soon). Compiling from the source is another option.
