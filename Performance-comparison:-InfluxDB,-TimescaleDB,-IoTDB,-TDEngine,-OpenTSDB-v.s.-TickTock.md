@@ -1,26 +1,26 @@
 Table of Contents
-[1. Introduction]{}
-2. Experiment settings
+[1. Introduction](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#1-introduction)
+[2. Experiment settings](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#2-experiment-settings)
 
->2.1. Hardware
+>[2.1. Hardware](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#21-hardware)
 
->2.2. Software
+>[2.2. Software](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#22-software]
 
->2.3. IoTDB Benchmark
+>[2.3. IoTDB Benchmark](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#23-iotdb-benchmark)
 
-3. Throughput comparison
-4. Response time comparison
-5. CPU, memory, IO comparison
+[3. Throughput comparison](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#3-throughput-comparison)
+[4. Response time comparison](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#4-response-time-comparison)
+[5. CPU, memory, IO comparison](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#5-cpu-memory-io-comparison)
 
->5.1. CPU
+>[5.1. CPU](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#51-cpu)
 
->5.2. memory
+>[5.2. memory](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#52-memory)
 
->5.3. Read IO
+>[5.3. Read IO](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#53-read-io)
 
->5.4. Write IO
+>[5.4. Write IO](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#54-write-io)
 
-6. Conclusion & Future
+[6. Conclusion & Future](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#6-conclusion-future)
 
 # 1. Introduction
 
