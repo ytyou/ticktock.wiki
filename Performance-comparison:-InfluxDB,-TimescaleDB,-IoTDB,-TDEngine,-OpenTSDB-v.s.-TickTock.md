@@ -98,59 +98,55 @@ We list TSDB versions and corresponding docker run commands below.
 
 * InfluxDB `2.0`
 
-> `docker run -dit --cpuset-cpus 0-1 -m 4g --name influxdb --hostname influxdb -p 8086:8086 -p 8083:8083 -v /var/lib/influxdb2:/var/lib/influxdb2 -e DOCKER_INFLUXDB_INIT_MODE=setup -e DOCKER_INFLUXDB_INIT_USERNAME=root -e DOCKER_INFLUXDB_INIT_PASSWORD=Benchmark_123 -e DOCKER_INFLUXDB_INIT_ORG=test -e DOCKER_INFLUXDB_INIT_BUCKET=test -e DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=token influxdb:2.0`
+    `docker run -dit --cpuset-cpus 0-1 -m 4g --name influxdb --hostname influxdb -p 8086:8086 -p 8083:8083 -v /var/lib/influxdb2:/var/lib/influxdb2 -e DOCKER_INFLUXDB_INIT_MODE=setup -e DOCKER_INFLUXDB_INIT_USERNAME=root -e DOCKER_INFLUXDB_INIT_PASSWORD=Benchmark_123 -e DOCKER_INFLUXDB_INIT_ORG=test -e DOCKER_INFLUXDB_INIT_BUCKET=test -e DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=token influxdb:2.0`
 
 * TDEngine `2.0.22.0`
 
-> `docker run -d --name tdengine --hostname tdengine --cpuset-cpus 0-1 -m 4g -p 6030-6039:6030-6039/tcp -p 6030-6039:6030-6039/udp tdengine/tdengine:2.0.22.0`
+    `docker run -d --name tdengine --hostname tdengine --cpuset-cpus 0-1 -m 4g -p 6030-6039:6030-6039/tcp -p 6030-6039:6030-6039/udp tdengine/tdengine:2.0.22.0`
 
 * TimescaleDB `2.6.0-pg12`
 
-> `docker run -d --name timescaledb --hostname timescaledb --cpuset-cpus 0-1 -m 4g -p 5432:5432 -e POSTGRES_PASSWORD=postgres timescale/timescaledb:latest-pg12`
+    `docker run -d --name timescaledb --hostname timescaledb --cpuset-cpus 0-1 -m 4g -p 5432:5432 -e POSTGRES_PASSWORD=postgres timescale/timescaledb:latest-pg12`
 
-> We have to increase max_connection in  `/var/lib/postgresql/data/postgresql.conf`.
+     We have to increase max_connection in  `/var/lib/postgresql/data/postgresql.conf`.
 
 * IoTDB `0.12.4`
 
-> `docker run -d --name iotdb --hostname iotdb --cpuset-cpus 0-1 -m 4g -p 6667:6667 -p 31999:31999 -p 8181:8181 apache/iotdb:0.12.4`
+    `docker run -d --name iotdb --hostname iotdb --cpuset-cpus 0-1 -m 4g -p 6667:6667 -p 31999:31999 -p 8181:8181 apache/iotdb:0.12.4`
 
 * OpenTsdb `9aa7f88`
 
-> `docker run -d --name opentsdb --cpuset-cpus 0-1 -m 4g -h opentsdb -p 4242:4242 -v /opt/opentsdb:/etc/opentsdb petergrace/opentsdb-docker`
+    `docker run -d --name opentsdb --cpuset-cpus 0-1 -m 4g -h opentsdb -p 4242:4242 -v /opt/opentsdb:/etc/opentsdb petergrace/opentsdb-docker`
 
-> You need the following lines in `/opt/opentsdb/opentsdb.conf`
+    You need the following lines in `/opt/opentsdb/opentsdb.conf`
 
-> `tsd.network.port = 4242`
-
-> `tsd.http.staticroot = /usr/local/share/opentsdb/static/`
-
-> `tsd.http.cachedir = /tmp/opentsdb`
-
-> `tsd.core.plugin_path = /opentsdb-plugins`
-
-> `tsd.core.auto_create_metrics = true`
-
-> `tsd.http.request.enable_chunked = true`
-
-> `tsd.http.request.max_chunk = 1048576`
-
-> `tsd.storage.fix_duplicates = true`
+        tsd.network.port = 4242
+        tsd.http.staticroot = /usr/local/share/opentsdb/static/
+        tsd.http.cachedir = /tmp/opentsdb
+        tsd.core.plugin_path = /opentsdb-plugins
+        tsd.core.auto_create_metrics = true
+        tsd.http.request.enable_chunked = tru
+        tsd.http.request.max_chunk = 1048576
+        tsd.storage.fix_duplicates = true
 
 * TickTock `0.4.0-beta`
 
-> `docker run -d --privileged --name ticktock -h ticktock -p 6182:6182 -p 6181:6181 --cpuset-cpus 0-1 -m 4g ytyou/ticktock:0.4.0-beta --tsdb.timestamp.resolution millisecond --tcp.buffer.size 3mb –http.listener.count 10 –tcp.listener.count 10 –http.responders.per.listener 1 –tcp.responders.per.listener 1`
+    `docker run -d --privileged --name ticktock -h ticktock -p 6182:6182 -p 6181:6181 --cpuset-cpus 0-1 -m 4g ytyou/ticktock:0.4.0-beta --tsdb.timestamp.resolution millisecond --tcp.buffer.size 10mb –http.listener.count 10 –tcp.listener.count 10 –http.responders.per.listener 1 –tcp.responders.per.listener 1`
 
 ## 3.3. IoTDB benchmark settings
 
 We use a mixed read-write scenario. The read write ratio is 1:9. According to our experience, in DevOps, TSDBs mostly handle writes sent by machines being monitored. Query workload is relatively very small, even smaller than 10%. 
 
-As explained above, IoTDB benchmark simulates a wind-farm with a number of devices and multiple sensors in each device, sent by a number of clients. In our experiments, we try to use **100 clients**. Each client is bound to 3 devices with 10 sensors each. So there are 3000 metrics (**300 device * 10 sensor**). However, the workload cannot saturate CPU of some TSDB dockers since clients are not responded by TSDB fast enough to send lots of requests. Thus, the throughput is not really the max throughput. To achieve max throughput, we need to make sure CPU/memory/IO are saturated. We finally have to adjust sensor number (which is also the write batch size in IoTDB benchmark) in some TSDBs workload. 
+As explained above, IoTDB benchmark simulates a wind-farm with a number of devices and multiple sensors (sensor number is also write batch size) in each device, sent by a number of clients. In our experiments, we try to use **300 clients**. Each client is bound to 1 device with 10 sensor. So there are 3000 metrics (**300 devices * 10 sensors**). However, we have to adjust the numbers in some TSDBs workload. Please see below for details. Our goad is to compare max throughputs so that we require one of CPU/memory/IO resources are saturated or closed to saturation.
 
-* 300 client, 300 device, 10 sensor/device
-> InfluxDB, TDEngine, IoTDB, OpenTSDB, TickTock 
+* InfluxDB, TDEngine, OpenTSDB, TickTock
+> * 300 client, 300 device, 10 sensor/device
 
-* 10 client, 10 device, 100 sensor/device
-> TimescaleDB
+* IoTDB
+> * 100 client, 100 device, 10 sensor/device (_since 300 client, 300 device, 10 sensor will cause out of memory in 4GB docker_)
+
+* TimescaleDB
+> * 10 client, 10 device, 100 sensor/device (_since 300 client, 300 device, 10 sensor cannot saturate CPU of the server. Note that this is unfair to other TSDBs since sensor number is write batch size, and it uses much larger write batch._)
 
 # 4. Throughput comparison
 
