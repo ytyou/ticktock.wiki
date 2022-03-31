@@ -90,7 +90,7 @@ We run our experiments in an Ideapad Gaming laptop with the specification below:
 * Disk: 1T 5400 RPM HDD
 * OS: Ubuntu 20.04.3 LTS
 
-We run each TSDB in a docker container with 2 dedicated vCPU and 4GB memory (with docker option: --cpuset-cpus 0-1 -m 4g). Since TickTock can reach 4.3M data point/second, the network traffic would be 4.3GB/sec (GBps), assuming 100 bytes per data point. This is larger than the normal router capacity, 1Gpbs (G bit per second), and closed to high end router capacity, 10Gbps. To avoid network congestion in high ingestion rate, we run benchmark in the same laptop instead of in a separated machine. 
+We run each TSDB in a docker container with 2 dedicated vCPU and 4GB memory (with docker option: `--cpuset-cpus 0-1 -m 4g`). Since TickTock can reach 3.4M data point/second, the network traffic would be 3.4GB/sec (GBps), assuming 100 bytes per data point. This is larger than the normal router capacity, 1Gpbs (G bit per second), and closed to high end router capacity, 10Gbps. To avoid network congestion in high ingestion rate, we run benchmark in the same laptop instead of in a separated machine. 
 
 ## 3.2. Software
 
@@ -147,6 +147,8 @@ As explained above, IoTDB benchmark simulates a wind-farm with a number of devic
 
 * TimescaleDB
 > * 10 client, 10 device, 100 sensor/device (_since 300 client, 300 device, 10 sensor cannot saturate CPU of the server. Note that this is unfair to other TSDBs since sensor number is write batch size, and it uses much larger write batch._)
+
+We ran tests with 100K loops (for InfluxDB, TimescaleDB, OpenTsdb) or 1M loops (for TDEngine, IoTDB, TickTock) which corresponds to 2.7 billion or 27 billion data points, respectively. The tests lasted for 3 to 18 hours depending on throughputs.
 
 # 4. Throughput comparison
 
