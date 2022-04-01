@@ -158,6 +158,10 @@ We ran the tests with 100K loops (for InfluxDB, TimescaleDB, OpenTsdb) or 1M loo
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/througput_w.jpg" alt="Write throughputs" width="600">
 </p>
 
+Among all TSDBs, OpenTSDB is the worst and TickTock is the best in terms of write throughput. IoTDB is the second best to TickTock. It is worth to note that TickTock uses asynchronous (TCP) write in the test. Please refer to this [page](https://github.com/ytyou/ticktock/wiki/Usage-Examples#11-support-three-protocols-tcp-udp-and-http) for the explanation of synchronous (HTTP) and asynchronous (TCP) writes support in TickTock. We also did a test of synchronous writes to TickTock and the throughput is 2.6M data point/s. We will publish another report to compare the performance difference of synchronous and asynchronous writes.
+
+Also please be reminded that TimescaleDB used a write batch size of 100 instead of 10 as other TSDBs.
+
 ## 4.2. Read throughput
 
 <p align="center">
@@ -167,6 +171,8 @@ We ran the tests with 100K loops (for InfluxDB, TimescaleDB, OpenTsdb) or 1M loo
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/througput_tbl.jpg" alt="Throughput data" width="800">
 </p>
+
+There are 5 type of queries which have different query patterns. TickTock has the best throughput in all queries, followed by IoTDB. Interestingly TimescaleDB has the worst query throughput (even worse than OpenTSDB). We suspect that it may be due to much higher sensor number in each device (100) it used than others. The query pattern may be different.
 
 # 5. Response time comparison
 
@@ -180,6 +186,12 @@ We ran the tests with 100K loops (for InfluxDB, TimescaleDB, OpenTsdb) or 1M loo
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_w_tbl.jpg" alt="Read throughputs" width="800">
 </p>
 
+OpenTSDB, TickTock, and IoTDB have the best write response time. Their response times are below 1 millisecond up to P99 (except IoTDB's P99). Please note that the vertical axis is in log-arithmetic scale. So the value is negative if below 1 millisecond. 
+
+OpenTSDB surprises us. It is worthy to mention that OpenTSDB docker doesn't use Hadoop and Zookeeper, but just plain files, to support HBase. Hadoop and Zookeeper together with HBase will be too large to fit into 4GB docker. We are not very certain that the fast write response time (and high read response time below) is due to the configuration or not. 
+
+In terms of P999 write response time, all TSDBs are closed.
+
 ## 5.2. Read response time
 
 ## 5.2.1. PRECISE_POINT
@@ -191,6 +203,12 @@ We ran the tests with 100K loops (for InfluxDB, TimescaleDB, OpenTsdb) or 1M loo
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_precise_point_tbl.jpg" alt="Read throughputs" width="800">
 </p>
+
+TickTock has the best response time for PRECISE_POINT queries, followed by TimescaleDB, TDEngine, IoTDB, InfluxDB, and OpenTSDB, in that order. InfluxDB has the smallest variation in percentiles. It gets closer and closer to other TSDBs when percentile is getting higher. 
+
+Also note that OpenTSDB query response time is much higher than others. We are not sure if it is caused by not using Hadoop or not.
+
+The rest of 4 queries have similar pattern with PRECISE_POINT. We skip explanations for simplicity.
 
 ## 5.2.2. TIME_RANGE
 
@@ -231,9 +249,6 @@ We ran the tests with 100K loops (for InfluxDB, TimescaleDB, OpenTsdb) or 1M loo
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_latest_point_tbl.jpg" alt="Read throughputs" width="800">
 </p>
-
-
-
 
 # 6. CPU, memory, IO comparison
 
