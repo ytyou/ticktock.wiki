@@ -148,19 +148,92 @@ As explained above, IoTDB benchmark simulates a wind-farm with a number of devic
 * TimescaleDB
 > * 10 client, 10 device, 100 sensor/device (_since 300 client, 300 device, 10 sensor cannot saturate CPU of the server. Note that this is unfair to other TSDBs since sensor number is write batch size, and it uses much larger write batch._)
 
-We ran tests with 100K loops (for InfluxDB, TimescaleDB, OpenTsdb) or 1M loops (for TDEngine, IoTDB, TickTock) which corresponds to 2.7 billion or 27 billion data points, respectively. The tests lasted for 3 to 18 hours depending on throughputs.
+We ran the tests with 100K loops (for InfluxDB, TimescaleDB, OpenTsdb) or 1M loops (for TDEngine, IoTDB, TickTock) which corresponds to 2.7 billion or 27 billion data points ingestion, respectively. The tests lasted for 3 to 18 hours depending on throughputs.
 
 # 4. Throughput comparison
 
 ## 4.1. Write throughput
 
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/througput_w.jpg" alt="Write throughputs" width="600">
+</p>
+
 ## 4.2. Read throughput
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/througput_r.jpg" alt="Read throughputs" width="600">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/througput_tbl.jpg" alt="Throughput data" width="800">
+</p>
 
 # 5. Response time comparison
 
 ## 5.1. Write response time
 
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_w.jpg" alt="Read throughputs" width="600">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_w_tbl.jpg" alt="Read throughputs" width="800">
+</p>
+
 ## 5.2. Read response time
+
+## 5.2.1. PRECISE_POINT
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_precise_point.jpg" alt="Read throughputs" width="600">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_precise_point_tbl.jpg" alt="Read throughputs" width="800">
+</p>
+
+## 5.2.2. TIME_RANGE
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_time_range.jpg" alt="Read throughputs" width="600">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_time_range_tbl.jpg" alt="Read throughputs" width="800">
+</p>
+
+## 5.2.3. AGG_RANGE
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_agg_range.jpg" alt="Read throughputs" width="600">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_agg_range_tbl.jpg" alt="Read throughputs" width="800">
+</p>
+
+## 5.2.4. GROUP_BY
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_group_by.jpg" alt="Read throughputs" width="600">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_group_by_tbl.jpg" alt="Read throughputs" width="800">
+</p>
+
+## 5.2.5. LATEST_POINT
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_latest_point.jpg" alt="Read throughputs" width="600">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_latest_point_tbl.jpg" alt="Read throughputs" width="800">
+</p>
+
+
+
 
 # 6. CPU, memory, IO comparison
 
