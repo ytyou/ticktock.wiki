@@ -160,7 +160,7 @@ We ran the tests with 100K loops (for InfluxDB, TimescaleDB, OpenTsdb) or 1M loo
 
 Among all TSDBs, OpenTSDB is the worst and TickTock is the best in terms of write throughput. IoTDB is the second best to TickTock. It is worth to note that TickTock uses asynchronous (TCP) write in the test. Please refer to this [page](https://github.com/ytyou/ticktock/wiki/Usage-Examples#11-support-three-protocols-tcp-udp-and-http) for the explanation of synchronous (HTTP) and asynchronous (TCP) writes support in TickTock. We also did a test of synchronous writes to TickTock and the throughput is 2.6M data point/s. We will publish another report to compare the performance difference of synchronous and asynchronous writes.
 
-Also please be reminded that TimescaleDB used a write batch size of 100 instead of 10 as other TSDBs.
+Also please be reminded that TimescaleDB used a write batch size of 100 instead of 10 as other TSDBs. 
 
 ## 4.2. Read throughput
 
@@ -172,7 +172,9 @@ Also please be reminded that TimescaleDB used a write batch size of 100 instead 
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/througput_tbl.jpg" alt="Throughput data" width="800">
 </p>
 
-There are 5 type of queries which have different query patterns. TickTock has the best throughput in all queries, followed by IoTDB. Interestingly TimescaleDB has the worst query throughput (even worse than OpenTSDB). We suspect that it may be due to much higher sensor number in each device (100) it used than others. The query pattern may be different.
+There are 5 type of queries which have different query patterns. TickTock has the best throughput in all queries, followed by IoTDB. Interestingly TimescaleDB has the worst query throughput (even worse than OpenTSDB). We suspect that it may be due to much higher sensor number in each device (100) it used than others (10). 
+
+Please note that the vertical axis is in log-arithmetic scale.
 
 # 5. Response time comparison
 
