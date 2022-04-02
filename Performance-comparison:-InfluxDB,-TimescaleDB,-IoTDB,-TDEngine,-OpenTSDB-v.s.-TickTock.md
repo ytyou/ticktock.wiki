@@ -1,3 +1,4 @@
+## **Still in progress. Not the final version!**
 Table of Contents
 
 [1. Introduction](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#1-introduction)
@@ -190,7 +191,7 @@ Please note that the vertical axis is in log-arithmetic scale.
 
 OpenTSDB, TickTock, and IoTDB have the best write response time. Their response times are below 1 millisecond up to P99 (except IoTDB's P99). Please note that the vertical axis is in log-arithmetic scale. So the value is negative if below 1 millisecond. 
 
-OpenTSDB surprises us. It is worthy to mention that OpenTSDB docker doesn't use Hadoop and Zookeeper, but just plain files, to support HBase. Hadoop and Zookeeper together with HBase will be too large to fit into 4GB docker. We are not very certain that the fast write response time (and high read response time below) is due to the configuration or not. 
+OpenTSDB and TickTock use asynchronous writes so their writes are super fast. It is worthy to mention that OpenTSDB docker doesn't use Hadoop and Zookeeper, but just plain files, to support HBase. Hadoop and Zookeeper together with HBase will be too large to fit into 4GB docker. 
 
 In terms of P999 write response time, all TSDBs are closed.
 
