@@ -95,7 +95,7 @@ We run each TSDB in a docker container with 2 dedicated vCPU and 4GB memory (wit
 
 ## 3.2. Software
 
-We list TSDB versions and corresponding docker run commands below.
+Here is the list of TSDB versions and the corresponding docker run commands we used.
 
 * InfluxDB `2.0`
 
