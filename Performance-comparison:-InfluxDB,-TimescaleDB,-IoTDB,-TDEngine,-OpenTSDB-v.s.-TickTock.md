@@ -35,7 +35,7 @@ Table of Contents
 
 >[6.4. Write IO](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#64-write-io)
 
-[7. Conclusion & Future](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#7-conclusion-future)
+[7. Conclusion & Future](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#7-conclusion--future)
 
 # 1. Introduction
 
