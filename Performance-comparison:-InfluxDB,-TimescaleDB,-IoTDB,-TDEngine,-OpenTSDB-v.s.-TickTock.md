@@ -39,7 +39,7 @@ Table of Contents
 
 # 1. Introduction
 
-In this [wiki](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)), we compared the performance of TickTock with InfluxDB on RaspberryPI (ARM platform), since InfluxDB is one of very few TSDBs which can run on RaspberryPI. We would like to understand the performance difference between TickTock and other popular TSDBs. So here we present you a performance evaluation of InfluxDB, TimescaleDB, IoTDB, TDEngine, OpenTSDB, and TickTock, on X86. A few quick notes:
+In this [wiki](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)), we compared [the performance of TickTock with InfluxDB on RaspberryPI (ARM 32 bit)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)), since InfluxDB is one of very few TSDBs which can run on RaspberryPI. We would like to understand the performance difference between TickTock and other popular TSDBs. So here we present you a performance evaluation of InfluxDB, TimescaleDB, IoTDB, TDEngine, OpenTSDB, and TickTock, on X86. A few quick notes:
 
 * We use docker to run TSDBs.
 * We use IoTDB benchmark.
@@ -74,8 +74,7 @@ IoTDB-benchmark is a great benchmark due to the followings:
 
 IoTDB-benchmark provides an open-source implementation in [github/iotdb-benchmark](https://github.com/thulab/iotdb-benchmark). We used a forked version of it in [github.com/ytyou/iotdb-benchmark](https://github.com/ytyou/iotdb-benchmark). We did a few modifications in order to make comparison fair. 
 
-* To add connection pools in TDEngine clients, as other TSDBs. 
-* To add connection pools in OpenTSDB clients, as other TSDBs. 
+* To add connection pools in Influxdb2.0, TDEngine, OpenTSDB clients, as other TSDBs. 
 * To support both asynchronous write (in DEV branch) and synchronous writes (in HTTP branch) in OpenTSDB clients.
 
 Please read [the user guide](https://github.com/ytyou/iotdb-benchmark/wiki/User-Guide). 
@@ -91,7 +90,7 @@ We run our experiments in an Ideapad Gaming laptop with the specification below:
 * Disk: 1T 5400 RPM HDD
 * OS: Ubuntu 20.04.3 LTS
 
-We run each TSDB in a docker container with 2 dedicated vCPU and 4GB memory (with docker option: `--cpuset-cpus 0-1 -m 4g`). Since TickTock can reach 3.4M data point/second, the network traffic would be 3.4GB/sec (GBps), assuming 100 bytes per data point. This is larger than the normal router capacity, 1Gpbs (G bit per second), and closed to high end router capacity, 10Gbps. To avoid network congestion in high ingestion rate, we run benchmark in the same laptop instead of in a separated machine. 
+We run each TSDB in a docker container with 2 dedicated vCPU and 4GB memory (with docker option: `--cpuset-cpus 0-1 -m 4g`). Since TickTock can reach 3.2M data point/second, the network traffic would be 3.2GB/sec (GBps), assuming 100 bytes per data point. This is larger than the normal router capacity, 1Gpbs (G bit per second), and closed to high end router capacity, 10Gbps. To avoid network congestion in high ingestion rate, we run benchmark in the same laptop instead of in a separated machine. 
 
 ## 3.2. Software
 
@@ -149,7 +148,7 @@ As explained above, IoTDB benchmark simulates a wind-farm with a number of devic
 * TimescaleDB
 > * 10 client, 10 device, 100 sensor/device (_since 300 client, 300 device, 10 sensor cannot saturate CPU of the server. Note that this is unfair to other TSDBs since sensor number is write batch size, and it uses much larger write batch._)
 
-We ran the tests with 100K loops (for InfluxDB, TimescaleDB, OpenTsdb) or 1M loops (for TDEngine, IoTDB, TickTock) which corresponds to 2.7 billion or 27 billion data points ingestion, respectively. The tests lasted for 3 to 18 hours depending on throughputs.
+We ran the tests with 100K loops (for InfluxDB, TimescaleDB, OpenTSDB) or 1M loops (for TDEngine, IoTDB, TickTock) which corresponds to 2.7 billion or 27 billion data points ingestion, respectively. The tests lasted for 3 to 18 hours depending on throughputs.
 
 # 4. Throughput comparison
 
@@ -193,7 +192,7 @@ OpenTSDB, TickTock, and IoTDB have the best write response time. Their response 
 
 Also please note that the vertical axis is in log-arithmetic scale. So the value is negative if below 1 millisecond. 
 
-OpenTSDB and TickTock use asynchronous writes so their writes are super fast. It is worthy to mention that OpenTSDB docker doesn't use Hadoop and Zookeeper, but just plain files, to support HBase. Hadoop and Zookeeper together with HBase will be too large to fit into 4GB docker. 
+OpenTSDB and TickTock use asynchronous writes so their writes are super fast. It is worth mentioning that OpenTSDB docker doesn't use Hadoop and Zookeeper, but just plain files, to support HBase. Hadoop and Zookeeper together with HBase will be too large to fit into 4GB docker. 
 
 In terms of P999 write response time, all TSDBs have similar results.
 
