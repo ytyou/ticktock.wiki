@@ -200,11 +200,11 @@ In terms of P999 write response time, all TSDBs are closed.
 ## 5.2.1. PRECISE_POINT
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_precise_point.jpg" alt="Read throughputs" width="600">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_precise_point.jpg" alt="Read response time" width="600">
 </p>
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_precise_point_tbl.jpg" alt="Read throughputs" width="800">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_precise_point_tbl.jpg" alt="Read response time" width="800">
 </p>
 
 TickTock has the best response time for PRECISE_POINT queries, followed by TimescaleDB, TDEngine, IoTDB, InfluxDB, and OpenTSDB, in that order. InfluxDB has the smallest variation in percentiles. It gets closer and closer to other TSDBs when percentile is getting higher. 
@@ -216,11 +216,11 @@ The rest of 4 queries have similar pattern with PRECISE_POINT. We skip explanati
 ## 5.2.2. TIME_RANGE
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_time_range.jpg" alt="Read throughputs" width="600">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_time_range.jpg" alt="Read response time" width="600">
 </p>
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_time_range_tbl.jpg" alt="Read throughputs" width="800">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_time_range_tbl.jpg" alt="Read response time" width="800">
 </p>
 
 ## 5.2.3. AGG_RANGE
@@ -240,28 +240,65 @@ The rest of 4 queries have similar pattern with PRECISE_POINT. We skip explanati
 </p>
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_group_by_tbl.jpg" alt="Read throughputs" width="800">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_group_by_tbl.jpg" alt="Read response time" width="800">
 </p>
 
 ## 5.2.5. LATEST_POINT
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_latest_point.jpg" alt="Read throughputs" width="600">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_latest_point.jpg" alt="Read response time" width="600">
 </p>
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_latest_point_tbl.jpg" alt="Read throughputs" width="800">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_latest_point_tbl.jpg" alt="Read response time" width="800">
 </p>
 
 # 6. CPU, memory, IO comparison
 
 ## 6.1. CPU
 
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cpu_opentsdb.jpg" alt="OpenTSDB cpu" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cpu_influxdb.jpg" alt="Influxdb cpu" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cpu_timescaledb.jpg" alt="TimescaleDB cpu" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cpu_tdengine.jpg" alt="TDEngine cpu" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cpu_iotdb.jpg" alt="IoTDB cpu" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cpu_ticktock.jpg" alt="TickTock cpu" width="840">
+</p>
+
+
 ## 6.2. memory
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/mem_opentsdb.jpg" alt="OpenTSDB mem" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/mem_influxdb.jpg" alt="Influxdb mem" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/mem_timescaledb.jpg" alt="TimescaleDB mem" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/mem_tdengine.jpg" alt="TDEngine mem" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/mem_iotdb.jpg" alt="IoTDB mem" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/mem_ticktock.jpg" alt="TickTock mem" width="840">
+</p>
 
 ## 6.3. Read IO
 
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/read_io_opentsdb.jpg" alt="OpenTSDB read IO" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/read_io_influxdb.jpg" alt="Influxdb read IO" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/read_io_timescaledb.jpg" alt="TimescaleDB read IO" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/read_io_tdengine.jpg" alt="TDEngine read IO" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/read_io_iotdb.jpg" alt="IoTDB read IO" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/read_io_ticktock.jpg" alt="TickTock read IO" width="840">
+</p>
+
 ## 6.4. Write IO
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/write_io_opentsdb.jpg" alt="OpenTSDB write IO" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/write_io_influxdb.jpg" alt="Influxdb write IO" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/write_io_timescaledb.jpg" alt="TimescaleDB write IO" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/write_io_tdengine.jpg" alt="TDEngine write IO" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/write_io_iotdb.jpg" alt="IoTDB write IO" width="840">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/write_io_ticktock.jpg" alt="TickTock write IO" width="840">
+</p>
 
 # 7. Conclusion & Future
 
