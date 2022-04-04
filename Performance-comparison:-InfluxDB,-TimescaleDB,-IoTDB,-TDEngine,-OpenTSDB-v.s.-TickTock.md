@@ -266,6 +266,9 @@ The rest of 4 queries have similar pattern with PRECISE_POINT. We skip explanati
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cpu_ticktock.jpg" alt="TickTock cpu" width="840">
 </p>
 
+The figures above are list in the order of OpenTSDB, InfluxDB, TimescaleDB, TDEngine, IoTDB, and TickTock. The order is also applied to the memory, read and write IO figures in the sections below.
+
+Recall that we ran each TSDB in a 2 dedicated vCPU docker. The about figures show that the CPU usages of all TSDBs are closed to 200%. We consider that CPUs were saturated though there were still small rooms (about 10-20%) for TDEngine and IoTDB. 
 
 ## 6.2. memory
 
@@ -278,6 +281,10 @@ The rest of 4 queries have similar pattern with PRECISE_POINT. We skip explanati
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/mem_ticktock.jpg" alt="TickTock mem" width="840">
 </p>
 
+Recall that each docker has 4GB memory. We monitored TSDB process's resident set size (RSS) memory instead of total memory used by a docker. [RSS](https://en.wikipedia.org/wiki/Resident_set_size#:~:text=In%20computing%2C%20resident%20set%20size,the%20executable%20were%20never%20loaded.) is the portion of memory occupied by a process that is held in main memory. Total memory used by a docker includes temporary data cache. RSS is more accurate and realistic to compare the required memory used by TSDBs.
+
+In the above figures, TDEngine used the smallest amount of RSS, about 500MB. TimescaleDB and IoTDB almost used all memory available to them (i.e., 4GB). TickTock used closed to 3GB. InfluxDB and OpenTSDB used about 1GB and 1.2GB, respectively. 
+
 ## 6.3. Read IO
 
 <p align="center">
@@ -288,6 +295,12 @@ The rest of 4 queries have similar pattern with PRECISE_POINT. We skip explanati
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/read_io_iotdb.jpg" alt="IoTDB read IO" width="840">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/read_io_ticktock.jpg" alt="TickTock read IO" width="840">
 </p>
+
+InfluxDB has almost no read IO activities. TimescaleDB and IoTDB had no activities most of the time but a few spikes larger than 4MB/s and 1MB/s, respectively. TDEngine has read IO (but less that 1KB/s) most of the time. 
+
+OpenTSDB has lots of read IO, 5-10MB/s, consistently. It is the reason why read response time in OpenTSDB is quite large. 
+
+TickTock has very regular spikes of read IO, from 20KB/s to 200KB-400KB/s (except one 800KB/s spike) every 5 minutes. 
 
 ## 6.4. Write IO
 
@@ -300,5 +313,19 @@ The rest of 4 queries have similar pattern with PRECISE_POINT. We skip explanati
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/write_io_ticktock.jpg" alt="TickTock write IO" width="840">
 </p>
 
+IoTDB has the most intensive write IO, about 10MB/s to 12MB/s at all time. Interestingly its write response time is still very fast, less than 1 millisecond. This makes us suspect that IoTDB might also use asynchronous writes internally. We can't verify this yet. 
+
+TimescaleDB, consistently kept write IO at the rate of 1.5MB/s to 1.8MB/s. We think the consistency is attributed to PostgreSQL, the relational DBMS TimescaleDB uses. 
+
+InfluxDB's write IOs were about 500KB/s most of the time. It had a few spikes up to 2MB/s.
+
+TDEngine's write IOs fluctuated from 100KB/s to 300KB/s. 
+
+TickTock's write IOs spiked every 5 minutes from 0 to 3MB/s most of the time, except a 5MB/s spike at the beginning.
+
+OpenTSDB had no write IOs at all. We repeated the tests several times and the results were the same. This surprises us and we don't have good explanation. We suspect that HBase may keep its data in memory so there is no write IOs. But it doesn't explain why OpenTSDB had so much intensive read IOs (5MB/s to 10MB/s). It still remains mystery to us. We are not sure if it is related to the fact that the OpenTSDB docker uses text files instead of Hadoop.  
+
 # 7. Conclusion & Future
+
+
 
