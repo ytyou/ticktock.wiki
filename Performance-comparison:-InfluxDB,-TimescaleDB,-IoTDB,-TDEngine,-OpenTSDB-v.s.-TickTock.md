@@ -189,7 +189,9 @@ Please note that the vertical axis is in log-arithmetic scale.
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_w_tbl.jpg" alt="Read throughputs" width="800">
 </p>
 
-OpenTSDB, TickTock, and IoTDB have the best write response time. Their response times are below 1 millisecond up to P99 (except IoTDB's P99). Please note that the vertical axis is in log-arithmetic scale. So the value is negative if below 1 millisecond. 
+OpenTSDB, TickTock, and IoTDB have the best write response time. Their response times are below 1 millisecond per operation up to P99 (except IoTDB's P99). Each operation contains a batch of data points (i.e., the sensor number). Note that TimescaleDB uses 100 batch size instead of 10 as others. So all the response time figures below for TimescaleDB must be divided by 10. 
+
+Also please note that the vertical axis is in log-arithmetic scale. So the value is negative if below 1 millisecond. 
 
 OpenTSDB and TickTock use asynchronous writes so their writes are super fast. It is worthy to mention that OpenTSDB docker doesn't use Hadoop and Zookeeper, but just plain files, to support HBase. Hadoop and Zookeeper together with HBase will be too large to fit into 4GB docker. 
 
@@ -327,5 +329,15 @@ OpenTSDB had no write IOs at all. We repeated the tests several times and the re
 
 # 7. Conclusion & Future
 
+* TickTock has 3.2M (datapoint/s) write throughput. The second best is IoTDB (1.5M datapoint/s), and the worst is OpenTSDB (47K datapoint/s). 
+* TickTock has the best read throughput.
+* OpenTSDB, IoTDB, and TickTock perform writes very fast, less that 1 millisecond per operation. 
+* TickTock has the best read response time. 
+* All TSDB CPUs were closed to saturation. The throughputs are max throughput indeed.
+* TDEngine used the smallest amount of memory, 500MB. IoTDB and TimescaleDB used all memory available (4GB). TickTock used 3GB memory.
+* All TSDBs except OpenTSDB had very small read IOs (less than 1KB/s) most of the time, although some spikes occasionally. TickTock had regular read IO spikes every 5 minutes. The max of spikes is up to 400KB/s. Considering that [a 5400 RPM HDD can deliver 75MB/s read/write](https://datarecovery.com/rd/does-hard-drive-rpm-affect-lifespan), TickTock's read is completely sustainable by the HDD.
+* IoTDB has the most intensive write IOs, about 10MB/s to 15MB/s. TDEngine has the best write IOs, fluctuating within the range of 100KB/s to 300KB/s. InfluxDB is also very good, at 500KB/s consistently. TickTock has regular spikes every 5 minutes up to 3MB/s most of the time. 
+ 
+In the future, we will evaluate how TickTock behaves and scales with different settings. Stay tuned! Thanks for your interests in TickTock!
 
 
