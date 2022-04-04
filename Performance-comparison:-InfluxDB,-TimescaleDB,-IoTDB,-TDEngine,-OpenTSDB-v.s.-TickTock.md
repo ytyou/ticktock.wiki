@@ -200,6 +200,8 @@ In terms of P999 write response time, all TSDBs have similar results.
 
 ## 5.2.1. PRECISE_POINT
 
+    Precise point query: select v1... from data where time=? and device in ?
+
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_precise_point.jpg" alt="Read response time" width="600">
 </p>
@@ -216,6 +218,8 @@ The rest of 4 queries have similar pattern with PRECISE_POINT. Explanations are 
 
 ## 5.2.2. TIME_RANGE
 
+    Time range query: select v1... from data where time > ? and time < ? and device in ?
+
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_time_range.jpg" alt="Read response time" width="600">
 </p>
@@ -225,6 +229,8 @@ The rest of 4 queries have similar pattern with PRECISE_POINT. Explanations are 
 </p>
 
 ## 5.2.3. AGG_RANGE
+
+    Aggregation query with time filter: select func(v1)... from data where device in ? and time > ? and time < ?.
 
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_agg_range.jpg" alt="Read throughputs" width="600">
@@ -236,6 +242,10 @@ The rest of 4 queries have similar pattern with PRECISE_POINT. Explanations are 
 
 ## 5.2.4. GROUP_BY
 
+    Group by time range is hard to be represented by a standard SQL, but is useful for time series data, 
+    e.g., achieving down sampling. Suppose there is a time series which covers the data in 1 day. 
+    By grouping the data by 1 hour, we can get a new time series which only contains 24 data points.
+
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_group_by.jpg" alt="Read throughputs" width="600">
 </p>
@@ -245,6 +255,8 @@ The rest of 4 queries have similar pattern with PRECISE_POINT. Explanations are 
 </p>
 
 ## 5.2.5. LATEST_POINT
+
+    Latest point query: select time, v1... where device = ? and time = max(time)
 
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/resptime_latest_point.jpg" alt="Read response time" width="600">
