@@ -138,7 +138,7 @@ We list TSDB versions and corresponding docker run commands below.
 
 We use a mixed read-write scenario. The read write ratio is 1:9. According to our experience, in DevOps, TSDBs mostly handle writes sent by machines being monitored. Query workload is relatively very small, even smaller than 10%. 
 
-As explained above, IoTDB benchmark simulates a wind-farm with a number of devices and multiple sensors (sensor number is also write batch size) in each device, sent by a number of clients. In our experiments, we try to use **300 clients**. Each client is bound to 1 device with 10 sensor. So there are 3000 metrics (**300 devices * 10 sensors**). However, we have to adjust the numbers in some TSDBs workload. Please see below for details. Our goad is to compare max throughputs so that we require one of CPU/memory/IO resources are saturated or closed to saturation.
+As explained above, IoTDB benchmark simulates a wind-farm with a number of devices and multiple sensors (sensor number is also write batch size) in each device, sent by a number of clients. In our experiments, we try to use **300 clients**. Each client is bound to 1 device with 10 sensor. So there are 3000 metrics (**300 devices * 10 sensors**). However, we have to adjust the numbers in some TSDBs workload. Please see below for details. Our goal is to compare max throughput so that we require that one of the CPU/memory/IO resources are saturated or closed to saturation.
 
 * InfluxDB, TDEngine, OpenTSDB, TickTock
 > * 300 client, 300 device, 10 sensor/device
