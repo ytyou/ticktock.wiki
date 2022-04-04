@@ -1,4 +1,3 @@
-## **Still in progress. Not the final version!**
 Table of Contents
 
 [1. Introduction](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#1-introduction)
