@@ -89,7 +89,7 @@ We run our experiments in an Ideapad Gaming laptop with the specification below:
 * Disk: 1T 5400 RPM HDD
 * OS: Ubuntu 20.04.3 LTS
 
-We run each TSDB in a docker container with 2 dedicated vCPU and 4GB memory (with docker option: `--cpuset-cpus 0-1 -m 4g`). Since TickTock can reach 3.2M data point/second, the network traffic would be 3.2GB/sec (GBps), assuming 100 bytes per data point. This is larger than the normal router capacity, 1Gpbs (G bit per second), and closed to high end router capacity, 10Gbps. To avoid network congestion in high ingestion rate, we run benchmark in the same laptop instead of in a separated machine. 
+We run each TSDB in a docker container with 2 dedicated vCPU and 4GB memory (with docker option: `--cpuset-cpus 0-1 -m 4g`). Since TickTock can reach 3.2M data point/second, the network traffic would be 3.2GB/sec (GBps), assuming 100 bytes per data point. This is higher than the normal router capacity, 1Gpbs (G bit per second), and close to high end router capacity, 10Gbps. To avoid network congestion in high ingestion rate, we run benchmark in the same laptop instead of in a separated machine. 
 
 ## 3.2. Software
 
@@ -136,7 +136,7 @@ Here is the list of TSDB versions and the corresponding docker run commands we u
 
 We use a mixed read-write scenario. The read write ratio is 1:9. According to our experience, in DevOps, TSDBs mostly handle writes sent by machines being monitored. Query workload is relatively very small, even smaller than 10%. 
 
-As explained above, IoTDB benchmark simulates a wind-farm with a number of devices and multiple sensors (sensor number is also write batch size) in each device, sent by a number of clients. In our experiments, we try to use **300 clients**. Each client is bound to 1 device with 10 sensor. So there are 3000 metrics (**300 devices * 10 sensors**). However, we have to adjust the numbers in some TSDBs workload. Please see below for details. Our goal is to compare max throughput, so we require that one of the CPU/memory/IO resources are saturated or closed to saturation.
+As explained above, IoTDB benchmark simulates a wind-farm with a number of devices and multiple sensors (sensor number is also write batch size) in each device, sent by a number of clients. In our experiments, we try to use **300 clients**. Each client is bound to 1 device with 10 sensor. So there are 3000 metrics (**300 devices * 10 sensors**). However, we have to adjust the numbers in some TSDBs workload. Please see below for details. Our goal is to compare max throughput, so we require that one of the CPU/memory/IO resources are saturated or close to saturation.
 
 * InfluxDB, TDEngine, OpenTSDB, TickTock
 > * 300 client, 300 device, 10 sensor/device
@@ -282,7 +282,7 @@ The rest of 4 queries have similar pattern with PRECISE_POINT. Explanations are 
 
 The figures above are listed in the order of OpenTSDB, InfluxDB, TimescaleDB, TDEngine, IoTDB, and TickTock. The order is also applied to the memory, read and write IO figures in the sections below.
 
-Recall that we ran each TSDB in a 2 dedicated vCPU docker. The about figures show that the CPU usages of all TSDBs are closed to 200%. We consider that CPUs were saturated, though there were still small rooms (about 10-20%) for TDEngine and IoTDB. 
+Recall that we ran each TSDB in a dedicated 2-vCPU docker container. The above figures show that the CPU usage of all TSDBs are close to 200%. We consider that CPUs were saturated, though there were still small rooms (about 10-20%) for TDEngine and IoTDB. 
 
 ## 6.2. memory
 
@@ -345,7 +345,7 @@ OpenTSDB had no write IOs at all. We repeated the tests several times and the re
 * TickTock has the best read throughput.
 * OpenTSDB, IoTDB, and TickTock perform writes very fast, less that 1 millisecond per operation below P999. TickTock unfortunately has the worst P999 write response time. It still has rooms to improve here. 
 * TickTock has the best read response time. 
-* All TSDB CPUs were closed to saturation. The throughputs are max throughputs indeed.
+* All TSDB CPUs were close to saturation. The throughputs are max throughputs indeed.
 * TDEngine used the smallest amount of memory, 500MB. IoTDB and TimescaleDB used all memory available (4GB). TickTock used 3GB memory.
 * All TSDBs except OpenTSDB had very small read IOs (less than 1KB/s) most of the time, although some spikes occasionally. TickTock had regular read IO spikes every 5 minutes. The max of spikes is up to 400KB/s. Considering that [a 5400 RPM HDD can deliver 75MB/s read/write](https://datarecovery.com/rd/does-hard-drive-rpm-affect-lifespan), TickTock's read is completely sustainable by the HDD.
 * IoTDB has the most intensive write IOs, about 10MB/s to 15MB/s. TDEngine has the best write IOs, fluctuating within the range of 100KB/s to 300KB/s. InfluxDB is also very good, at 500KB/s consistently. TickTock has regular spikes every 5 minutes up to 3MB/s most of the time. 
