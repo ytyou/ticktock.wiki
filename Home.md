@@ -9,7 +9,7 @@
 
 # 4. [Developer Guide](https://github.com/ytyou/ticktock/wiki/Developer-Guide)
 
-# 5. [Success stories](https://github.com/ytyou/ticktock/wiki/Success-Stories)
+# 5. [Success Stories](https://github.com/ytyou/ticktock/wiki/Success-Stories)
 
 # 6. [Performance Benchmarks](https://github.com/ytyou/ticktock/wiki/Performance-Benchmarks)
 
