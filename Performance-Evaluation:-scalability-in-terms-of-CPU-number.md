@@ -46,7 +46,7 @@ We select [IoTDB-benchmark](https://github.com/thulab/iotdb-benchmark) for perfo
 
 # 3. Experiment settings
 
-> 3.1. Hardware
+## 3.1. Hardware
 
 We run our experiments in an Ideapad Gaming laptop with the specification below:
 
@@ -61,7 +61,7 @@ For example, running TickTock `0.4.0-beta` with 2 vCPU + 4GB:
 
     docker run -d --privileged --name ticktock -h ticktock -p 6182:6182 -p 6181:6181 --cpuset-cpus 0-1 -m 4g ytyou/ticktock:0.4.0-beta --tsdb.timestamp.resolution millisecond --tcp.buffer.size 10mb –http.listener.count 10 –tcp.listener.count 10 –http.responders.per.listener 1 –tcp.responders.per.listener 1
 
-## 3.3. IoTDB benchmark settings
+## 3.2. IoTDB benchmark settings
 
 We use a mixed read-write scenario. The read write ratio is 1:9. According to our experience, in DevOps, TSDBs mostly handle writes sent by machines being monitored. Query workload is relatively very small, even smaller than 10%. 
 
@@ -92,3 +92,79 @@ The table above shows that (2vCPU+4GB) only has 1.24x throughput as (1vCPU+2GB) 
 </p>
 
 Similar to write throughput, read throughput also goes up when vCPU number goes up. 2vCPU doesn't have 2x throughput as 1vCPU. But TickTock scales closed to linearly with 2, 3, and 4 vCPU.
+
+# 5. Response time
+
+## 5.1. Write response time
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/ingestion_resptime.jpg" alt="Write response time" width="600">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/ingestion_resptime_tbl.jpg" alt="Write response time data" width="800">
+</p>
+
+## 5.2. Read response time
+
+## 5.2.1. PRECISE_POINT
+
+    Precise point query: select v1... from data where time=? and device in ?
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/precise_point_resptime.jpg" alt="precise_point response time" width="600">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/precise_point_resptime_tbl.jpg" alt="precise_point response time data" width="800">
+</p>
+
+## 5.2.2. TIME_RANGE
+
+    Time range query: select v1... from data where time > ? and time < ? and device in ?
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/time_range_resptime.jpg" alt="time_range response time" width="600">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/time_range_resptime_tbl.jpg" alt="time_range response time data" width="800">
+</p>
+
+## 5.2.3. AGG_RANGE
+
+    Aggregation query with time filter: select func(v1)... from data where device in ? and time > ? and time < ?.
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/agg_range_resptime.jpg" alt="agg_range response time" width="600">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/agg_range_resptime_tbl.jpg" alt="agg_range response time data" width="800">
+</p>
+
+## 5.2.4. GROUP_BY
+
+    Group by time range is hard to be represented by a standard SQL, but is useful for time series data, 
+    e.g., achieving down sampling. Suppose there is a time series which covers the data in 1 day. 
+    By grouping the data by 1 hour, we can get a new time series which only contains 24 data points.
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/group_by_resptime.jpg" alt="group_by response time" width="600">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/group_by_resptime_tbl.jpg" alt="group_by response time data" width="800">
+</p>
+
+## 5.2.5. LATEST_POINT
+
+    Latest point query: select time, v1... where device = ? and time = max(time)
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/latest_point_resptime.jpg" alt="latest_point response time" width="600">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/latest_point_resptime_tbl.jpg" alt="latest_point response time data" width="800">
+</p>
