@@ -36,19 +36,19 @@ A few quick notes:
 
 * We use docker to run TSDBs.
 * We use IoTDB benchmark.
-* We chose a mixed read-write workload scenario (Read : write = 1 : 9).
+* We use a mixed read-write workload scenario (Read : write = 1 : 9).
 
 Also please be advised that performance is not the only aspect to compare different TSDBs though it may be a very important one, if not the most among all. You may have to consider other aspects like ease-of-use, APIs adoption, reliability, community supports, and costs etc. This report only focuses on performance. 
 
 # 2. IoTDB Benchmark
 
-We select [IoTDB-benchmark](https://github.com/thulab/iotdb-benchmark) for performance evaluation. IoTDB-benchmark is developed by THULAB, Tsinghua University, Beijing. Please refer to [the same description in another performance evaluation](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#2-iotdb-benchmark). 
+We use [IoTDB-benchmark](https://github.com/thulab/iotdb-benchmark) for performance evaluation. IoTDB-benchmark is developed by THULAB, Tsinghua University, Beijing. Please refer to [the same description in another performance evaluation](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock#2-iotdb-benchmark).
 
-# 3. Experiment settings
+# 3. Experiment Settings
 
 ## 3.1. Hardware
 
-We run our experiments in an Ideapad Gaming laptop with the specification below:
+We run our experiments on an Ideapad Gaming laptop with the following specification:
 
 * CPU: AMD Ryzen5 5600H, 6 core 12 hyper-thread, 1.3MHz
 * Memory: 20GB DDR4 3200MHz
@@ -59,15 +59,15 @@ We run TickTock in a docker container, and we increased the container resources 
 
     docker run -d --privileged --name ticktock -h ticktock -p 6182:6182 -p 6181:6181 --cpuset-cpus 0-1 -m 4g ytyou/ticktock:0.4.0-beta --tsdb.timestamp.resolution millisecond --tcp.buffer.size 10mb –http.listener.count 10 –tcp.listener.count 10 –http.responders.per.listener 1 –tcp.responders.per.listener 1
 
-To avoid network congestion in high ingestion rate, we run benchmark in the same laptop instead of in a separated machine. 
+To avoid network congestion under high ingestion rate, we run the benchmark on the same laptop instead of on a separated machine. 
 
-## 3.2. IoTDB benchmark settings
+## 3.2. IoTDB Benchmark Settings
 
-We use a mixed read-write scenario. The read:write ratio is 1:9. According to our experience, in DevOps, TSDBs mostly handle writes sent by machines being monitored. Query workload is relatively very small, even smaller than 10%. 
+We use a mixed read-write scenario. The read:write ratio is 1:9. According to our experience, in DevOps, TSDBs mostly handle writes sent by machines being monitored. Query workload is relatively low, even lower than 10%. 
 
 We use asynchronous writes (i.e., [TCP protocol[(https://github.com/ytyou/ticktock/wiki/Usage-Examples#11-support-three-protocols-tcp-udp-and-http)) in our tests.
 
-As explained above, IoTDB benchmark simulates a wind-farm with a number of devices and multiple sensors (sensor number is also write batch size) in each device, sent by a number of clients. In our experiments, we use **200 clients**. Each client is bound to 1 device with 10 sensor. So there are 2000 metrics (**200 devices * 10 sensors**). Our goal is to compare max throughput, so we require that one of the CPU/memory/IO resources are saturated or close to saturation. In all of our tests, CPU is the bottleneck and saturated before other resources.
+As explained above, IoTDB benchmark simulates a wind-farm with a number of devices and multiple sensors (sensor number is also write batch size) in each device, sent by a number of clients. In our experiments, we use **200 clients**. Each client is bound to 1 device with 10 sensors. So there are 2000 metrics (**200 devices * 10 sensors**). Our goal is to compare max throughput, so we require that one of the CPU/memory/IO resources are saturated or close to saturation. In all of our tests, CPU is the bottleneck and saturated before other resources.
 
 # 4. Throughput
 
@@ -97,9 +97,9 @@ We don't have resources to test 5 vCPU or more since the test machine (Ideapad) 
 
 Similar to write throughput, read throughput also goes up when vCPU number goes up. 2vCPU doesn't have 2x throughput as 1 vCPU. But TickTock scales closed to linearly with 2, 3, and 4 vCPU.
 
-# 5. Response time
+# 5. Response Time
 
-## 5.1. Write response time
+## 5.1. Write Response Time
 
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/ingestion_resptime.jpg" alt="Write response time" width="600">
@@ -113,9 +113,9 @@ The above figure shows the response time of write (INGESTION) operations. Most o
 
 The P999 response time suddenly spikes to several seconds except the 4 vCPU case whose P999 is 4.46 millisecond. The high P999 response time is caused by multiple factors. Firstly, an iotdb-benchmark client keeps sending a new request once a previous one is responded by TickTock, without sleep between two consecutive requests. So all CPUs are 100% saturated throughout our tests. Secondly, note that we use asynchronous writes in the tests. Asynchronous writes would be responded once they are received by TickTock. Since CPUs are saturated throughout the tests, TickTock may be delayed to pick up new requests which were sent by clients immediately after the previous requests are responded. A small percent of requests might have to wait in network queues much longer than average. 
 
-We did also test synchronous write (i.e., HTTP protocol). Its P999 response time is very closed to P99, although average response time is higher than asynchronous write. We will release another performance report to compare TCP and HTTP writes.
+We also did test synchronous write (i.e., HTTP protocol). Its P999 response time is very closed to P99, although average response time is higher than asynchronous write. We will release another performance report to compare TCP and HTTP writes.
 
-## 5.2. Read response time
+## 5.2. Read Response Time
 
 ## 5.2.1. PRECISE_POINT
 
@@ -129,7 +129,7 @@ We did also test synchronous write (i.e., HTTP protocol). Its P999 response time
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/precise_point_resptime_tbl.jpg" alt="precise_point response time data" width="800">
 </p>
 
-The figure above shows the read operation (PRECISE_POINT) response time. Interestingly, more vCPUs there are, higher response time. We think more vCPUs means more parallelism, which incurs more synchronization overheads as threads need to access same data resources.
+The figure above shows the read operation (PRECISE_POINT) response time. Interestingly, the more vCPUs there are, the higher response time. We think more vCPUs means more parallelism, which incurs more synchronization overheads as all threads need to access same data and resources.
 
 There is a big jump from P99 to P999 response time. But the relative gap is not as high as writes. This is because read operations are synchronous.
 
