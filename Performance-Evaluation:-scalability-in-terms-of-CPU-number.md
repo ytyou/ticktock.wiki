@@ -2,33 +2,31 @@
 
 Table of Contents
 
-[1. Introduction]()
+[1. Introduction](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-scalability-in-terms-of-CPU-number#1-introduction)
 
-[2. IoTDB Benchmark]()
+[2. IoTDB Benchmark](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-scalability-in-terms-of-CPU-number#2-iotdb-benchmark)
 
-[3. Experiment settings]()
+[3. Experiment settings](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-scalability-in-terms-of-CPU-number#3-experiment-settings)
 
->[3.1. Hardware]()
+>[3.1. Hardware](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-scalability-in-terms-of-CPU-number#31-hardware)
 
->[3.2. Software]()
+>[3.2. IoTDB Benchmark Settings](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-scalability-in-terms-of-CPU-number#32-iotdb-benchmark-settings)
 
->[3.3. IoTDB Benchmark Settings]()
+[4. Throughput](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-scalability-in-terms-of-CPU-number#4-throughput)
 
-[4. Throughput]()
+>[4.1. Write Throughput](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-scalability-in-terms-of-CPU-number#41-write-throughput)
 
->[4.1. Write Throughput]()
+>[4.2. Read Throughput](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-scalability-in-terms-of-CPU-number#42-read-throughput)
 
->[4.2. Read Throughput]()
+[5. Response time](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-scalability-in-terms-of-CPU-number#5-response-time)
 
-[5. Response time]()
+>[5.1. Write Response Time](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-scalability-in-terms-of-CPU-number#51-write-response-time)
 
->[5.1. Write Response Time]()
+>[5.2. Read Response Time](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-scalability-in-terms-of-CPU-number#52-read-response-time)
 
->[5.2. Read Response Time]()
+[6. CPU, memory, IO](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-scalability-in-terms-of-CPU-number#6-cpu-memory-io)
 
-[6. CPU, memory, IO]()
-
-[7. Conclusion]()
+[7. Conclusion](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-scalability-in-terms-of-CPU-number#7-conclusion)
 
 # 1. Introduction
 
