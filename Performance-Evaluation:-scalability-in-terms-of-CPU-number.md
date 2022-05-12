@@ -187,7 +187,14 @@ There is a big jump from P99 to P999 response time. But the relative gap is not 
 
 # 6. CPU, memory, IO
 
-As described above, CPUs are saturated throughout all tests. CPU is our performance bottleneck. We show you the CPU, memory, read & write IO metrics for the case of (2vCPU+4GB) below.
+As described above, CPUs are saturated throughout all tests. CPU is our performance bottleneck. We show you an example of (2vCPU+4GB) test below.
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/2cpu_cpu.jpg" alt="CPU" width="600">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/2cpu_mem.jpg" alt="memory" width="600">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/2cpu_r_io.jpg" alt="read IO" width="600">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/2cpu_w_io.jpg" alt="write IO" width="600">
+</p>
 
 # 7. Conclusion
 
