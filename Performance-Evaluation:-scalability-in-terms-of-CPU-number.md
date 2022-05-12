@@ -32,7 +32,7 @@ Table of Contents
 
 # 1. Introduction
 
-This performance evaluation is to show how TickTock scales in terms of CPU cores. 
+This performance evaluation is to show how TickTock scales in terms of CPU cores in one host. 
 
 A few quick notes:
 
@@ -65,7 +65,9 @@ To avoid network congestion in high ingestion rate, we run benchmark in the same
 
 ## 3.2. IoTDB benchmark settings
 
-We use a mixed read-write scenario. The read write ratio is 1:9. According to our experience, in DevOps, TSDBs mostly handle writes sent by machines being monitored. Query workload is relatively very small, even smaller than 10%. 
+We use a mixed read-write scenario. The read:write ratio is 1:9. According to our experience, in DevOps, TSDBs mostly handle writes sent by machines being monitored. Query workload is relatively very small, even smaller than 10%. 
+
+We use asynchronous writes (i.e., [TCP protocol[(https://github.com/ytyou/ticktock/wiki/Usage-Examples#11-support-three-protocols-tcp-udp-and-http)) in our tests.
 
 As explained above, IoTDB benchmark simulates a wind-farm with a number of devices and multiple sensors (sensor number is also write batch size) in each device, sent by a number of clients. In our experiments, we use **200 clients**. Each client is bound to 1 device with 10 sensor. So there are 2000 metrics (**200 devices * 10 sensors**). Our goal is to compare max throughput, so we require that one of the CPU/memory/IO resources are saturated or close to saturation. In all of our tests, CPU is the bottleneck and saturated before other resources.
 
@@ -109,6 +111,12 @@ Similar to write throughput, read throughput also goes up when vCPU number goes 
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/ingestion_resptime_tbl.jpg" alt="Write response time data" width="800">
 </p>
 
+The above figure shows the response time of write (INGESTION) operations. Most of the response time (at P99 and percentile below) are less than 1 millisecond. Please note that one INGESTION operation contains BATCH_PER_WRITE * SENSOR_number data points. We use BATCH_PER_WRITE=20 and SENSOR_number=10 so there are 200 data points per operation.
+
+The P999 response time suddenly spikes to several seconds except the 4 vCPU case whose P999 is 4.46 millisecond. The high P999 response time is caused by multiple factors. Firstly, an iotdb-benchmark client keeps sending a new request once a previous one is responded by TickTock, without sleep between two consecutive requests. So all CPUs are 100% saturated throughout our tests. Secondly, note that we use asynchronous writes in the tests. Asynchronous writes would be responded once they are received by TickTock. Since CPUs are saturated throughout the tests, TickTock may be delayed to pick up new requests which were sent by clients immediately after the previous requests are responded. A small percent of requests might have to wait in network queues much longer than average. 
+
+We did also test synchronous write (i.e., HTTP protocol). Its P999 response time is very closed to P99, although average response time is higher than asynchronous write. We will release another performance report to compare TCP and HTTP writes.
+
 ## 5.2. Read response time
 
 ## 5.2.1. PRECISE_POINT
@@ -122,6 +130,12 @@ Similar to write throughput, read throughput also goes up when vCPU number goes 
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/precise_point_resptime_tbl.jpg" alt="precise_point response time data" width="800">
 </p>
+
+The figure above shows the read operation (PRECISE_POINT) response time. Interestingly, more vCPUs there are, higher response time. We think more vCPUs means more parallelism, which incurs more synchronization overheads as threads need to access same data resources.
+
+There is a big jump from P99 to P999 response time. But the relative gap is not as high as writes. This is because read operations are synchronous.
+
+**_Sections below (5.2.2 to 5.2.6) are for other read operations. They have similar pattern as PRECISE_POINT. For simplicity, we don't add explanations further._** 
 
 ## 5.2.2. TIME_RANGE
 
@@ -172,3 +186,12 @@ Similar to write throughput, read throughput also goes up when vCPU number goes 
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/latest_point_resptime_tbl.jpg" alt="latest_point response time data" width="800">
 </p>
+
+# 6. CPU, memory, IO
+
+As described above, CPUs are saturated throughout all tests. CPU is our performance bottleneck. We show you the CPU, memory, read & write IO metrics for the case of (2vCPU+4GB) below.
+
+# 7. Conclusion
+
+* For writes, TickTock scales linearly in terms of CPU number in one host. The max write throughput is about 1.6M data point/s/vCPU. 
+* For reads, more CPUs would incur more overheads and higher response time. 
