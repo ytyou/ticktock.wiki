@@ -1,5 +1,3 @@
-** still in progress, not the final version...**
-
 Table of Contents
 
 [1. Introduction](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-scalability-in-terms-of-CPU-number#1-introduction)
@@ -85,9 +83,9 @@ The figure above shows that TickTock write throughput goes up when there are mor
 |  ratio to (1vCPU+2GB) |  1      | 1.24 | 1.86 | 2.36 |
 |  ratio to (2vCPU+4GB) |  0.80      | 1 | 1.50 | 1.90 |
 
-The table above shows that (2vCPU+4GB) only has 1.24x throughput as (1vCPU+2GB) instead of 2x. However, TickTock scales almost linearly with 2, 3, and 4 vCPU，about 1.6M/s/(1vCPU+2GB). We repeated tests several times and the behavior is the same. 
+The table above shows that (2vCPU+4GB) only has 1.24x throughput as (1vCPU+2GB) instead of 2x. However, TickTock scales almost linearly with 2, 3, and 4 vCPU，about 1.6M/s/(1vCPU+2GB). We repeated tests several times and they have similar results. 
 
-We don't have resources to test 5 vCPU or more since the test machine (Ideapad) is saturated at TickTock with 4vCPU+8GB and the benchmark running in the same machine. The benchmark (in Java) consumes much more than TickTock (in C++), almost 8 vCPUs. 
+We don't have resources to test 5 vCPU or more since the test machine (Ideapad) is saturated with TickTock (4vCPU+8GB) and the benchmark running in the same machine. The benchmark (in Java) consumes much more than TickTock (in C++), almost 8 vCPUs. 
 
 ## 4.2. Read Throughput
 
