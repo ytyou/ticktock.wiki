@@ -30,7 +30,7 @@ Table of Contents
 
 TickTock supports both [asynchronous (TCP & UDP) and synchronous (HTTP) writes](https://github.com/ytyou/ticktock/wiki/Usage-Examples#11-support-three-protocols-tcp-udp-and-http). 
 
-* Asynchronous write requests will be returned immediately without waiting for server responses. The write requests might fail to be applied to disks even though they were received by TickTock server. The support protocols are TCP and UDP (disabled by default). 
+* Asynchronous write requests will be returned immediately without waiting for server responses. The write requests might fail to be processed by TickTock even though they were received by TickTock server. The support protocols are TCP and UDP (disabled by default). 
 
 * Synchronous write requests will not be returned until TickTock server finishes applying the requests, successfully or failed. The support protocol is HTTP.
 
