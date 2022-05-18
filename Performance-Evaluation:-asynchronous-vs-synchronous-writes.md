@@ -79,6 +79,24 @@ We will compare TCP and HTTP writes in two scenarios.
 
 # 4. scenario: CPU fully saturated
 
+In this scenario benchmark clients send requests continually without sleeping in between requests. The below figures show the 2-vCPU TickTock docker were already fully saturated at 200%. Memory and IOs still had capacities.
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/2cpu_cpu.jpg" alt="CPU tcp 200%" width="800">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/2cpu_mem.jpg" alt="Memory tcp 200%" width="800">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/2cpu_r_io.jpg" alt="Read IO tcp 200%" width="800">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/2cpu_w_io.jpg" alt="Write IO tcp 200%" width="800">
+</p>
+
 ## 4.1. Throughput comparison
 
 <p align="center">
@@ -107,30 +125,12 @@ TCP write requests have much smaller response time than HTTP. TCP write requests
 
 We think the high P999 TCP response time is due to the nature of the asynchronous protocol used for writes. Once the server's network buffer is full, balancing between connections become crucial. Any imbalance will cause certain connections to be blocked longer than usual. 
 
-The below figures show the 2-vCPU TickTock docker were already fully saturated at 200%. Memory and IOs still had capacities.
-
-<p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/2cpu_cpu.jpg" alt="CPU tcp 200%" width="800">
-</p>
-
-<p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/2cpu_mem.jpg" alt="Memory tcp 200%" width="800">
-</p>
-
-<p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/2cpu_r_io.jpg" alt="Read IO tcp 200%" width="800">
-</p>
-
-<p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/2cpu_w_io.jpg" alt="Write IO tcp 200%" width="800">
-</p>
-
 ### 4.2.2. Read response time comparison
 
 We also compared read request response time when writes were TCP or HTTP. Please take a look at figures below.
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/tcp_http/resptime_latest_point_http_tcp.jpg" alt="precise_point response time" width="600">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/tcp_http/resptime_precise_point_tcp.jpg" alt="precise_point response time" width="600">
 </p>
 
 The figure above is for precise_point read requests. In general, read response time in both cases are closed, at least at the same order of magnitude. Reads in the test case of TCP writes were faster than reads in HTTP writes below P95. But P99 and P999 are on the contrary. TCP were slower than HTTP. Read response time in the test case of TCP growed faster than the other.
@@ -147,6 +147,10 @@ Other read operations had very similar patterns. We list their figures for your 
 
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/tcp_http/resptime_group_by.jpg" alt="Group_by response time" width="600">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/tcp_http/resptime_latest_point_cpu200.jpg" alt="latest_point response time" width="600">
 </p>
 
 # 5. scenario: CPU not saturated
@@ -181,7 +185,7 @@ Interestingly both TCP and HTTP write throughputs at 190% CPU usage were even be
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/tcp_http/throughput_r_cpu190.jpg" alt="Read throughput" width="600">
 </p>
 
-Read throughputs were in very similar pattern to write throughputs. 
+Read throughputs were in very similar pattern to write throughputs. Please see the figure above.
 
 ## 5.2. Response time comparison
 
@@ -209,12 +213,20 @@ Let's put all TCP and HTTP write response time data in two cases (190% and 200% 
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/tcp_http/resptime_precise_point_all.jpg" alt="precise_point all read response time" width="600">
 </p>
 
-Other read operations have similar pattern as PRECISE_POINT. For simplicity, we skip their figures.
+In both TCP and HTTP write test cases, Precise_point read operations when CPUs were not saturated were responded faster than when CPUs were fully saturated, at all levels of percentile. It is completely understandable. Other read operations have similar pattern as PRECISE_POINT. For simplicity, we skip their figures.
 
 # 6. Conclusion
 
 * TickTock supports both asynchronous (TCP and UDP) and synchronous (HTTP) writes which have different semantics. We test asynchronous (TCP) against synchronous (HTTP) writes. It is worth noting that we verified there wasn't single failed writes in both asynchronous and synchronous writes tests.
-* Asynchronous (TCP) writes have better throughput (12.8%) than HTTP.
-* Asynchronous (TCP) writes have much faster response time (about 1 millisecond at P999) while synchronous write response time is about 20 milliseconds.
-* If CPUs are fully saturated, the P999 response time of asynchronous writes is very bad (about 3.5 seconds). But it is just 1 millisecond even if there is only 5% CPU available.
+* Throughput: 
+> * Asynchronous (TCP) writes and the corresponding reads have better throughput (12.8%) than HTTP.
+* Response time: 
+> * Asynchronous (TCP) writes have much faster response time (about 1 millisecond at P999) while synchronous write response time is about 20 milliseconds. 
+> * Reads in case of asynchronous (TCP) writes also have better responser time than reads in case of synchronous (HTTP) writes, but they are closed.
+* CPU fully saturated v.s. CPU not saturated:
+> * Write:
+>> * If CPUs are fully saturated, the P999 response time of asynchronous (TCP) writes is very bad (about 3.5 seconds). But it is improved significantly to just 1 millisecond even if there is only 5% CPU available. 
+>> * Synchronous (HTTP) writes in case of fully saturated CPUs are slightly slower than in case of not saturated CPUs.
+> * Reads:
+>> * Reads in case of fully saturated CPUs were slower than reads in case of not fully saturated CPUs, in both asynchronous and synchronous write test cases. But the difference is not much.
 
