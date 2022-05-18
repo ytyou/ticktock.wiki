@@ -2,28 +2,29 @@
 
 Table of Contents
 
-[1. Introduction]()
+[1. Introduction](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-asynchronous-vs-synchronous-writes#1-introduction)
 
-[2. IoTDB Benchmark]()
+[2. IoTDB Benchmark](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-asynchronous-vs-synchronous-writes#2-iotdb-benchmark)
 
-[3. Experiment settings]()
+[3. Experiment settings](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-asynchronous-vs-synchronous-writes#3-experiment-settings)
 
->[3.1. Hardware]()
->[3.2. IoTDB Benchmark Settings]()
+>[3.1. Hardware](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-asynchronous-vs-synchronous-writes#31-hardware)
 
-[4. scenario: CPU fully saturated]()
+>[3.2. IoTDB Benchmark Settings](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-asynchronous-vs-synchronous-writes#32-iotdb-benchmark-settings)
 
->[4.1. Throughput comparison]()
+[4. scenario: CPU fully saturated](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-asynchronous-vs-synchronous-writes#4-scenario-cpu-fully-saturated)
 
->[4.2. Response time comparison]()
+>[4.1. Throughput comparison](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-asynchronous-vs-synchronous-writes#41-throughput-comparison)
 
-[5. scenario: CPU not saturated]()
+>[4.2. Response time comparison](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-asynchronous-vs-synchronous-writes#42-response-time-comparison)
 
->[5.1. Throughput comparison]()
+[5. scenario: CPU not saturated](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-asynchronous-vs-synchronous-writes#5-scenario-cpu-not-saturated)
 
->[5.2. Response time comparison]()
+>[5.1. Throughput comparison](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-asynchronous-vs-synchronous-writes#51-throughput-comparison)
 
-[6. Conclusion]()
+>[5.2. Response time comparison](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-asynchronous-vs-synchronous-writes#52-response-time-comparison)
+
+[6. Conclusion](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-asynchronous-vs-synchronous-writes#6-conclusion)
 
 # 1. Introduction
 
@@ -33,7 +34,7 @@ TickTock supports both [asynchronous (TCP & UDP) and synchronous (HTTP) writes](
 
 * Synchronous write requests will not be returned until TickTock server finishes applying the requests, successfully or failed. The support protocol is HTTP.
 
-It is clear that they have different semantics. In our previous performance evaluations, we used TCP for writes by default. It is very fast, below 1 millisecond at P99. In this report, we would like to understand how much performance difference between asynchronous (TCP) and synchronous (HTTP) writes.
+It is clear that they have different semantics. In our previous performance evaluations, we used TCP for writes by default. It is very fast, below 1 millisecond at P99. But its P999 response time is about 3.5 seconds. In this report, we would like to understand how much performance difference between asynchronous (TCP) and synchronous (HTTP) writes.
 
 A few quick notes:
 
@@ -74,7 +75,7 @@ We will compare TCP and HTTP writes in two scenarios.
 
 * The first one is to let benchmark clients send requests (TCP or HTTP) continually (`OP_INTERVAL = 0` in IoTDB benchmark configuration). This setup will fully saturate TickTock server.
 
-* The second scenario is to add 10 milliseconds between consecutive operations (`OP_INTERVAL = 10`). Thus, TickTock server are not saturated but closed.
+* The second scenario is to add 10 milliseconds between consecutive operations (`OP_INTERVAL = 10`). Thus, TickTock server are not saturated but nearly.
 
 # 4. scenario: CPU fully saturated
 
@@ -100,11 +101,13 @@ Read throughputs are similar. Note that read requests must use HTTP protocol in 
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/tcp_http/resptime_ingestion_http_tcp.jpg" alt="Write throughputs" width="600">
 </p>
 
-Let's look at write response time data above. TCP write requests have much smaller response time than HTTP. TCP write requests are responded within 1.62 millisecond at P99, while it is 21.59 millisecond for P99 HTTP response time. But P999 is a quite different case. P999 TCP write response time spiked to 3590 milliseconds from 1.62 millisecond at P99. But P999 HTTP response time is 38.53 millisecond, only 16.94 millisecond increased from its P99. 
+Let's look at write response time data above. Note that one write operation has batches of data points. In our tests, there are 200 data points per operation. 
+
+TCP write requests have much smaller response time than HTTP. TCP write requests are responded within 1.62 millisecond at P99, while it is 21.59 milliseconds for the P99 HTTP response time. But P999 is a quite different case. The P999 TCP write response time spiked to 3590 milliseconds from 1.62 milliseconds at P99. But the P999 HTTP response time was 38.53 milliseconds, only 16.94 milliseconds increased from its P99. 
 
 We think the high P999 TCP response time is due to the nature of the asynchronous protocol used for writes. Once the server's network buffer is full, balancing between connections become crucial. Any imbalance will cause certain connections to be blocked longer than usual. 
 
-The below figures show the 2-vCPU TickTock docker are already fully saturated at 200%. Note that sometimes the CPU usage is slightly above 200%. This is caused by measurement with CPU time slices which might not be perfectly limited to 200%.
+The below figures show the 2-vCPU TickTock docker were already fully saturated at 200%. Memory and IOs still had capacities.
 
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/cores/2cpu_cpu.jpg" alt="CPU tcp 200%" width="800">
@@ -124,15 +127,15 @@ The below figures show the 2-vCPU TickTock docker are already fully saturated at
 
 ### 4.2.2. Read response time comparison
 
-We also compare read request response time when writes are TCP or HTTP. Please take a look at figures below.
+We also compared read request response time when writes were TCP or HTTP. Please take a look at figures below.
 
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/tcp_http/resptime_latest_point_http_tcp.jpg" alt="precise_point response time" width="600">
 </p>
 
-The figure above is for precise_point read requests. In general, reads in both cases are closed, at least at the same order of magnitude. Reads in case of TCP writes are faster than reads in case of HTTP writes below P95. But P99 and P999 are on the contrary. Read response time in case of TCP grow faster than the other.
+The figure above is for precise_point read requests. In general, read response time in both cases are closed, at least at the same order of magnitude. Reads in the test case of TCP writes were faster than reads in HTTP writes below P95. But P99 and P999 are on the contrary. TCP were slower than HTTP. Read response time in the test case of TCP growed faster than the other.
 
-Other read operations have similar patterns. We list their figures for your reference.
+Other read operations had very similar patterns. We list their figures for your reference.
 
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/tcp_http/resptime_time_range.jpg" alt="time_range response time" width="600">
@@ -148,7 +151,23 @@ Other read operations have similar patterns. We list their figures for your refe
 
 # 5. scenario: CPU not saturated
 
-The section above shows that TCP P999 writes spike up to 3590 millisecond from 1.62 millisecond at P99 when CPUs are fully saturated. We tried to bring down CPU usages a little bit by sleeping 10 millisecond between consecutive operations. After all, no one would run servers are fully saturation status for long. The below figure shows CPU usages are about 190% to 195%, very closed to saturation already. Let's see how TickTock behaves.
+The section above shows that TCP P999 writes spiked up to 3590 milliseconds from 1.62 milliseconds at P99 when CPUs were fully saturated. We tried to bring down CPU usage a little bit by sleeping 10 milliseconds between consecutive operations. After all, no one would run servers are fully saturation status for long. The below figure shows CPU usages were about 190% to 195%, very closed to saturation already. Let's see how TickTock behaved.
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/tcp_http/cpu_tcp190.jpg" alt="CPU tcp 190%" width="800">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/tcp_http/mem_tcp190.jpg" alt="Memory tcp 200%" width="800">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/tcp_http/io_r_tcp190.jpg" alt="Read IO tcp 200%" width="800">
+</p>
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/tcp_http/io_w_tcp190.jpg" alt="Write IO tcp 200%" width="800">
+</p>
 
 ## 5.1. Throughput comparison
 
@@ -156,15 +175,13 @@ The section above shows that TCP P999 writes spike up to 3590 millisecond from 1
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/tcp_http/throughput_w_cpu190.jpg" alt="Write throughput" width="600">
 </p>
 
-Interestingly both TCP and HTTP write throughputs at 190% CPU usage are even better than their respective roles at 200% CPU usage. We think this is caused by thrashing when CPUs are fully saturated. 
-
-Also note that though TCP throughput is still higher than HTTP throughput at 190% CPU usage their gap is smaller than their gap at 200% CPU usage. 
+Interestingly both TCP and HTTP write throughputs at 190% CPU usage were even better than their respective roles at 200% CPU usage. We think there were thrashing effects when CPUs were fully saturated. So when we brought down CPU usage a little bit, the throughput was even better.
 
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/tcp_http/throughput_r_cpu190.jpg" alt="Read throughput" width="600">
 </p>
 
-Read throughputs are in very similar pattern to write throughputs. 
+Read throughputs were in very similar pattern to write throughputs. 
 
 ## 5.2. Response time comparison
 
@@ -175,9 +192,9 @@ Read throughputs are in very similar pattern to write throughputs.
 " alt="ingestion TCP response time" width="600">
 </p>
 
-We first look at how TCP writes behave if CPU is not saturated. The above figure shows that P999 TCP write response time is down to 1 millisecond, a significant improvement compared with 3590 millisecond if CPU is fully saturated. P99 is down to 0.34 millisecond from 1.62 millisecond. Other percentile data are closed.
+We first look at how TCP writes behave if CPU is not saturated. The above figure shows that the P999 TCP write response time was down to 1 millisecond. It is a significant improvement compared with 3590 milliseconds if CPUs were fully saturated. P99 was down to 0.34 millisecond from 1.62 milliseconds. Other percentile data were closed.
 
-Let's put all TCP and HTTP write response time data in two cases (190% and 200% CPU) together below. HTTP response time also improves if CPU is not saturated. Compared HTTP with TCP, TCP are much faster than HTTP write requests. It is understandable since TCP write is asynchronous and HTTP write is synchronous in TickTock. 
+Let's put all TCP and HTTP write response time data in two cases (190% and 200% CPU) together below. HTTP response time also improved if CPU was not saturated. Compared HTTP with TCP, TCP write requests were much faster than HTTP write requests. It is understandable since TCP write is asynchronous and HTTP write is synchronous in TickTock. 
 
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/x86-iotdb/rw1_9/tcp_http/resptime_ingestion_all.jpg
@@ -195,4 +212,9 @@ Let's put all TCP and HTTP write response time data in two cases (190% and 200% 
 Other read operations have similar pattern as PRECISE_POINT. For simplicity, we skip their figures.
 
 # 6. Conclusion
+
+* TickTock supports both asynchronous (TCP and UDP) and synchronous (HTTP) writes which have different semantics. We test asynchronous (TCP) against synchronous (HTTP) writes. It is worth noting that we verified there wasn't single failed writes in both asynchronous and synchronous writes tests.
+* Asynchronous (TCP) writes have better throughput (12.8%) than HTTP.
+* Asynchronous (TCP) writes have much faster response time (about 1 millisecond at P999) while synchronous write response time is about 20 milliseconds.
+* If CPUs are fully saturated, the P999 response time of asynchronous writes is very bad (about 3.5 seconds). But it is just 1 millisecond even if there is only 5% CPU available.
 
