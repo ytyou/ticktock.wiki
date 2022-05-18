@@ -1,5 +1,3 @@
-**_This page is under developing. Not the final version!_**
-
 Table of Contents
 
 [1. Introduction](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-asynchronous-vs-synchronous-writes#1-introduction)
