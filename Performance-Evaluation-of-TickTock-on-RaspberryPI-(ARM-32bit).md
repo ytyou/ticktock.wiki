@@ -1,40 +1,40 @@
 Table of Contents
 
-[1. RaspberryPI Introduction](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#1-raspberrypi-introduction)
+[1. RaspberryPI Introduction](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#1-raspberrypi-introduction)
 
-[2. IoTDB-benchmark Introduction](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#2-iotdb-benchmark-introduction)
+[2. IoTDB-benchmark Introduction](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#2-iotdb-benchmark-introduction)
 
-[3. Experiment Settings](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#3-experiment-settings)
+[3. Experiment Settings](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#3-experiment-settings)
 
-[4. Test scenario 1: Write-only Mode](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#4-test-scenario-1-write-only-mode)
+[4. Test scenario 1: Write-only Mode](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#4-test-scenario-1-write-only-mode)
 
->[4.1 Throughput](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#41-throughput-datapointsecond)
+>[4.1 Throughput](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#41-throughput-datapointsecond)
 
->[4.2 Latency](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#42-latency)
+>[4.2 Latency](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#42-latency)
 
->[4.3 CPU and Memory consumption](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#43-cpu--memory-consumption)
+>[4.3 CPU and Memory consumption](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#43-cpu--memory-consumption)
 
-[5. Test scenario 2: Read-Write Mixed Mode](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#5-test-scenario-2-read-write-mixed-mode)
+[5. Test scenario 2: Read-Write Mixed Mode](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#5-test-scenario-2-read-write-mixed-mode)
 
->[5.1 Write operation (INGESTION)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#51-write-operations-ingestion)
+>[5.1 Write operation (INGESTION)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#51-write-operations-ingestion)
 
->[5.2 Read operation 1 (PRECISION_POINT)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#52-read-operation-1-precise_point)
+>[5.2 Read operation 1 (PRECISION_POINT)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#52-read-operation-1-precise_point)
 
->[5.3 Read operation 2 (TIME_RANGE)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#53-read-operation-2-time_range)
+>[5.3 Read operation 2 (TIME_RANGE)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#53-read-operation-2-time_range)
 
->[5.4 Read operation 3 (AGG_RANGE)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#54-read-operation-3-agg_range)
+>[5.4 Read operation 3 (AGG_RANGE)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#54-read-operation-3-agg_range)
 
->[5.5 Read operation 4 (GROUP_BY)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#55-read-operation-4-group_by)
+>[5.5 Read operation 4 (GROUP_BY)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#55-read-operation-4-group_by)
 
->[5.6 Read operation 5 (LATEST_POINT)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#56-read-operation-5-latest_point)
+>[5.6 Read operation 5 (LATEST_POINT)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#56-read-operation-5-latest_point)
 
-[6. Test scenario 3: Compared With Influxdb](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#6-test-scenario-3-compared-with-influxdb)
+[6. Test scenario 3: Compared With Influxdb](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#6-test-scenario-3-compared-with-influxdb)
 
->[6.1 Throughput comparison](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#61-throughput-comparison-the-higher-the-better)
+>[6.1 Throughput comparison](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#61-throughput-comparison-the-higher-the-better)
 
->[6.2 Latency comparison ](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#62-latency-comparison-the-lower-the-better)
+>[6.2 Latency comparison ](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#62-latency-comparison-the-lower-the-better)
 
-[7. Conclusion](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-on-RaspberryPI-(ARM-32bit)#7-conclusion)
+[7. Conclusion](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#7-conclusion)
 
 
 # 1. RaspberryPI Introduction
