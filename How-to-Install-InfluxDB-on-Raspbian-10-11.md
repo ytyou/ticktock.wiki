@@ -1,3 +1,5 @@
+The following commands were executed in Raspbian 11 (Bullseye) but also work for Raspbian 10 (Buster). 
+
 ```
 $ cat /etc/os-release
 PRETTY_NAME="Raspbian GNU/Linux 11 (bullseye)"
