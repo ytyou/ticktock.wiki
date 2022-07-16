@@ -16,7 +16,7 @@ $ curl https://repos.influxdata.com/influxdb.key | gpg --dearmor | sudo tee /usr
 $ echo "deb [signed-by=/usr/share/keyrings/influxdb-archive-keyring.gpg] https://repos.influxdata.com/debian $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
 $ sudo apt update
 $ sudo apt install influxdb
-$ sudo sysmtemctl start influxdb
+$ sudo systemctl start influxdb
 $ curl -G http://localhost:8086/query --data-urlencode "q=SHOW DATABASES"
 $ influx
 Connected to http://localhost:8086 version 1.8.10
