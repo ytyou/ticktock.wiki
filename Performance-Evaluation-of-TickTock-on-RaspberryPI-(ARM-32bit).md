@@ -94,7 +94,7 @@ We run a TickTock in a PI-zero-W, and IoTDB-benchmark in an Ubuntu laptop (spec:
 
 * TickTock
 >* Version: 0.3.8
->* Config: [tt.conf](xxx)
+>* Config: [tt.conf](https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/tt.conf)
 >* Important settings:
 >>* Use TCP protocol for writes, and HTTP for reads
 >>* Page count: 1024
@@ -122,7 +122,7 @@ For comparison purpose, we pick Influxdb since it is the most popular TSDB and o
 # 4. Test scenario 1: Write-only mode
 
 * We will increase number of client and number of device in each test.
-* Example Config for 5 clients: [config.properties](xxx)
+* Example Config for 5 clients: [config.properties](https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/iotdb-wo.config.properties)
 * Note that:
 >* It contains out-of-order writes (OUT_OF_ORDER_RATIO=0.5)
 >* A test with 1M loops for 1 client will insert **100M data points**, and **900M data points** for a 9 clients test.
@@ -161,7 +161,7 @@ There were still plenty memories available during all tests, over 300MB (Note th
 
 # 5. Test scenario 2: Read-Write mixed mode
 * We will increase number of client and number of device in each test.
-* Example Config for 5 clients: [config.properties](xxx)
+* Example Config for 5 clients: [config.properties](https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/iotdb-rw.config.properties)
 * The mixed ratio:
 >* write(INGESTION): 50%
 >>* It contains out-of-order writes (OUT_OF_ORDER_RATIO=0.5)
