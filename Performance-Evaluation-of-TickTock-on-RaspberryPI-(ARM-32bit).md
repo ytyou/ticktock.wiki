@@ -93,7 +93,7 @@ We run a TickTock in a PI-zero-W, and IoTDB-benchmark in an Ubuntu laptop (spec:
 ## 3.2. Software
 
 * TickTock
->* Version: 0.3.8
+>* Version: 0.3.9
 >* Config: [tt.conf](https://github.com/ylin30/ticktock-wiki/blob/master/perf/RPI/tt.conf)
 >* Important settings:
 >>* Use TCP protocol for writes, and HTTP for reads
