@@ -150,7 +150,7 @@ The aggregator options are:
 
 ## 2.5 READ a metric testM1 since 1600000000 epoch time (second) to 1633412176. 
 
-    curl -v 'http://localhost:6182/api/query?start=1600000000&end=1633412176&m=avg:testM1{host=foo}'
+    curl -v 'http://localhost:6182/api/query?start=1600000000&end=1633412176&m=avg:testM1\{host=foo\}'
 
 Note the `end=1633412176`. It can be a future epoch time. If you don't specify `end` (as in Example 2.4 above), it will be set to the current time by default. 
 
@@ -176,6 +176,10 @@ You can use, e.g.,
 * `10m-avg`, average of all data points in 10 minutes
 * `10m-count`, count of all data points in 10 minutes
 * `10m-max`, max value of all data points in 10 minutes
+
+## 2.6.1 READ a metric cpu.usr with downsample aggregator, and multi tags
+
+    curl -v 'http://localhost:6182/api/query?start=1600000000&end=1600000060&m=avg:1m-avg:cpu.usr\{host=goo,cpu=1\}'
 
 ## 2.7 Query metric names
 
