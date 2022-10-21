@@ -23,7 +23,7 @@ Table of Contents
 [3 Writing data to TickTock](https://github.com/ytyou/ticktock/wiki/User-Guide#3-writing-data-to-ticktock)
 >[3.1 Using TCollector](https://github.com/ytyou/ticktock/wiki/User-Guide#31-using-tcollector)
 
->[3.2 Using CollectD](https://github.com/ytyou/ticktock/wiki/User-Guide#32-using-collectd)
+>[3.2 Using Telegraf](https://github.com/ytyou/ticktock/wiki/User-Guide#32-using-telegraf)
 
 >[3.3 Doing it yourself](https://github.com/ytyou/ticktock/wiki/User-Guide#33-doing-it-yourself)
 
@@ -280,7 +280,7 @@ Remember to change the port number from 4242 to 6181 (or whatever port number yo
 
 ## 3.1 Using TCollector
 
-To use _TCollector_ to collect metrics, simply download it and run,
+TCollector is the default collector framework for OpenTsdb. To use _TCollector_ to collect metrics, simply download it and run,
 
     git clone https://github.com/ylin30/tcollector.git
     cd tcollector
@@ -288,9 +288,43 @@ To use _TCollector_ to collect metrics, simply download it and run,
 
 We suggest our forked version in https://github.com/ylin30/tcollector since the office tcollector (https://github.com/opentsdb/tcollector) has bugs, especially not supporting python3. We also add detailed usage guides in our tcollector repo.
 
-## 3.2 Using collectd
+## 3.2 Using Telegraf
 
-To use _collectd_, ...
+[Telegraf](https://docs.influxdata.com/telegraf/v1.21/) is a collector framework developed by Influxdb. It collects metrics in different data format (e.g., Influxdb input line protocol, CSV, Json, collectd, prometheus remote write, Grok, MQTT etc) through hundreds of input plugins and third party APIs, and sends metrics to different databases (e.g., Influxdb, Opentsdb, Graphite, Datadog, Kafka etc). 
+
+To install and start Telegraf, please follow [the official instructions here](https://docs.influxdata.com/telegraf/v1.21/introduction/getting-started/#download-and-install-telegraf).
+
+TickTock can work with Telegraf as an output database as Opentsdb. You just need to add a section in telegraf.conf. (You'd better just copy the sample config provided in installation).
+
+    ylin30@yi-IdeaPad:~$ sudo cp /etc/telegraf/telegraf.conf.sample /etc/telegraf/telegraf.conf
+    ylin30@yi-IdeaPad:~$ sudo vim /etc/telegraf/telegraf.conf 
+    ...
+    # Configuration for OpenTSDB server to send metrics to
+    [[outputs.opentsdb]]
+        ## prefix for metrics keys
+        prefix = "telegraf."
+    
+        ## DNS name of the OpenTSDB server
+        ## Using "opentsdb.example.com" or "tcp://opentsdb.example.com" will use the
+        ## telnet API. "http://opentsdb.example.com" will use the Http API.
+        host = "tcp://127.0.0.1"
+
+        ## Port of the OpenTSDB server
+        port = 6181
+    
+**Note that currently TickTock only works with Telegraf in TCP protocol. Please don't use HTTP in Telegraf yet.** 
+
+Don't forget to restart your telegraf service after modifying telegraf.conf.
+
+    sudo systemctl restart telegraf
+
+You can see metrics sent by Telegraf with the prefix "telegraf." in the example config above.
+
+    [Yi-Cloudwiz-MBP ticktock (dev2)]$ curl -s 'http://127.0.0.1:6182/api/suggest?type=metrics&q=telegraf' 
+ 
+ 
+ ["telegraf.cpu_usage_guest","telegraf.cpu_usage_guest_nice","telegraf.cpu_usage_idle","telegraf.cpu_usage_iowait","telegraf.cpu_usage_irq","telegraf.cpu_usage_nice","telegraf.cpu_usage_softirq","telegraf.cpu_usage_steal","telegraf.cpu_usage_system","telegraf.cpu_usage_user","telegraf.disk_free","telegraf.disk_inodes_free","telegraf.disk_inodes_total","telegraf.disk_inodes_used","telegraf.disk_total","telegraf.disk_used","telegraf.disk_used_percent","telegraf.diskio_io_time","telegraf.diskio_iops_in_progress","telegraf.diskio_merged_reads","telegraf.diskio_merged_writes","telegraf.diskio_read_bytes","telegraf.diskio_read_time","telegraf.diskio_reads","telegraf.diskio_weighted_io_time","telegraf.diskio_write_bytes","telegraf.diskio_write_time","telegraf.diskio_writes","telegraf.kernel_boot_time","telegraf.kernel_context_switches","telegraf.kernel_entropy_avail","telegraf.kernel_interrupts","telegraf.kernel_processes_forked","telegraf.mem_active","telegraf.mem_available","telegraf.mem_available_percent","telegraf.mem_buffered","telegraf.mem_cached","telegraf.mem_commit_limit","telegraf.mem_committed_as","telegraf.mem_dirty","telegraf.mem_free","telegraf.mem_high_free","telegraf.mem_high_total","telegraf.mem_huge_page_size","telegraf.mem_huge_pages_free","telegraf.mem_huge_pages_total","telegraf.mem_inactive","telegraf.mem_low_free","telegraf.mem_low_total","telegraf.mem_mapped","telegraf.mem_page_tables","telegraf.mem_shared","telegraf.mem_slab","telegraf.mem_sreclaimable","telegraf.mem_sunreclaim","telegraf.mem_swap_cached","telegraf.mem_swap_free","telegraf.mem_swap_total","telegraf.mem_total","telegraf.mem_used","telegraf.mem_used_percent","telegraf.mem_vmalloc_chunk","telegraf.mem_vmalloc_total","telegraf.mem_vmalloc_used","telegraf.mem_write_back","telegraf.mem_write_back_tmp","telegraf.processes_blocked","telegraf.processes_dead","telegraf.processes_idle","telegraf.processes_paging","telegraf.processes_running","telegraf.processes_sleeping","telegraf.processes_stopped","telegraf.processes_total","telegraf.processes_total_threads","telegraf.processes_unknown","telegraf.processes_zombies","telegraf.swap_free","telegraf.swap_in","telegraf.swap_out","telegraf.swap_total","telegraf.swap_used","telegraf.swap_used_percent","telegraf.system_load1","telegraf.system_load15","telegraf.system_load5","telegraf.system_n_cpus","telegraf.system_n_users","telegraf.system_uptime"]
+
 
 ## 3.3 Doing it Yourself
 
