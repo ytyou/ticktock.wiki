@@ -205,7 +205,7 @@ It will return, e.g.,
 
 To query by POST with detailed parameters in request body:
 
-    [Yi-Cloudwiz-MBP ticktock ]$ curl -XPOST http://localhost:6182/api/query -d '{
+    [Yi-MBP ticktock ]$ curl -XPOST http://localhost:6182/api/query -d '{
         "start": 1356998400,
         "end": 1641159300,
         "queries": [
