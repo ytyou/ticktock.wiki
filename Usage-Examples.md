@@ -18,7 +18,7 @@ Table of Contents
 
 >[2.6 Read a metric with downsample aggregator](https://github.com/ytyou/ticktock/wiki/Usage-Examples#26-read-a-metric-cpuusr-with-downsample-aggregator)
 
->>[2.6.1 Read with multitags](https://github.com/ytyou/ticktock/wiki/Usage-Examples/261-read-a-metric-cpuusr-with-downsample-aggregator-and-multi-tags)
+>>[2.6.1 Read with multitags](https://github.com/ytyou/ticktock/wiki/Usage-Examples#261-read-a-metric-cpuusr-with-downsample-aggregator-and-multi-tags)
 
 >>[2.6.2 Read with milliseconds](https://github.com/ytyou/ticktock/wiki/Usage-Examples#262-read-a-metric-cpuusr-with-downsample-aggregator-and-multi-tags-and-result-timestamp-in-millisecond)
 
