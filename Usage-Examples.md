@@ -18,6 +18,10 @@ Table of Contents
 
 >[2.6 Read a metric with downsample aggregator](https://github.com/ytyou/ticktock/wiki/Usage-Examples#26-read-a-metric-cpuusr-with-downsample-aggregator)
 
+>>[2.6.1 Read with multitags](https://github.com/ytyou/ticktock/wiki/Usage-Examples/261-read-a-metric-cpuusr-with-downsample-aggregator-and-multi-tags)
+
+>>[2.6.2 Read with milliseconds](https://github.com/ytyou/ticktock/wiki/Usage-Examples/262-read-a-metric-cpuusr-with-downsample-aggregator-and-multi-tags-and-result-timestamp-in-millisecond)
+
 >[2.7 Query metric names](https://github.com/ytyou/ticktock/wiki/Usage-Examples#27-query-metric-names)
 
 >[2.8 Query by POST request](https://github.com/ytyou/ticktock/wiki/Usage-Examples#28-query-by-post-request)
@@ -180,6 +184,12 @@ You can use, e.g.,
 ## 2.6.1 READ a metric cpu.usr with downsample aggregator, and multi tags
 
     curl -v 'http://localhost:6182/api/query?start=1600000000&end=1600000060&m=avg:1m-avg:cpu.usr\{host=goo,cpu=1\}'
+
+## 2.6.2 READ a metric cpu.usr with downsample aggregator, and multi tags, and result timestamp in millisecond.
+
+If TickTock supports milliseconds in tt.conf, you can get result timestamps in millisecond by specifying 'msResolution=true' in your query:
+
+    curl -v 'http://localhost:6182/api/query?start=1600000000&end=1600000060&m=avg:1m-avg:cpu.usr\{host=goo,cpu=1\}&msResolution=true'
 
 ## 2.7 Query metric names
 
