@@ -20,7 +20,7 @@ Table of Contents
 
 >>[2.6.1 Read with multitags](https://github.com/ytyou/ticktock/wiki/Usage-Examples/261-read-a-metric-cpuusr-with-downsample-aggregator-and-multi-tags)
 
->>[2.6.2 Read with milliseconds](https://github.com/ytyou/ticktock/wiki/Usage-Examples/262-read-a-metric-cpuusr-with-downsample-aggregator-and-multi-tags-and-result-timestamp-in-millisecond)
+>>[2.6.2 Read with milliseconds](https://github.com/ytyou/ticktock/wiki/Usage-Examples#262-read-a-metric-cpuusr-with-downsample-aggregator-and-multi-tags-and-result-timestamp-in-millisecond)
 
 >[2.7 Query metric names](https://github.com/ytyou/ticktock/wiki/Usage-Examples#27-query-metric-names)
 
