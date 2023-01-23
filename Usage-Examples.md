@@ -158,6 +158,12 @@ The aggregator options are:
 
 Note the `end=1633412176`. It can be a future epoch time. If you don't specify `end` (as in Example 2.4 above), it will be set to the current time by default. 
 
+Also note the backslash in `\{` and `\}` are escape chars for curl commands in terminal windows. You don't need such backslash chars in binary commands such as python, java, or Postman command. Please look at a python query example below in https://github.com/ytyou/ticktock/wiki/Usage-Examples/#33-write-with-http:
+```
+        url = "http://%s:%s/api/query?start=1633412100&m=avg:1m-avg:http.cpu.usr{host=foo}" % (HOST, PORT)
+        res = requests.get(url)
+`````
+
 ## 2.6 READ a metric cpu.usr with downsample aggregator 
 
     curl -v 'http://localhost:6182/api/query?start=1600000000&end=1600000060&m=avg:1m-avg:cpu.usr'
@@ -313,6 +319,7 @@ This example writes two data points in plain format with UDP request. The code i
 This example writes two data points in plain format with HTTP request. The code is checked in source code dir as `ticktock/api-examples/python/http_plain_writer.py`.
 
     import sys
+    import requests
 
     PY3 = sys.version_info[0] > 2
     if PY3:
@@ -339,6 +346,12 @@ This example writes two data points in plain format with HTTP request. The code 
 
         response = urlopen(req, put_req.encode())
         print("Received response:", response.getcode())
+
+        print("To query:");
+        url = "http://%s:%s/api/query?start=1633412100&m=avg:1m-avg:http.cpu.usr{host=foo}" % (HOST, PORT)
+        res = requests.get(url)
+        print(res.text)
+        print(res.url)
     except HTTPError as e1:
         print("HTTP Exception:", e1)
     except URLError as e2:
