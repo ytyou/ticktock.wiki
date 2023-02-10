@@ -56,7 +56,7 @@ Here's the list of shared object dependencies, from `ldd`.
         libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f6ae95c7000)
         /lib64/ld-linux-x86-64.so.2 (0x00007f6ae9bc9000)
 
-We strongly suggest you to update the **openfile** number in your OS from **1024(default)** to a large number, e.g., **1048576**. In ubuntu, do this:
+We strongly suggest you to update the **open files** setting in your OS from **1024(default)** to a large number, e.g., **1048576**. In ubuntu, do this:
 
 ```
 ylin30@raspberrypi:~/ticktock $ ulimit -a
@@ -78,6 +78,7 @@ max user processes                  (-u) 1384
 virtual memory              (kbytes, -v) unlimited
 file locks                          (-x) unlimited
 ylin30@raspberrypi:~/ticktock $ sudo vim /etc/security/limits.conf
+# Add these sample lines to the file. The followings are mine. Replace ylin30 with your account name.
 *                soft    nofile          1048576
 *                hard    nofile          1048576
 ylin30           soft    nofile          1048576
