@@ -56,6 +56,38 @@ Here's the list of shared object dependencies, from `ldd`.
         libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f6ae95c7000)
         /lib64/ld-linux-x86-64.so.2 (0x00007f6ae9bc9000)
 
+We strongly suggest you to update the **openfile** number in your OS from **1024(default)** to a large number, e.g., **1048576**. In ubuntu, do this:
+
+```
+ylin30@raspberrypi:~/ticktock $ ulimit -a
+real-time non-blocking time  (microseconds, -R) unlimited
+core file size              (blocks, -c) 0
+data seg size               (kbytes, -d) unlimited
+scheduling priority                 (-e) 0
+file size                   (blocks, -f) unlimited
+pending signals                     (-i) 1384
+max locked memory           (kbytes, -l) 65536
+max memory size             (kbytes, -m) unlimited
+open files                          (-n) 1024
+pipe size                (512 bytes, -p) 8
+POSIX message queues         (bytes, -q) 819200
+real-time priority                  (-r) 0
+stack size                  (kbytes, -s) 8192
+cpu time                   (seconds, -t) unlimited
+max user processes                  (-u) 1384
+virtual memory              (kbytes, -v) unlimited
+file locks                          (-x) unlimited
+ylin30@raspberrypi:~/ticktock $ sudo vim /etc/security/limits.conf
+*                soft    nofile          1048576
+*                hard    nofile          1048576
+ylin30           soft    nofile          1048576
+ylin30           hard    nofile          1048576
+# End of file
+ylin30@raspberrypi:~/ticktock $ sudo shutdown -r now
+```
+
+Note that you need to restart after modifying /etc/security/limits.conf in order for the new setting to take effect.
+
 ## 1.2 Running TickTock inside Docker Container
 
 You need to install Docker Engine first (see [instructions](https://docs.docker.com/engine/install/)).
