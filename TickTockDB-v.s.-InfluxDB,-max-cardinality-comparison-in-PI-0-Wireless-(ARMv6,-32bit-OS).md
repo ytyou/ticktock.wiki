@@ -90,9 +90,9 @@ For comparison purpose, we pick InfluxDB since it is the most popular TSDB and o
 >>* for InfluxDB: [config.properties](https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi0/0.11.0/cardinality/rw19/config.properties.influxdb) 
 >* Important settings in the config:
 >>* Read-Write ratio: reads(10%) and writes(90%).
->>* Loop: 2160 and 10-seconds interval (which keeps TickTockDB run for 6 hours(=2160*10s) in each test)
->>* Number of sensor per device: 200
->>* We scale test loads by number of client up to 1400.
+>>* Loop: 2160 and 10-seconds interval (which keeps each test running for 6 hours(=2160*10s))
+>>* Number of sensors per device: 200
+>>* We scale up loads by increasing the number of clients from 100 to 1400.
 >>* We bind each client to one device. So we will update CLIENT_NUMBER and DEVICE_NUMBER in config.properties for each test.
 
 The above configs will simulate a list of clients collecting a list of metrics (DEVICE_NUMBER * 200 sensors per device) every 10 seconds, and sending the metrics to TickTockDB/InfluxDB. Note that we use **InfluxDB line write protocols** in both TickTockDB and InfluxDB since the protocol is more concise than both **OpenTSDB plain put protocol** and **InfluxDB v1 batch writes**. Essentially, the line write protocol can send multiple data points in just one line, e.g., you can send cpu.usr, cpu.sys, and cpu.idle of cpu 1 in host rpi in one line.
