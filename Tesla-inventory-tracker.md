@@ -1,3 +1,5 @@
+**Unfortunately Tesla removed inventory from its official website around 2/16/2023. So no new inventory data available since then.**
+
 # Tracking Tesla inventory and sales number around the world
 
 We grepped data from Tesla official websites, stored them in TT, and use Grafana to show historical data. By comparing two closed snapshots of inventories, we figure out how many cars sold and added to the inventory.
