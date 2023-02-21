@@ -1,36 +1,36 @@
 Table of Contents
 
-[1. Introduction]()
+[1. Introduction](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)#1-introduction)
 
-[2. IoTDB-benchmark Introduction](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#2-iotdb-benchmark-introduction)
+[2. IoTDB-benchmark Introduction](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)#2-iotdb-benchmark-introduction)
 
-[3. Experiment Settings]()
+[3. Experiment Settings](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)#3-experiment-settings)
 
-[4. 40K cardinality: Resource consumption comparison]()
+[4. 40K cardinality: Resource consumption comparison](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)#4-40k-cardinality-resource-consumption-comparison)
 
->[4.1 CPU]()
+>[4.1 CPU](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)#41-cpu)
 
->[4.2 IO Util]()
+>[4.2 IO Util](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)#42-io-util)
 
->[4.3 Write bytes rate]()
+>[4.3 Write bytes rate](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)#43-write-bytes-rate)
 
->[4.4 Read bytes rate]()
+>[4.4 Read bytes rate](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)#44-read-bytes-rate)
 
->[4.5 Memory]()
+>[4.5 Memory](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)#45-memory)
 
-[5. Max Cardinality: Resource consumption comparison]()
+[5. Max Cardinality: Resource consumption comparison](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)#5-max-cardinality-resource-consumption-comparison)
 
->[5.1 CPU]()
+>[5.1 CPU](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)#51-cpu)
 
->[5.2 IO Util]()
+>[5.2 IO Util](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)#52-io-util)
 
->[5.3 Write bytes rate]()
+>[5.3 Write bytes rate](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)#53-write-bytes-rate)
 
->[5.4 Read bytes rate]()
+>[5.4 Read bytes rate](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)#54-read-bytes-rate)
 
->[5.5 Memory]()
+>[5.5 Memory](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)#55-memory)
 
-[6. Conclusion]()
+[6. Conclusion](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)#6-conclusion)
 
 # 1. Introduction
 
@@ -203,6 +203,7 @@ Please refer to the following figures for details. We skip explanations for simp
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi0/0.11.0/cardinality/rw19/tt_http_line_rw_rss_200s.jpg" alt="RSS memory, TickTockDB">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi0/0.11.0/cardinality/rw19/influxdb_http_line_rw_rss_200s.jpg" alt="RSS memory, InfluxDB">
 </p> 
+
 # 6. Conclusion
 
 * We compared TickTockDB with InfluxDB in PI-zero-wireless (ARMv6, 32bit OS) in terms of max cardinality. Instead of using backfill scenarios, we simulated normal scenarios that a list of clients send a list of time series (200 sensors per client in one write) at every 10 seconds interval. 
