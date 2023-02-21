@@ -45,7 +45,7 @@ We select [IoTDB-benchmark](https://github.com/ytyou/iotdb-benchmark) for perfor
 # 3. Experiment settings
 ## 3.1. Hardware
 
-We run a TickTock in a PI-0-W. The figure shows a [PI-0-W](https://www.raspberrypi.com/products/raspberry-pi-zero-w/), a Single Board Computer (SBC) with 
+We run a TickTockDB in a PI-0-W. The figure shows a [PI-0-W](https://www.raspberrypi.com/products/raspberry-pi-zero-w/), a Single Board Computer (SBC) with 
 * 1GHz single-core CPU (ARMv6), 
 * 512MB memory, 
 * 802.11 b/g/n wireless LAN, 
@@ -64,7 +64,7 @@ sudo ip ad add 10.0.0.3/24 dev eth0
 
 ## 3.2. Software
 
-* TickTock
+* TickTockDB
 >* Version: 0.11.0
 >* Config: [tt.conf](https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi0/0.11.0/cardinality/rw19/tt.conf)
 >* Most configs are default except the followings. You can call config.sh to find out.
@@ -90,7 +90,7 @@ For comparison purpose, we pick InfluxDB since it is the most popular TSDB and o
 >>* for InfluxDB: [config.properties](https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi0/0.11.0/cardinality/rw19/config.properties.influxdb) 
 >* Important settings in the config:
 >>* Read-Write ratio: reads(10%) and writes(90%).
->>* Loop: 2160 and 10-seconds interval (which keeps TickTock run for 6 hours(=2160*10s) in each test)
+>>* Loop: 2160 and 10-seconds interval (which keeps TickTockDB run for 6 hours(=2160*10s) in each test)
 >>* Number of sensor per device: 200
 >>* We scale test loads by number of client up to 1400.
 >>* We bind each client to one device. So we will update CLIENT_NUMBER and DEVICE_NUMBER in config.properties for each test.
