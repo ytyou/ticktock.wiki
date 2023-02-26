@@ -133,7 +133,10 @@ before running it.
 
        pi@raspberrypi:~/tmp/ticktock $ bin/tt -c conf/tt.conf
 
-Note that its data dir is `./data` and log dir is `./log`.
+Note that the default data dir is `./data` and log dir is `./log`. You may also override the configs in `conf/tt.conf` by specifying configs in the command line. E.g., 
+
+       pi@raspberrypi:~/tmp/ticktock $ bin/tt -c conf/tt.conf --tsdb.timestamp.resolution millisecond --tsdb.data.dir /tmp
+
 
 ## 1.4 Compile TickTock from Source
 
