@@ -1,4 +1,4 @@
-**Unfortunately Tesla removed inventory from its official website around 2/16/2023. So no new inventory data available since then.**
+**Unfortunately Tesla removed our access to inventory around 2/16/2023. So no new inventory data available since then.**
 
 # Tracking Tesla inventory and sales number around the world
 
