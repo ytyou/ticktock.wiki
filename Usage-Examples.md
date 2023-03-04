@@ -3,14 +3,16 @@ Table of Contents
 [1 General Information](https://github.com/ytyou/ticktock/wiki/Usage-Examples#1-general-information)
 >[1.1 Support three protocols, TCP, UDP, and HTTP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#11-support-three-protocols-tcp-udp-and-http)
 
->[1.2. Two data point formats, plain and json](https://github.com/ytyou/ticktock/wiki/Usage-Examples#12-two-data-point-formats-plain-and-json)
+>[1.2 Compatible with Opentsdb: two data point formats, plain and json](https://github.com/ytyou/ticktock/wiki/Usage-Examples#12-compatible-with-opentsdb-two-data-point-formats-plain-and-json)
+
+>[1.3 Compatible with InfluxDB line protocol for writes](https://github.com/ytyou/ticktock/wiki/Usage-Examples#13-compatible-with-influxdb-line-protocol-for-writes)
 
 [2 Curl examples with HTTP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#2-curl-examples-with-http)
->[2.1 write a data point](https://github.com/ytyou/ticktock/wiki/Usage-Examples#21-write-a-data-point)
+>[2.1 WRITE a data point in Opentsdb plain put protocol](https://github.com/ytyou/ticktock/wiki/Usage-Examples#21-write-a-data-point-in-opentsdb-plain-put-protocol)
 
->[2.2 Write a data point with two tags](https://github.com/ytyou/ticktock/wiki/Usage-Examples#22-write-a-data-point-with-two-tags)
+>[2.2 Write a data point with two tags in Opentsdb plain put protocol](https://github.com/ytyou/ticktock/wiki/Usage-Examples#22-write-a-data-point-with-two-tags-in-opentsdb-plain-put-protocol)
 
->[2.3 Write two data points with two tags](https://github.com/ytyou/ticktock/wiki/Usage-Examples#23-write-two-data-points-with-two-tags)
+>[2.3 Write two data points with two tags in Opentsdb plain put protocol](https://github.com/ytyou/ticktock/wiki/Usage-Examples#23-write-two-data-points-with-two-tags-in-opentsdb-plain-put-protocol)
 
 >[2.4 read a metric with start time](https://github.com/ytyou/ticktock/wiki/Usage-Examples#24-read-a-metric-testm1-average-value-since-1600000000-epoch-time-second-to-the-current-time)
 
@@ -25,6 +27,8 @@ Table of Contents
 >[2.7 Query metric names](https://github.com/ytyou/ticktock/wiki/Usage-Examples#27-query-metric-names)
 
 >[2.8 Query by POST request](https://github.com/ytyou/ticktock/wiki/Usage-Examples#28-query-by-post-request)
+
+>[2.9 Write and read several data points in InfluxDB line protocol](https://github.com/ytyou/ticktock/wiki/Usage-Examples#29-write-and-read-several-data-points-in-influxdb-line-protocol)
 
 [3 Python examples](https://github.com/ytyou/ticktock/wiki/Usage-Examples#3-python-examples)
 >[3.1 Write with TCP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#31-write-with-tcp)
