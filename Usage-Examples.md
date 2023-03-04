@@ -3,9 +3,9 @@ Table of Contents
 [1 General Information](https://github.com/ytyou/ticktock/wiki/Usage-Examples#1-general-information)
 >[1.1 Support three protocols, TCP, UDP, and HTTP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#11-support-three-protocols-tcp-udp-and-http)
 
->[1.2 Compatible with Opentsdb: two data point formats, plain and json](https://github.com/ytyou/ticktock/wiki/Usage-Examples#12-compatible-with-opentsdb-two-data-point-formats-plain-and-json)
+>[1.2 Support Opentsdb protocol: two data point formats, plain and json](https://github.com/ytyou/ticktock/wiki/Usage-Examples#12-support-opentsdb-protocol-two-data-point-formats-plain-and-json)
 
->[1.3 Compatible with InfluxDB line protocol for writes](https://github.com/ytyou/ticktock/wiki/Usage-Examples#13-compatible-with-influxdb-line-protocol-for-writes)
+>[1.3 Support InfluxDB line protocol for writes](https://github.com/ytyou/ticktock/wiki/Usage-Examples#13-support-influxdb-line-protocol-for-writes)
 
 [2 Curl examples with HTTP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#2-curl-examples-with-http)
 >[2.1 WRITE a data point in Opentsdb plain put protocol](https://github.com/ytyou/ticktock/wiki/Usage-Examples#21-write-a-data-point-in-opentsdb-plain-put-protocol)
@@ -68,7 +68,7 @@ For **writes**, TickTock supports three protocols, TCP, UDP, and HTTP, at the sa
 
 For **reads**, TickTock only supports HTTP. Please refer to examples below in this wiki.
 
-## 1.2 Compatible with OpenTSDB: Two data point formats, plain and json
+## 1.2 Support OpenTSDB protocol: Two data point formats, plain and json
 ### 1.2.1 by default, data point in plain format
 
 If you are interested in send data to TickTock yourself, the TCP Server inside TickTock accepts
@@ -102,7 +102,7 @@ Compared with plain format:
 
 We strongly recommend our default format, plain, due to its simplicity and that Json consumes much more processing power.
 
-## 1.3 Compatible with InfluxDB line protocol for writes
+## 1.3 Support InfluxDB line protocol for writes
 
 TickTockDB supports [InfluxDB line protocol](https://docs.influxdata.com/influxdb/v1.8/write_protocols/line_protocol_reference/) since v0.11-beta. The syntax is:
 
