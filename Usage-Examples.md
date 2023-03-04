@@ -61,7 +61,7 @@ For **writes**, TickTock supports three protocols, TCP, UDP, and HTTP, at the sa
 
 For **reads**, TickTock only supports HTTP. Please refer to examples below in this wiki.
 
-## 1.2 Two data point formats, plain and json
+## 1.2 Compatible with OpenTSDB: Two data point formats, plain and json
 ### 1.2.1 by default, data point in plain format
 
 If you are interested in send data to TickTock yourself, the TCP Server inside TickTock accepts
@@ -95,9 +95,25 @@ Compared with plain format:
 
 We strongly recommend our default format, plain, due to its simplicity and that Json consumes much more processing power.
 
+## 1.3 Compatible with InfluxDB line protocol for writes
+
+TickTockDB supports [InfluxDB line protocol](https://docs.influxdata.com/influxdb/v1.8/write_protocols/line_protocol_reference/) since v0.11-beta. The syntax is:
+
+```
+<measurement>[,<tag_key>=<tag_value>[,<tag_key>=<tag_value>]] <field_key>=<field_value>[,<field_key>=<field_value>] [<timestamp>]
+```
+
+For example:
+
+```
+cpu,host=rpi,id=1 usr=10,sys=20,idle=70 1465839830
+```
+
+TickTockDB provides an endpoint at `<ticktockDB>:<port>/api/write` for the line protocol. For the port, you can either use `6182` for HTTP or `6180` for TCP (note that the TCP for Opentsdb plain put protocol is `6181`). 
+
 # 2 CURL examples with HTTP 
 
-## 2.1 WRITE a data point
+## 2.1 WRITE a data point in Opentsdb plain put protocol
 
 Data point metric name: testM1, tag: host=foo, timestamp: 1633412175, value=123
 
@@ -116,13 +132,13 @@ Data point metric name: testM1, tag: host=foo, timestamp: 1633412175, value=123
 > * There may be more than 1 data file for a day if there are more data points than a data file size. They will be postfixed as ".1", ".2", etc. The data file size is determined by `tsdb.page.count` (each page 4kB) in conf/tt.conf. There will be only meta file for a day no matter how may data files in a day.
 > * You can specify the granularity you want to start a new meta file as `tsdb.rotation.frequency` (default: 1d). 
 
-## 2.2 WRITE a data point with two tags 
+## 2.2 WRITE a data point with two tags in Opentsdb plain put protocol
 
 Data point metric name: test.cpu.usr, tag: host=foo cpu=1, timestamp: 1633412175, value=123
 
     curl -v -XPOST 'http://localhost:6182/api/put' -d 'put test.cpu.usr 1633412175 123 host=foo cpu=1'
 
-## 2.3 WRITE two data points with two tags
+## 2.3 WRITE two data points with two tags in Opentsdb plain put protocol
 
 Note: please use `\n` between two put requests, and the `--data-binary` option (`-d` does not work as it will eat up `\n`).
 
@@ -233,6 +249,30 @@ To query by POST with detailed parameters in request body:
         ]
      }'
 
+## 2.9 Write and read several data points in InfluxDB line protocol
+
+TickTockDB provides an endpoint at `<ticktockDB>:<port>/api/write` for the line protocol. For the port, you can either use `6182` for HTTP or `6180` for TCP (note that the TCP for Opentsdb plain put protocol is `6181`). For example:
+
+```
+// Write two measurements (test.cpu and test.mem) in two lines.
+ylin30@raspberrypi:~/ticktock.0.11.1/admin $ curl -XPOST 'http://localhost:6182/api/write' -d $'test.cpu,host=rpi,id=1 usr=10,sys=20,idle=70 1465839830\ntest.mem,host=rpi,id=1 available=1024,free=512,buffer=512 1465839830'
+// Query test.cpu and _field=usr
+ylin30@raspberrypi:~/ticktock.0.11.1/admin $ curl 'http://localhost:6182/api/query?start=1465839830&m=avg:test.cpu\{_field=usr\}'
+[{"metric":"test.cpu","tags":{"_field":"usr","host":"rpi","id":"1"},"aggregateTags":[],"dps":{"1465839830":10.0}}]
+// Query test.cpu and _field=sys
+ylin30@raspberrypi:~/ticktock.0.11.1/admin $ curl 'http://localhost:6182/api/query?start=1465839830&m=avg:test.cpu\{_field=sys\}'
+[{"metric":"test.cpu","tags":{"_field":"sys","host":"rpi","id":"1"},"aggregateTags":[],"dps":{"1465839830":20.0}}]
+```
+
+Please note the keyword `_field`. It is reserved to identify different fields in the line protocol. You can try two scripts in `<ticktock>/admin/` dir.
+
+```
+ylin30@raspberrypi:~/ticktock.0.11.1/admin $ ./write.sh
+ylin30@raspberrypi:~/ticktock.0.11.1/admin $ ./query3.sh
+[{"metric":"test.measurement","tags":{"_field":"field2","host":"host1","sensor":"sensor1"},"aggregateTags":[],"dps":{"1677959400":2.0}}]
+[{"metric":"test.measurement2","tags":{"_field":"field4","host":"host1","sensor":"sensor2"},"aggregateTags":[],"dps":{"1677959400":4.0}}]
+ylin30@raspberrypi:~/ticktock.0.11.1/admin $
+```
 
 # 3 Python Examples
 
