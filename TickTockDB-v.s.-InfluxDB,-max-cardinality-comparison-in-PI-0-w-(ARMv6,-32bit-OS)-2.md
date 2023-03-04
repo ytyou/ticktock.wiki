@@ -1,24 +1,24 @@
 Table of Contents
 
-[1. Introduction](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)--2#1-introduction)
+[1. Introduction](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#1-introduction)
 
-[2. IoTDB-benchmark Introduction](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)--2#2-iotdb-benchmark-introduction)
+[2. IoTDB-benchmark Introduction](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#2-iotdb-benchmark-introduction)
 
-[3. Experiment Settings](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)--2#3-experiment-settings)
+[3. Experiment Settings](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#3-experiment-settings)
 
-[4. Max cardinality: Resource consumption comparison](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)--2#4-max-cardinality-resource-consumption-comparison)
+[4. Max cardinality: Resource consumption comparison](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#4-max-cardinality-resource-consumption-comparison)
 
->[4.1 CPU](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)--2#41-cpu)
+>[4.1 CPU](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#41-cpu)
 
->[4.2 IO Util](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)--2#42-io-util)
+>[4.2 IO Util](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#42-io-util)
 
->[4.3 Write bytes rate](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)--2#43-write-bytes-rate)
+>[4.3 Write bytes rate](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#43-write-bytes-rate)
 
->[4.4 Read bytes rate](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)--2#44-read-bytes-rate)
+>[4.4 Read bytes rate](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#44-read-bytes-rate)
 
->[4.5 Memory](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)--2#45-memory)
+>[4.5 Memory](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#45-memory)
 
-[5. Conclusion](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)--2#5-conclusion)
+[5. Conclusion](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#5-conclusion)
 
 # 1. Introduction
 
