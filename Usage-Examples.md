@@ -54,7 +54,10 @@ For **writes**, TickTock supports three protocols, TCP, UDP, and HTTP, at the sa
 
 * TCP: 
 > > A reliable streaming protocol providing _once and only once_ semantics. You don't need to worry about if your data will be lost or received more than once in server side. However, keep in mind that TCP write requests will be returned immediately without waiting for server responses. The write requests might fail to be processed by TickTock even though they were received by TickTock server. So we call TCP write async write. 
-> > You can update port in config, `tcp.server.port = 6181`
+> > You can update port in config, `tcp.server.port = 6181,6180`
+
+The first one `6181` is for Opentsdb plain put protocol and the second one `6180` is for InfluxDB line protocol. If you use Opentsdb plain put protocol to send writes, use 6181 (i.e., `<ticktock>:6181/api/put`). If you use InfluxDB line protool for writes, use 6180 (i.e., `<ticktockDB>:6180/api/write`).
+
 * UDP: 
 > > An unreliable connectionless protocol. Compared with TCP, UDP is faster but less reliable without _once and only once_ semantics, which means that requests might be received multiple times or not at all by TickTock server. As TCP, UDP requests will be returned immediately without waiting for response.  
 > > UDP is disabled by default. To enable UDP, you need to set explicitly in config, `udp.server.enabled = true`.
