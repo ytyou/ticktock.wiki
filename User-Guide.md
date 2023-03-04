@@ -330,6 +330,7 @@ We suggest our forked version in https://github.com/ylin30/tcollector since the 
 
 To install and start Telegraf, please follow [the official instructions here](https://docs.influxdata.com/telegraf/v1.21/introduction/getting-started/#download-and-install-telegraf).
 
+### 3.2.1 using Opentsdb plain put protocol for writes
 TickTock can work with Telegraf as an output database as Opentsdb. You just need to add a section in telegraf.conf. (You'd better just copy the sample config provided in installation).
 
     ylin30@yi-IdeaPad:~$ sudo cp /etc/telegraf/telegraf.conf.sample /etc/telegraf/telegraf.conf
@@ -360,13 +361,66 @@ You can see metrics sent by Telegraf with the prefix "telegraf." in the example 
  
 `["telegraf.cpu_usage_guest","telegraf.cpu_usage_guest_nice","telegraf.cpu_usage_idle","telegraf.cpu_usage_iowait","telegraf.cpu_usage_irq","telegraf.cpu_usage_nice","telegraf.cpu_usage_softirq","telegraf.cpu_usage_steal","telegraf.cpu_usage_system","telegraf.cpu_usage_user","telegraf.disk_free","telegraf.disk_inodes_free","telegraf.disk_inodes_total","telegraf.disk_inodes_used","telegraf.disk_total","telegraf.disk_used","telegraf.disk_used_percent","telegraf.diskio_io_time","telegraf.diskio_iops_in_progress","telegraf.diskio_merged_reads","telegraf.diskio_merged_writes","telegraf.diskio_read_bytes","telegraf.diskio_read_time","telegraf.diskio_reads","telegraf.diskio_weighted_io_time","telegraf.diskio_write_bytes","telegraf.diskio_write_time","telegraf.diskio_writes","telegraf.kernel_boot_time","telegraf.kernel_context_switches","telegraf.kernel_entropy_avail","telegraf.kernel_interrupts","telegraf.kernel_processes_forked","telegraf.mem_active","telegraf.mem_available","telegraf.mem_available_percent","telegraf.mem_buffered","telegraf.mem_cached","telegraf.mem_commit_limit","telegraf.mem_committed_as","telegraf.mem_dirty","telegraf.mem_free","telegraf.mem_high_free","telegraf.mem_high_total","telegraf.mem_huge_page_size","telegraf.mem_huge_pages_free","telegraf.mem_huge_pages_total","telegraf.mem_inactive","telegraf.mem_low_free","telegraf.mem_low_total","telegraf.mem_mapped","telegraf.mem_page_tables","telegraf.mem_shared","telegraf.mem_slab","telegraf.mem_sreclaimable","telegraf.mem_sunreclaim","telegraf.mem_swap_cached","telegraf.mem_swap_free","telegraf.mem_swap_total","telegraf.mem_total","telegraf.mem_used","telegraf.mem_used_percent","telegraf.mem_vmalloc_chunk","telegraf.mem_vmalloc_total","telegraf.mem_vmalloc_used","telegraf.mem_write_back","telegraf.mem_write_back_tmp","telegraf.processes_blocked","telegraf.processes_dead","telegraf.processes_idle","telegraf.processes_paging","telegraf.processes_running","telegraf.processes_sleeping","telegraf.processes_stopped","telegraf.processes_total","telegraf.processes_total_threads","telegraf.processes_unknown","telegraf.processes_zombies","telegraf.swap_free","telegraf.swap_in","telegraf.swap_out","telegraf.swap_total","telegraf.swap_used","telegraf.swap_used_percent","telegraf.system_load1","telegraf.system_load15","telegraf.system_load5","telegraf.system_n_cpus","telegraf.system_n_users","telegraf.system_uptime"]`
 
+### 3.2.2 using InfluxDB line protocol for writes
+
+**TBD**
+
+TickTockDB supports InfluxDB line protocol since v0.11-beta. 
+
+You can try two scripts in `<ticktock>/admin/` dir.
+
+```
+ylin30@raspberrypi:~/ticktock.0.11.1/admin $ ./write.sh
+ylin30@raspberrypi:~/ticktock.0.11.1/admin $ ./query3.sh
+[{"metric":"test.measurement","tags":{"_field":"field2","host":"host1","sensor":"sensor1"},"aggregateTags":[],"dps":{"1677959400":2.0}}]
+[{"metric":"test.measurement2","tags":{"_field":"field4","host":"host1","sensor":"sensor2"},"aggregateTags":[],"dps":{"1677959400":4.0}}]
+ylin30@raspberrypi:~/ticktock.0.11.1/admin $
+```
+
 ## 3.3 Doing it Yourself
 
 Please refer to [Usage Examples](https://github.com/ytyou/ticktock/wiki/Usage-Examples).
 
-### 3.3.1 by default, data point in plain format
+### 3.3.0 using InfluxDB line protocol for writes
 
-If you are interested in send data to TickTock yourself, the TCP Server inside TickTock accepts
+TickTockDB supports [InfluxDB line protocol](https://docs.influxdata.com/influxdb/v1.8/write_protocols/line_protocol_reference/) since v0.11-beta. The syntax is:
+
+```
+<measurement>[,<tag_key>=<tag_value>[,<tag_key>=<tag_value>]] <field_key>=<field_value>[,<field_key>=<field_value>] [<timestamp>]
+```
+
+For example:
+
+```
+cpu,host=rpi,id=1 usr=10,sys=20,idle=70 1465839830
+```
+
+TickTockDB provides an endpoint at `<ticktockDB>:<port>/api/write` for the line protocol. For the port, you can either use `6182` for HTTP or `6180` for TCP (note that the TCP for Opentsdb plain put protocol is `6181`). For example:
+
+```
+// Write two measurements (test.cpu and test.mem) in two lines.
+ylin30@raspberrypi:~/ticktock.0.11.1/admin $ curl -XPOST 'http://localhost:6182/api/write' -d $'test.cpu,host=rpi,id=1 usr=10,sys=20,idle=70 1465839830\ntest.mem,host=rpi,id=1 available=1024,free=512,buffer=512 1465839830'
+// Query test.cpu and _field=usr
+ylin30@raspberrypi:~/ticktock.0.11.1/admin $ curl 'http://localhost:6182/api/query?start=1465839830&m=avg:test.cpu\{_field=usr\}'
+[{"metric":"test.cpu","tags":{"_field":"usr","host":"rpi","id":"1"},"aggregateTags":[],"dps":{"1465839830":10.0}}]
+// Query test.cpu and _field=sys
+ylin30@raspberrypi:~/ticktock.0.11.1/admin $ curl 'http://localhost:6182/api/query?start=1465839830&m=avg:test.cpu\{_field=sys\}'
+[{"metric":"test.cpu","tags":{"_field":"sys","host":"rpi","id":"1"},"aggregateTags":[],"dps":{"1465839830":20.0}}]
+```
+
+Please note the keyword `_field`. It is reserved to identify different fields in the line protocol. You can try two scripts in `<ticktock>/admin/` dir.
+
+```
+ylin30@raspberrypi:~/ticktock.0.11.1/admin $ ./write.sh
+ylin30@raspberrypi:~/ticktock.0.11.1/admin $ ./query3.sh
+[{"metric":"test.measurement","tags":{"_field":"field2","host":"host1","sensor":"sensor1"},"aggregateTags":[],"dps":{"1677959400":2.0}}]
+[{"metric":"test.measurement2","tags":{"_field":"field4","host":"host1","sensor":"sensor2"},"aggregateTags":[],"dps":{"1677959400":4.0}}]
+ylin30@raspberrypi:~/ticktock.0.11.1/admin $
+```
+
+### 3.3.1 by default, data point in Opentdb plain format 
+
+If you are interested in send data to TickTockDB yourself, the TCP Server inside TickTockDB accepts
 data in the following format by default (default configuration option: `--http.request.format=plain`):
 
     put <metric-name> <timestamp> <value> <tag1>=<val1> <tag2>=<val2> ...
@@ -381,7 +435,7 @@ floating point number. Supported floating point number formats include,
 Do **not** put quotes anywhere, even around metric names, tag names, or tag values.
 Metric name, tag names, and tag values all cannot contain spaces.
 
-Metric names, tag names, and tag values all has to be ASCII encoded. TickTock does not support unicode, yet.
+Metric names, tag names, and tag values all has to be ASCII encoded. TickTockDB does not support unicode, yet.
 
 **Example:**
 
