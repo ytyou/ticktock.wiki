@@ -22,9 +22,9 @@ Table of Contents
 
 # 1. Introduction
 
-In our previous [wiki](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)), we compared the max cardinality that TickTockDB and InfluxDB can handle in RPI-zero-Wireless (ARMv6, 32bit OS). Both TickTockDB and InfluxDB used InfluxDB line protocol for writes. Note that we used 200 sensors per device in benchmark configs, which means that each write request consists of 200 data points in one line. 
+In our previous [wiki](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)), we compared the max cardinality that TickTockDB and InfluxDB can handle in RPI-zero-Wireless (ARMv6, 32bit OS). Both TickTockDB and InfluxDB used InfluxDB line protocol for writes. Note that we used 200 sensors per device (`SENSOR_NUMBER=200`) in benchmark configs, which means that each write request consists of 200 data points in one line. 
 
-It is not a typical scenario in DevOps cases. One line in InfluxDB line protocol is usually applied to metrics collected by a collector. For example, a CPU collector and a memory collector in Telegraf (InfluxDB's default client) collects 10 and 9 metrics, respectively, each time. 
+It is not a typical scenario in DevOps cases. One line in InfluxDB line protocol usually contains metrics collected by one collector. For example, a CPU collector and a memory collector in Telegraf (InfluxDB's default client) collects 10 and 9 metrics, respectively, each time. 
 
 So in this performance evaluation, we reduce the number of sensors per device in Iotdb-benchmark config from 200 to 10. We still compare the max cardinality that TickTockDB and InfluxDB can handle. We still use a 10-seconds interval between consecutive operations from a client, simulating that clients collect metrics every 10 seconds.
 
