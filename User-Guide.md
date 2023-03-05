@@ -400,6 +400,11 @@ TickTockDB provides an endpoint at `<ticktockDB>:<port>/api/write` for the line 
 ```
 // Write two measurements (test.cpu and test.mem) in two lines.
 ylin30@raspberrypi:~/ticktock.0.11.1/admin $ curl -XPOST 'http://localhost:6182/api/write' -d $'test.cpu,host=rpi,id=1 usr=10,sys=20,idle=70 1465839830\ntest.mem,host=rpi,id=1 available=1024,free=512,buffer=512 1465839830'
+```
+
+In order to query the above metrics, you can still use Opentsdb query format. However, the fields (e.g., usr, sys, idle in test.cpu) are considered a specific tag (`_field`) in Opentsdb query.
+
+```
 // Query test.cpu and _field=usr
 ylin30@raspberrypi:~/ticktock.0.11.1/admin $ curl 'http://localhost:6182/api/query?start=1465839830&m=avg:test.cpu\{_field=usr\}'
 [{"metric":"test.cpu","tags":{"_field":"usr","host":"rpi","id":"1"},"aggregateTags":[],"dps":{"1465839830":10.0}}]
@@ -408,7 +413,7 @@ ylin30@raspberrypi:~/ticktock.0.11.1/admin $ curl 'http://localhost:6182/api/que
 [{"metric":"test.cpu","tags":{"_field":"sys","host":"rpi","id":"1"},"aggregateTags":[],"dps":{"1465839830":20.0}}]
 ```
 
-Please note the keyword `_field`. It is reserved to identify different fields in the line protocol. You can try two scripts in `<ticktock>/admin/` dir.
+Please note the keyword `{_field=usr}` and `{_field=sys}`. It is reserved to identify different fields in the line protocol. You can try two scripts in `<ticktock>/admin/` dir.
 
 ```
 ylin30@raspberrypi:~/ticktock.0.11.1/admin $ ./write.sh
