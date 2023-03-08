@@ -33,3 +33,9 @@ _internal
 > quit
 $ 
 ```
+
+
+To uninstall:
+```
+sudo apt-get purge --auto-remove influxdb
+```
