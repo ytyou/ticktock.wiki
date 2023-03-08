@@ -147,9 +147,9 @@ Data point metric name: test.cpu.usr, tag: host=foo cpu=1, timestamp: 1633412175
 
 ## 2.3 WRITE two data points with two tags in Opentsdb plain put protocol
 
-Note: please use `\n` between two put requests, and the `--data-binary` option (`-d` does not work as it will eat up `\n`).
+Note: please use `\n` between two put requests, and the `$'...'` option (`'...'` does not work as it will treat `\n` as two chars `\` and `n` instead of NEWLINE).
 
-    curl -v -XPOST 'http://localhost:6182/api/put' --data-binary 'put test.cpu.usr 1633412175 123 host=foo cpu=1\nput test.cpu.sys 1633412175 123 host=foo cpu=1\n'
+    curl -v -XPOST 'http://localhost:6182/api/put' -d $'put test.cpu.usr 1633412175 123 host=foo cpu=1\nput test.cpu.sys 1633412175 123 host=foo cpu=1\n'
 
 ## 2.4 READ a metric testM1 average value since 1600000000 epoch time (second) to the current time. 
 
