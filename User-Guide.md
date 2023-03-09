@@ -363,19 +363,32 @@ You can see metrics sent by Telegraf with the prefix "telegraf." in the example 
 
 ### 3.2.2 using InfluxDB line protocol for writes
 
-**TBD**
+TickTockDB supports InfluxDB line protocol and Telegraf since v0.11.3-beta. You just need to add an output plugin, `outputs.http`, in telegraf.conf. (You'd better just copy the sample config provided in installation). You can use most of default settings in the `outputs.http` plugin except adding `url` to point to `<TickTockDB>:<port>/api/write`
 
-TickTockDB supports InfluxDB line protocol since v0.11-beta. 
+    ylin30@yi-IdeaPad:~$ sudo cp /etc/telegraf/telegraf.conf.sample /etc/telegraf/telegraf.conf
+    ylin30@yi-IdeaPad:~$ sudo vim /etc/telegraf/telegraf.conf 
+    ...
+    # A plugin that can transmit metrics over HTTP
+    [[outputs.http]]
+        ## URL is the address to send metrics to
+        url = "http://10.0.0.2:6182/api/write"
+    
+Don't forget to restart your telegraf service after modifying telegraf.conf.
 
-You can try two scripts in `<ticktock>/admin/` dir.
+    sudo systemctl restart telegraf
 
-```
-ylin30@raspberrypi:~/ticktock.0.11.1/admin $ ./write.sh
-ylin30@raspberrypi:~/ticktock.0.11.1/admin $ ./query3.sh
-[{"metric":"test.measurement","tags":{"_field":"field2","host":"host1","sensor":"sensor1"},"aggregateTags":[],"dps":{"1677959400":2.0}}]
-[{"metric":"test.measurement2","tags":{"_field":"field4","host":"host1","sensor":"sensor2"},"aggregateTags":[],"dps":{"1677959400":4.0}}]
-ylin30@raspberrypi:~/ticktock.0.11.1/admin $
-```
+You can query the metrics sent by Telegraf.
+
+    [yi-IdeaPad ~]$ curl 'http://10.0.0.2:6182/api/query?start=1m-ago&m=avg:mem\{_field=buffered\}'
+    [{"metric":"mem","tags":{"_field":"buffered","host":"yi-IdeaPad"},"aggregateTags":[],"dps":{"1678404420":451432448.0,"1678404430":451436544.0,"1678404440":451436544.0,"1678404450":451440640.0,"1678404460":451444736.0}}]
+
+Please note the keyword `_field` which refers to a `field` in the line protocol. The syntax of the line protocol is:
+
+    <measurement>[,<tag_key>=<tag_value>[,<tag_key>=<tag_value>]] <field_key>=<field_value>[,<field_key>=<field_value>] [<timestamp>]
+
+E.g., 
+
+    mem,host=yi-IdeaPad active=6915649536i,low_total=0i,slab=851771392i,vmalloc_chunk=0i,available=18955440128i,free=3993980928i,used=1474494464i,available_percent=91.03309480336719,cached=14902673408i,high_total=0i,huge_pages_total=0i,sreclaimable=638746624i,swap_cached=1097728i,dirty=40960i,huge_page_size=2097152i,vmalloc_used=72032256i,inactive=8697843712i,mapped=299307008i,shared=8257536i,vmalloc_total=35184372087808i,write_back=0i,committed_as=5844856832i,swap_total=2147479552i,write_back_tmp=0i,total=20822581248i,used_percent=7.081228049676236,buffered=451432448i,commit_limit=12558770176i,high_free=0i,huge_pages_free=0i,page_tables=19402752i,swap_free=2126630912i,low_free=0i,sunreclaim=213024768i 1678404420000000000
 
 ## 3.3 Doing it Yourself
 
