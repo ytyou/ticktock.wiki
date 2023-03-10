@@ -25,9 +25,23 @@ Table of Contents
 
 >[3.2 Using Telegraf](https://github.com/ytyou/ticktock/wiki/User-Guide#32-using-telegraf)
 
+>> [3.2.1 Using Opentsdb plain put protocol for write](https://github.com/ytyou/ticktock/wiki/User-Guide#321-using-opentsdb-plain-put-protocol-for-writes)
+
+>> [3.2.2 Using Influxdb line protocol for write](https://github.com/ytyou/ticktock/wiki/User-Guide#322-using-influxdb-line-protocol-for-writes)
+
+>>> [3.2.2.1 HTTP protocol](https://github.com/ytyou/ticktock/wiki/User-Guide#3221-http-protocol)
+
+>>> [3.2.2.2 TCP protocol](https://github.com/ytyou/ticktock/wiki/User-Guide#3222-tcp-protocol)
+
+>>> [3.2.2.3 Restart Telegraf](https://github.com/ytyou/ticktock/wiki/User-Guide#3223-restart-telegraf)
+
+>>> [3.2.2.4 Query examples](https://github.com/ytyou/ticktock/wiki/User-Guide#3224-query-examples-note-the-_field-keyword)
+
+
 >[3.3 Doing it yourself](https://github.com/ytyou/ticktock/wiki/User-Guide#33-doing-it-yourself)
 
 [4 Querying from TickTock](https://github.com/ytyou/ticktock/wiki/User-Guide#4-querying-data-from-ticktock)
+
 >[4.1 Querying TickTock on command line](https://github.com/ytyou/ticktock/wiki/User-Guide#41-querying-ticktock-on-command-line)
 
 [5 Visualizing data using Grafana](https://github.com/ytyou/ticktock/wiki/User-Guide#5-visualizing-data-using-grafana)
