@@ -363,9 +363,14 @@ You can see metrics sent by Telegraf with the prefix "telegraf." in the example 
 
 ### 3.2.2 using InfluxDB line protocol for writes
 
-TickTockDB supports InfluxDB line protocol and Telegraf since v0.11.3-beta. You just need to add an output plugin, `outputs.http`, in telegraf.conf. (You'd better just copy the sample config provided in installation). You can use most of default settings in the `outputs.http` plugin except adding `url` to point to `<TickTockDB>:<port>/api/write`
+TickTockDB supports InfluxDB line protocol and Telegraf since v0.11.3-beta. You just need to add an output plugin in telegraf.conf. (You'd better just copy the sample config provided in installation). 
 
     ylin30@yi-IdeaPad:~$ sudo cp /etc/telegraf/telegraf.conf.sample /etc/telegraf/telegraf.conf
+
+#### 3.2.2.1 HTTP protocol
+
+To let Telegraf send metrics in **HTTP** protocol, you need to add `outputs.http` plugin. You can use most of the default settings except updating the `url` to `http://<TickTockDB>:<http port, default 6182>/api/write`.
+
     ylin30@yi-IdeaPad:~$ sudo vim /etc/telegraf/telegraf.conf 
     ...
     # A plugin that can transmit metrics over HTTP
@@ -373,16 +378,29 @@ TickTockDB supports InfluxDB line protocol and Telegraf since v0.11.3-beta. You 
         ## URL is the address to send metrics to
         url = "http://10.0.0.2:6182/api/write"
     
+#### 3.2.2.2 TCP protocol
+
+To let Telegraf send metrics in **TCP** protocol, you need to add `outputs.socket_writer` plugin. You can use most of the default settings except updating the `address` to `tcp://<TickTockDB>:<http port, default 6180>`.
+
+     # # Generic socket writer capable of handling multiple socket types.
+     [[outputs.socket_writer]]
+     #   ## URL to connect to
+         address = "tcp://10.0.0.2:6180"
+
+#### 3.2.2.3 Restart Telegraf
+
 Don't forget to restart your telegraf service after modifying telegraf.conf.
 
     sudo systemctl restart telegraf
+
+#### 3.2.2.4 Query examples (note the `_field` keyword)
 
 You can query the metrics sent by Telegraf.
 
     [yi-IdeaPad ~]$ curl 'http://10.0.0.2:6182/api/query?start=1m-ago&m=avg:mem\{_field=buffered\}'
     [{"metric":"mem","tags":{"_field":"buffered","host":"yi-IdeaPad"},"aggregateTags":[],"dps":{"1678404420":451432448.0,"1678404430":451436544.0,"1678404440":451436544.0,"1678404450":451440640.0,"1678404460":451444736.0}}]
 
-Please note the keyword `_field` which refers to a `field` in the line protocol. The syntax of the line protocol is:
+Please note the keyword `_field` which refers to a `field_key` in the line protocol. The syntax of the line protocol is:
 
     <measurement>[,<tag_key>=<tag_value>[,<tag_key>=<tag_value>]] <field_key>=<field_value>[,<field_key>=<field_value>] [<timestamp>]
 
