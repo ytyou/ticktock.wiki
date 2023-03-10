@@ -344,10 +344,46 @@ We suggest our forked version in https://github.com/ylin30/tcollector since the 
 
 To install and start Telegraf, please follow [the official instructions here](https://docs.influxdata.com/telegraf/v1.21/introduction/getting-started/#download-and-install-telegraf).
 
-### 3.2.1 using Opentsdb plain put protocol for writes
-TickTock can work with Telegraf as an output database as Opentsdb. You just need to add a section in telegraf.conf. (You'd better just copy the sample config provided in installation).
+### 3.2.1 using Opentsdb protocol for writes
+TickTock can work with Telegraf as an output database as Opentsdb. You just need to add a plugin section `outputs.opentsdb` in telegraf.conf. (You'd better just copy the sample config provided in installation).
 
     ylin30@yi-IdeaPad:~$ sudo cp /etc/telegraf/telegraf.conf.sample /etc/telegraf/telegraf.conf
+
+#### 3.2.1.1 HTTP protocol
+
+Sample config is shown below. You can use most of the default settings in the sample telegraf.conf, except `host` and `port`.
+
+    ylin30@yi-IdeaPad:~$ sudo vim /etc/telegraf/telegraf.conf 
+    ...
+    # Configuration for OpenTSDB server to send metrics to
+    [[outputs.opentsdb]]
+        ## prefix for metrics keys
+        prefix = "telegraf."
+    
+        ## DNS name of the OpenTSDB server
+        ## Using "opentsdb.example.com" or "tcp://opentsdb.example.com" will use the
+        ## telnet API. "http://opentsdb.example.com" will use the Http API.
+        host = "http://127.0.0.1"
+
+        ## Port of the OpenTSDB server
+        port = 6182
+
+**Note that all writes are in Json format. E.g., ***
+
+```
+{"metric":"telegraf.diskio_read_time","timestamp":1678407970,"value":4780,"tags":{"host":"yi-IdeaPad","name":"loop11"}}
+,{"metric":"telegraf.diskio_reads","timestamp":1678407970,"value":43,"tags":{"host":"yi-IdeaPad","name":"loop11"}}
+,{"metric":"telegraf.diskio_merged_writes","timestamp":1678407970,"value":0,"tags":{"host":"yi-IdeaPad","name":"loop11"}}
+,{"metric":"telegraf.diskio_io_time","timestamp":1678407970,"value":4592,"tags":{"host":"yi-IdeaPad","name":"loop11"}}
+,{"metric":"telegraf.diskio_writes","timestamp":1678407970,"value":0,"tags":{"host":"yi-IdeaPad","name":"loop11"}}
+```
+
+Json format is **much heavier** than the plain put format which is supported in Telegraf with TCP. See the section below.
+
+#### 3.2.1.2 TCP protocol (suggested)
+
+Sample config is shown below. You can use most of the default settings in the sample telegraf.conf, except `host` and `port`.
+
     ylin30@yi-IdeaPad:~$ sudo vim /etc/telegraf/telegraf.conf 
     ...
     # Configuration for OpenTSDB server to send metrics to
@@ -363,7 +399,17 @@ TickTock can work with Telegraf as an output database as Opentsdb. You just need
         ## Port of the OpenTSDB server
         port = 6181
     
-**Note that currently TickTock only works with Telegraf in TCP protocol. Please don't use HTTP in Telegraf yet.** 
+**Note that all writes are in plain put format. E.g., ***
+
+```
+put telegraf.cpu_usage_system 1678408370 0.000000 cpu=cpu10 host=yi-IdeaPad
+put telegraf.cpu_usage_softirq 1678408370 0.000000 cpu=cpu10 host=yi-IdeaPad
+put telegraf.cpu_usage_irq 1678408370 0.000000 cpu=cpu10 host=yi-IdeaPad
+put telegraf.cpu_usage_steal 1678408370 0.000000 cpu=cpu10 host=yi-IdeaPad
+put telegraf.cpu_usage_guest 1678408370 0.000000 cpu=cpu10 host=yi-IdeaPad
+```
+
+#### 3.2.1.3 Restart Telegraf after config changed.
 
 Don't forget to restart your telegraf service after modifying telegraf.conf.
 
@@ -375,7 +421,7 @@ You can see metrics sent by Telegraf with the prefix "telegraf." in the example 
  
 `["telegraf.cpu_usage_guest","telegraf.cpu_usage_guest_nice","telegraf.cpu_usage_idle",...,"telegraf.system_uptime"]`
 
-### 3.2.2 using InfluxDB line protocol for writes
+### 3.2.2 using InfluxDB line protocol for writes (suggested)
 
 TickTockDB supports InfluxDB line protocol and Telegraf since v0.11.3-beta. You just need to add an output plugin in telegraf.conf. (You'd better just copy the sample config provided in installation). 
 
