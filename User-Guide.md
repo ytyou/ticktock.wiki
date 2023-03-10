@@ -25,9 +25,15 @@ Table of Contents
 
 >[3.2 Using Telegraf](https://github.com/ytyou/ticktock/wiki/User-Guide#32-using-telegraf)
 
->> [3.2.1 Using Opentsdb plain put protocol for write](https://github.com/ytyou/ticktock/wiki/User-Guide#321-using-opentsdb-plain-put-protocol-for-writes)
+>> [3.2.1 Using Opentsdb protocol for write](https://github.com/ytyou/ticktock/wiki/User-Guide#321-using-opentsdb-protocol-for-writes)
 
->> [3.2.2 Using Influxdb line protocol for write](https://github.com/ytyou/ticktock/wiki/User-Guide#322-using-influxdb-line-protocol-for-writes)
+>>> [3.2.1.1 HTTP protocol](https://github.com/ytyou/ticktock/wiki/User-Guide#3211-http-protocol)
+
+>>> [3.2.1.2 TCP protocol (suggested)](https://github.com/ytyou/ticktock/wiki/User-Guide#3212-tcp-protocol-suggested)
+
+>>> [3.2.1.3 Restart Telegraf](https://github.com/ytyou/ticktock/wiki/User-Guide#3213-restart-telegraf)
+
+>> [3.2.2 Using Influxdb line protocol for write (suggested)](https://github.com/ytyou/ticktock/wiki/User-Guide#322-using-influxdb-line-protocol-for-writes-suggested)
 
 >>> [3.2.2.1 HTTP protocol](https://github.com/ytyou/ticktock/wiki/User-Guide#3221-http-protocol)
 
@@ -409,7 +415,7 @@ put telegraf.cpu_usage_steal 1678408370 0.000000 cpu=cpu10 host=yi-IdeaPad
 put telegraf.cpu_usage_guest 1678408370 0.000000 cpu=cpu10 host=yi-IdeaPad
 ```
 
-#### 3.2.1.3 Restart Telegraf after config changed.
+#### 3.2.1.3 Restart Telegraf
 
 Don't forget to restart your telegraf service after modifying telegraf.conf.
 
