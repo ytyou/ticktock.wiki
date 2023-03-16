@@ -75,6 +75,7 @@ ylin30@raspberrypi:~/ticktock $ ./admin/config.sh
   "tsdb.timestamp.resolution": "millisecond"
 }
 ```
+>* Please update #openfile limits to a very high number. See [this instruction](https://github.com/ytyou/ticktock/wiki/User-Guide#11-runtime-requirements).
 
 For comparison purpose, we pick InfluxDB since it is the most popular TSDB and one of very few TSDBs which can run in the very tiny ARM 32 bit SBC device, PI-zero-W. If you look up TSDB in RaspberryPI forum, Influxdb is the de facto option for TSDB. 
 
