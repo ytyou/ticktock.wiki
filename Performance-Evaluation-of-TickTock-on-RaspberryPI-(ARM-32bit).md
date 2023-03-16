@@ -98,6 +98,7 @@ We run a TickTock in a PI-zero-W, and IoTDB-benchmark in an Ubuntu laptop (spec:
 >* Important settings:
 >>* Use TCP protocol for writes, and HTTP for reads
 >>* Page count: 1024
+>>* Please update #openfile limits to a very high number. See [this instruction](https://github.com/ytyou/ticktock/wiki/User-Guide#11-runtime-requirements).
 
 * IoTDB-benchmark
 >* Version: [github.com/ytyou/iotdb-benchmark/tree/dev](https://github.com/ytyou/iotdb-benchmark/tree/dev)
