@@ -11,15 +11,10 @@
 
 # 6. [Performance Benchmarks](https://github.com/ytyou/ticktock/wiki/Performance-Benchmarks)
 >## 6.1 [InfluxDB, TimescaleDB, IoTDB, TDEngine, OpenTSDB v.s. TickTock](https://github.com/ytyou/ticktock/wiki/Performance-comparison:-InfluxDB,-TimescaleDB,-IoTDB,-TDEngine,-OpenTSDB-v.s.-TickTock)
-
 >## 6.2 [TickTock on RaspberryPI (ARM 32bit)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit))
-
 >## 6.3 [Scalability in Terms of CPU Number](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-Scalability-in-Terms-of-CPU-Number)
-
 >## 6.4 [Async v.s. sync writes](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-asynchronous-vs-synchronous-writes)
-
 >## 6.5 [TickTockDB v.s. InfluxDB: Max cardinality in PI-0-w, 1](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS))
-
 >## 6.6 [TickTockDB v.s. InfluxDB: Max cardinality in PI-0-w, 2](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2)
 
 # 7. [Releases](https://github.com/ytyou/ticktock/wiki/Releases)
