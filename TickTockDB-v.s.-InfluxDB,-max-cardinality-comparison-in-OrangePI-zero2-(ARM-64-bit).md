@@ -68,7 +68,7 @@ sudo ip ad add 10.0.0.4/24 dev eth0
 
 * TickTockDB
 >* Version: 0.11.5
->* Config: [tt.conf](https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/orangepi/0.11.5/cardinality/rw19/tt.conf)
+>* Config: [tt.conf](https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/orangepi0/0.11.5/cardinality/rw19/tt.conf)
 >* Most configs are default except the followings. You can call config.sh to find out.
 ```
 ylin30@raspberrypi:~/ticktock $ ./admin/config.sh
@@ -88,8 +88,8 @@ For comparison purpose, we pick InfluxDB since it is the most popular TSDB.
 * IoTDB-benchmark
 >* Version: [main](https://github.com/ytyou/iotdb-benchmark)
 >* Sample config:
->>* for TickTockDB: [config.properties](https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/orangepi/0.11.5/cardinality/rw19/config.properties.tt) 
->>* for InfluxDB: [config.properties](https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/orangepi/0.11.5/cardinality/rw19//config.properties.influxdb1.8.10) 
+>>* for TickTockDB: [config.properties](https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/orangepi0/0.11.5/cardinality/rw19/config.properties.tt) 
+>>* for InfluxDB: [config.properties](https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/orangepi0/0.11.5/cardinality/rw19//config.properties.influxdb1.8.10) 
 >* Important settings in the config:
 >>* Read-Write ratio: reads(10%) and writes(90%).
 >>* Loop: 2160 and 10-seconds interval (which keeps each test running for 6 hours(=2160*10s))
