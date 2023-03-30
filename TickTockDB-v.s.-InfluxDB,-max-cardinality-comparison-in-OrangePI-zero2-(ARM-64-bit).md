@@ -249,4 +249,4 @@ InfluxDB v2.6.1 can't handle more than 5k devices (i.e., 50k cardinality), while
 * TickTockDB's max cardinality is 1.4M (i.e, 140k devices and 10 sensors/device).
 * At the same cardinality load (10k devices), TickTockDB consumes much less OS resources than InfluxDB in CPU, IO, and memory.
 * In OrangePI, CPU is the bottleneck for both TickTockDB and InfluxDB. It was saturated earliest among all OS resources.
-* We happened to find out that InfluxDB v1.8.10 is better than v2.6.10 in OrangePI.
+* We happened to find out that InfluxDB v1.8.10 is better than v2.6.1 in OrangePI.
