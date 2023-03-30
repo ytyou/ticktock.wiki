@@ -52,7 +52,8 @@ The figure shows a [OrangePI-zero2](http://www.orangepi.org/html/hardWare/comput
 * 1GB DDR3 memory, 
 * 802.11 b/g/n wireless LAN, 
 * 128GB v30 SD card (SanDisk),
-* OS: Ubuntu 22.04.2 LTS (Jammy Jellyfish). 
+* OS: Ubuntu 22.04.2 LTS (Jammy Jellyfish),
+* Cost: $35.99 in Amazon (not including the SD card)
 
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/orangepi0/0.11.5/cardinality/rw19/orangepizero2.jpg" alt="OrangePI-zere2 single board computer" width="500">
