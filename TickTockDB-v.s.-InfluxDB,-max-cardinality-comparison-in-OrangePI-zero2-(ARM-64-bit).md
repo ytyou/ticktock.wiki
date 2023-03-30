@@ -105,7 +105,7 @@ cpu,host=rpi,id=1 usr=10,sys=20,idle=70 1465839830000
 
 # 4. 100K cardinality: Resource consumption comparison
 
-We first test that 100 clients send 100K data points (10K devices and 10 sensor data per device) at every 10 seconds. Each sensors data is a unique time series so the cardinality is 100k(=10k devices * 10 sensors/device). Note that it is not a backfill case and the write throughput is fixed. So it doesn't make sense to compare throughputs in both TickTockDB and InfluxDB. Instead, we compare how much OS resources TickTockDB and InfluxDB consumed at this load. The lower OS resources a TSDB consumes, the better the TSDB is.
+We first test that 100 clients send 100K data points (10K devices and 10 sensor data per device) at every 10 seconds. Each sensor's data is a unique time series so the cardinality is 100k(=10k devices * 10 sensors/device). Note that it is not a backfill case in which data points are sent back to back right after a previous write is finished. The write throughput is fixed in our test setup. So it doesn't make sense to compare throughputs in both TickTockDB and InfluxDB. Instead, we compare how much OS resources TickTockDB and InfluxDB consumed at this load. The lower OS resources a TSDB consumes, the better the TSDB is.
 
 ## 4.1. CPU
 
