@@ -32,7 +32,7 @@ Table of Contents
 
 [6. InfluxDB 1.8.10 v.s. 2.6.1](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#6-influxdb-1810-vs-261)
 
-[7. Conclusion](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#6-influxdb-1810-vs-261)
+[7. Conclusion](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#7-conclusion)
 
 # 1. Introduction
 
