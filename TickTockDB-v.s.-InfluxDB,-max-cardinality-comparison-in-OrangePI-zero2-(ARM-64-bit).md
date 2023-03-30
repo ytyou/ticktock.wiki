@@ -88,8 +88,8 @@ For comparison purpose, we pick InfluxDB since it is the most popular TSDB.
 * IoTDB-benchmark
 >* Version: [main](https://github.com/ytyou/iotdb-benchmark)
 >* Sample config:
->>* for TickTockDB: [config.properties](https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi0/0.11.0/cardinality/rw19/config.properties) 
->>* for InfluxDB: [config.properties](https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi0/0.11.0/cardinality/rw19/config.properties.influxdb) 
+>>* for TickTockDB: [config.properties](https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/orangepi/0.11.5/cardinality/rw19/config.properties.tt) 
+>>* for InfluxDB: [config.properties](https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/orangepi/0.11.5/cardinality/rw19//config.properties.influxdb1.8.10) 
 >* Important settings in the config:
 >>* Read-Write ratio: reads(10%) and writes(90%).
 >>* Loop: 2160 and 10-seconds interval (which keeps each test running for 6 hours(=2160*10s))
