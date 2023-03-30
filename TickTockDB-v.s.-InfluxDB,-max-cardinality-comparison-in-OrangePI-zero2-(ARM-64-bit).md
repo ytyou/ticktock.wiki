@@ -1,38 +1,38 @@
 Table of Contents
 
-[1. Introduction]()
+[1. Introduction](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#1-introduction)
 
-[2. IoTDB-benchmark Introduction]()
+[2. IoTDB-benchmark Introduction](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#2-iotdb-benchmark-introduction)
 
-[3. Experiment Settings]()
+[3. Experiment Settings](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#3-experiment-settings)
 
-[4. 100K cardinality: Resource consumption comparison]()
+[4. 100K cardinality: Resource consumption comparison](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#4-100k-cardinality-resource-consumption-comparison)
 
->[4.1 CPU]()
+>[4.1 CPU](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#41-cpu)
 
->[4.2 IO Util]()
+>[4.2 IO Util](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#42-io-util)
 
->[4.3 Write bytes rate]()
+>[4.3 Write and read bytes rate](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#43-write-and-read-bytes-rate)
 
->[4.4 Read bytes rate]()
+>[4.4 Memory](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#44-memory)
 
->[4.5 Memory]()
+[5. Max Cardinality: Resource consumption comparison](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#5-max-cardinality-resource-consumption-comparison)
 
-[5. Max Cardinality: Resource consumption comparison]()
+>[5.1 CPU](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#51-cpu)
 
->[5.1 CPU]()
+>[5.2 IO Util](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#52-io-util)
 
->[5.2 IO Util]()
+>[5.3 Write bytes rate](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#53-write-bytes-rate)
 
->[5.3 Write bytes rate]()
+>[5.4 Read bytes rate](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#54-read-bytes-rate)
 
->[5.4 Read bytes rate]()
+>[5.5 Memory](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#55-memory)
 
->[5.5 Memory]()
+>[5.6 Summary](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#56-summary)
 
-[6. InfluxDB 1.8.10 v.s. 2.6.1]()
+[6. InfluxDB 1.8.10 v.s. 2.6.1](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#6-influxdb-1810-vs-261)
 
-[7. Conclusion]()
+[7. Conclusion](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)#6-influxdb-1810-vs-261)
 
 # 1. Introduction
 
