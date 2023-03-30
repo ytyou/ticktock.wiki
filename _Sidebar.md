@@ -16,5 +16,6 @@
 >## 6.4 [Async v.s. sync writes](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-asynchronous-vs-synchronous-writes)
 >## 6.5 [TickTockDB v.s. InfluxDB: Max cardinality in PI-0-w, 1](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS))
 >## 6.6 [TickTockDB v.s. InfluxDB: Max cardinality in PI-0-w, 2](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2)
+>## 6.7 [TickTockDB v.s. InfluxDB: Max cardinality in OrangePI-zero2](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit))
 
 # 7. [Releases](https://github.com/ytyou/ticktock/wiki/Releases)
