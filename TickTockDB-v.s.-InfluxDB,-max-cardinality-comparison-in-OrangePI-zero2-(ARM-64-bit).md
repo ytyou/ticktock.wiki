@@ -51,12 +51,13 @@ The figure shows a [OrangePI-zero2](http://www.orangepi.org/html/hardWare/comput
 * Quad-core Cortex-A53 processor, 1.5GHz, ARMv8-A (64-bit), 
 * 1GB DDR3 memory, 
 * 802.11 b/g/n wireless LAN, 
-* 128GB v30 SD card (SanDisk),
+* 128GB v30 extreme SD card (SanDisk),
 * OS: Ubuntu 22.04.2 LTS (Jammy Jellyfish),
 * Cost: $35.99 in Amazon (not including the SD card)
 
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/orangepi0/0.11.5/cardinality/rw19/orangepizero2.jpg" alt="OrangePI-zere2 single board computer" width="500">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/orangepi0/0.11.5/cardinality/rw19/sdcard.jpg" alt="SanDisk" width="350">
 </p>
 
 We run IoTDB-benchmark on an Ubuntu laptop with 12 cores AMD Ryzen5 5600H cpu, 20GB of memory. We try to minimize network bottleneck by connecting the laptop with OrangePI-zero2 by a network cable directly. We assign static IPs to OrangePI-zero2 and the laptop by running, e.g., in OrangePI-zero2 
