@@ -82,3 +82,4 @@ Generate a number of random data points, some are out-of-order, some are duplica
   4. Kill (-9) the database forcefully (NOT normal shutdown);
   5. Start the database again.
   6. Query the raw data, check all data points are recovered.
+  7. For all the combination of all the supported aggregators and downsamplers, query the database and make sure results match the OpenTSDB results;
