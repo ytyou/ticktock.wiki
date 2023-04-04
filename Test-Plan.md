@@ -1,6 +1,6 @@
-# Write and Query
+# 1 Normal scenarios
 
-## Write
+## 1.1 Write
 
 Generate a number of random data points, write them into the database.
 
@@ -15,7 +15,7 @@ Generate a number of random data points, write them into the database.
 
 All the supported compression methods (currently, v0, v1, v2, v3) should be tested.
 
-## Query
+## 1.2 Query
 
 1. Query the raw data, check all data points match;
 2. For all the combination of all the supported aggregators and downsamplers, query the database and make sure results match the OpenTSDB results;
@@ -33,21 +33,21 @@ All the supported compression methods (currently, v0, v1, v2, v3) should be test
 
 Some of the above tests should use dedicated query listener;
 
-# Out-of-Order Data Points
+# 2 With Out-Of-Order (OOO) Data Points
 
 Generate a number of random data points, some are out-of-order, write them into the database. Then,
 
 1. Query the raw data, check all data points match;
 2. For all the combination of all the supported aggregators and downsamplers, query the database and make sure results match the OpenTSDB results;
 
-# Duplicate Data Points
+# 3 With Duplicate Data Points
 
 Generate a number of random data points, some are out-of-order, some are duplicates, write them into the database. Then,
 
 1. Query the raw data, check all data points match;
 2. For all the combination of all the supported aggregators and downsamplers, query the database and make sure results match the OpenTSDB results;
 
-# Compaction
+# 4 With Compaction
 
   1. Generate a number of random data points, write them into the database.
   2. Query the raw data, check all data points match.
@@ -72,7 +72,7 @@ Generate a number of random data points, some are out-of-order, some are duplica
  17. For all the combination of all the supported aggregators and downsamplers,
      query the database and make sure results match the OpenTSDB results;
 
-# Recovery
+# 5 With Recovery
 
   1. Generate a small amount of random data points, write them into the database.
      Make sure the number of data points is small enough so that they are NOT
