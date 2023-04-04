@@ -18,7 +18,7 @@ All the supported compression methods (currently, v0, v1, v2, v3) should be test
 ## Query
 
 1. Query the raw data, check all data points match;
-2. 2. For all the combination of all the supported aggregators and downsamplers, query the database and make sure results match the OpenTSDB results;
+2. For all the combination of all the supported aggregators and downsamplers, query the database and make sure results match the OpenTSDB results;
 3. Query with all the combination of tags and make sure results match the OpenTSDB results;
 > * Query without tags;
 > * Query with some, but not all, tags;
