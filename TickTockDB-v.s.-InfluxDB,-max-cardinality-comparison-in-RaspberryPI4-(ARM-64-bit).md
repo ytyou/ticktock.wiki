@@ -143,7 +143,7 @@ At the load of 10k devices, InfluxDB's write bytes rate was up to 4.5MB/sec, and
 
 The max write bytes rate was about 5MB/sec for InfluxDB at the load of 15k devices. It was less than 2MB/sec most of time for TickTockDB at the load of 250k devices. 
 
-Note that we used a v30 SanDisk SD card. We tested write and read bytes rate using `dd`. They are both 21.2MB/s and 44.1MB/s, respectively. So write bytes rate was still far from saturation though IO util for InfluxDB was close to saturation. 
+Note that we used a v30 SanDisk SD card. We tested write and read bytes rate using `dd`, they are 21.2MB/s and 44.1MB/s, respectively. So write bytes rate was still far from saturation though IO util for InfluxDB was close to saturation. 
 
 ```
 ylin30@rpi4:~ $ dd if=/dev/zero of=./test bs=512k count=4096
