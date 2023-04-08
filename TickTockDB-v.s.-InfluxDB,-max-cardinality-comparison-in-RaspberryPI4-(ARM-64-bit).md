@@ -45,7 +45,7 @@ The figure shows a RaspberryPI4, a Single Board Computer (SBC) with
 * Broadcom BCM2711, Quad core Cortex-A72 (ARM v8) 64-bit SoC @ 1.8GHz, 
 * 4GB LPDDR4-3200 SDRAM, 
 * 802.11 b/g/n wireless LAN, 
-* 128GB v30 extreme SD card (SanDisk),
+* 128GB v30 extreme SD card (SanDisk), (we used exactly the same SD card in [OrangePI zero2 test](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)).)
 * OS: Debian GNU/Linux 11 (bullseye),
 * Cost: $55 in Canakit.com (board only, not including the SD card)
 
@@ -143,22 +143,23 @@ At the load of 10k devices, InfluxDB's write bytes rate was up to 4.5MB/sec, and
 
 The max write bytes rate was about 5MB/sec for InfluxDB at the load of 15k devices. It was less than 2MB/sec most of time for TickTockDB at the load of 250k devices. 
 
-Note that we used a v30 SanDisk SD card. We tested write and read bytes rate using `dd`. They are both 22.8MB/s and 22.6MB/s, respectively. So write bytes rate was still far from saturation though IO util for InfluxDB was close to staturation. 
+Note that we used a v30 SanDisk SD card. We tested write and read bytes rate using `dd`. They are both 21.2MB/s and 44.1MB/s, respectively. So write bytes rate was still far from saturation though IO util for InfluxDB was close to saturation. 
 
 ```
-ylin30@orangepizero2:~$ dd if=/dev/zero of=./test bs=512k count=4096
+ylin30@rpi4:~ $ dd if=/dev/zero of=./test bs=512k count=4096
 4096+0 records in
 4096+0 records out
-2147483648 bytes (2.1 GB, 2.0 GiB) copied, 94.256 s, 22.8 MB/s
-ylin30@orangepizero2:~$ ls -hl ./test
--rw-rw-r-- 1 ylin30 ylin30 2.0G Mar 30 03:26 ./test
-ylin30@orangepizero2:~$
-ylin30@orangepizero2:~$ sudo sysctl -w vm.drop_caches=3
+2147483648 bytes (2.1 GB, 2.0 GiB) copied, 101.088 s, 21.2 MB/s
+ylin30@rpi4:~ $
+ylin30@rpi4:~ $ ls -hl ./test
+-rw-r--r-- 1 ylin30 ylin30 2.0G Apr  8 00:47 ./test
+ylin30@rpi4:~ $ sudo sysctl -w vm.drop_caches=3
 vm.drop_caches = 3
-ylin30@orangepizero2:~$ dd if=./test of=/dev/zero bs=512k count=4096
+ylin30@rpi4:~ $ dd if=./test of=/dev/zero bs=512k count=4096
 4096+0 records in
 4096+0 records out
-2147483648 bytes (2.1 GB, 2.0 GiB) copied, 95.2138 s, 22.6 MB/s
+2147483648 bytes (2.1 GB, 2.0 GiB) copied, 48.6926 s, 44.1 MB/s
+ylin30@rpi4:~ $
 ```
 
 Both TickTockDB and InfluxDB read bytes rate were very small. We think it is because most of data were still in cache.
