@@ -1,32 +1,32 @@
 Table of Contents
 
-[1. Introduction]()
+[1. Introduction](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-RaspberryPI4-(ARM-64-bit)#1-introduction)
 
-[2. IoTDB-benchmark Introduction]()
+[2. IoTDB-benchmark Introduction](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-RaspberryPI4-(ARM-64-bit)#2-iotdb-benchmark-introduction)
 
-[3. Experiment Settings]()
+[3. Experiment Settings](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-RaspberryPI4-(ARM-64-bit)#3-experiment-settings)
 
-[4. Resource consumption comparison]()
+[4. Resource consumption comparison](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-RaspberryPI4-(ARM-64-bit)#4-max-cardinality-resource-consumption-comparison)
 
->[4.1 CPU]()
+>[4.1 CPU](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-RaspberryPI4-(ARM-64-bit)#41-cpu)
 
->[4.2 IO Util]()
+>[4.2 IO Util](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-RaspberryPI4-(ARM-64-bit)#42-io-util)
 
->[4.3 Write and read bytes rate]()
+>[4.3 Write and read bytes rate](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-RaspberryPI4-(ARM-64-bit)#43-write-and-read-bytes-rate)
 
->[4.4 Memory]()
+>[4.4 Memory](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-RaspberryPI4-(ARM-64-bit)#44-memory)
 
-[5. Response time comparison]()
+[5. Response time comparison](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-RaspberryPI4-(ARM-64-bit)#5-response-time-comparison)
 
->[5.1 Average write response time]()
+>[5.1 Average write response time](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-RaspberryPI4-(ARM-64-bit)#51-average-write-response-time)
 
->[5.2 Average read response time]()
+>[5.2 Average read response time](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-RaspberryPI4-(ARM-64-bit)#52-average-read-response-time)
 
->[5.3 P999 write response time]()
+>[5.3 P999 write response time](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-RaspberryPI4-(ARM-64-bit)#53-p999-write-response-time)
 
->[5.4 P999 read response time]()
+>[5.4 P999 read response time](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-RaspberryPI4-(ARM-64-bit)#54-p999-read-response-time)
 
-[6. Conclusion]()
+[6. Conclusion](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-RaspberryPI4-(ARM-64-bit)#6-conclusion)
 
 # 1. Introduction
 
@@ -115,7 +115,9 @@ At the load of 10k devices, the cardinality is 100k (=10k devices * 10 sensors/d
 
 The left part (in blue) is 3 tests on InfluxDB. Higher the load is, more CPU was consumed. We stopped the test of InfluxDB at 20k devices since it has already taken 22820.24 seconds (longer than the planned 6 hours/21600 seconds) to finish. There were 1917 failed operations out of 38866383 due to timeout (10s by default). Cpu.idle was 30%. We considered its max cardinality as 150k (i.e., 15k devices * 10 sensors/device).
 
-The right part (in red) is 6 tests on TickTockDB. CPU consumption is proportional to loads. We stopped the test of TickTockDB at 250k devices (i.e., 2.5M cardinality). It took 22887.38 seconds to finish. There were no failed operations but we did see some writes took longer than 10s. Cpu.idle was about 17%. Let's consider TickTockDB's max cardinality as 2M, though cpu.idle was still 40-50%.
+The right part (in red) is 6 tests on TickTockDB. CPU consumption is proportional to loads. We stopped the test of TickTockDB at 250k devices (i.e., 2.5M cardinality). It took 22887.38 seconds to finish. There were no failed operations but we did see some writes took longer than 10s. Cpu.idle was about 17%. 
+
+Note that we used sync writes in IotDB-benchmark clients. Async writes would be faster than sync according to [our evaluation](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-asynchronous-vs-synchronous-writes). We did try async instead of sync writes in IotDB-benchmark clients, the 2.5M cardinality load was finished in time. Nevertheless, let's consider TickTockDB's max cardinality as 2M.
 
 ## 4.2. IO Util
 
