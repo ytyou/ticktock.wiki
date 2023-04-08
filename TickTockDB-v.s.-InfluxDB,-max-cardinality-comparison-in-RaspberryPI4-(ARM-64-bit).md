@@ -93,7 +93,7 @@ For comparison purpose, we pick InfluxDB since it is the most popular TSDB.
 >>* We scale up loads by increasing the number of devices from 1k to 250k.
 >>* We bind each client to 100 devices (except 50 devices/client for the case of 250k devices since reads are too slow already). So we will update CLIENT_NUMBER and DEVICE_NUMBER in config.properties for each test.
 
-The above configs will simulate a list of clients collecting a list of metrics (DEVICE_NUMBER * 10 sensors per device) every 10 seconds, and sending the metrics to TickTockDB/InfluxDB. Note that we use **InfluxDB line write protocols** in both TickTockDB and InfluxDB since the protocol is more concise than both **OpenTSDB plain put protocol** and **InfluxDB v1 batch writes**. Essentially, the line write protocol can send multiple data points in just one line, e.g., you can send cpu.usr, cpu.sys, and cpu.idle of cpu 1 in host rpi in one line.
+The above configs will simulate a list of clients collecting a list of metrics (DEVICE_NUMBER * 10 sensors per device) every 10 seconds, and sending the metrics to TickTockDB/InfluxDB. Note that we use **InfluxDB line write protocol** in both TickTockDB and InfluxDB since the protocol is more concise than both **OpenTSDB plain put protocol** and **InfluxDB v1 batch writes**. Essentially, the line write protocol can send multiple data points in just one line, e.g., you can send cpu.usr, cpu.sys, and cpu.idle of cpu 1 in host rpi in one line.
 
 ```
 cpu,host=rpi,id=1 usr=10,sys=20,idle=70 1465839830000
@@ -172,7 +172,7 @@ Both TickTockDB and InfluxDB read bytes rate were very small. We think it is bec
 
 At the load of 10k devices, RSS memory of InfluxDB grew up to 415MB. TickTockDB's RSS memory was up to 105MB. TickTockDB consumes less RSS memory than InfluxDB.  
 
-With higher loads, RSS memory consumption was higher in both InfluxDB and TickTockDB. When InfluxDB reached its max cardinality (i.e., 150k=15k devices * 10 sensors/device), RSS memory was less than 884MB. Note that RaspberryPI4 has 4GB memory in total. So memory is not a bottleneck to InfluxDB. There are plenty of memory left for InfluxDB. 
+With higher loads, RSS memory consumption was higher in both InfluxDB and TickTockDB. When InfluxDB reached its max cardinality (i.e., 150k=15k devices * 10 sensors/device), RSS memory was less than 884MB. Note that RaspberryPI4 has 4GB memory in total. So memory is not the bottleneck for InfluxDB. There are plenty of memory left for InfluxDB. 
 
 TickTockDB used lots of memory. When TickTockDB reached its max cardinality (i.e., 2M=200k devices * 10 sensors/device), RSS was 2.27GB. With 2.5M cardinality, RSS of TickTockDB was 2.85GB. It is close to 4GB. Generally OS will reserve some memory and applications should not use more than half to 3/4 of total memory. We consider TickTockDB takes good advantage of memory while InfluxDB doesn't.
 
