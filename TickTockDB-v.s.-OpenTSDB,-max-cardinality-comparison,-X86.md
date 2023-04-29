@@ -108,7 +108,7 @@ The above figure shows read and write rate (bytes per second). OpenTSDB's write 
 
 We also compared the data storage size of OpenTSDB and TickTockDB. With 60k time series running for 6 hours at 10 second interval and about 90% operations are writes, there are 116,622,400 data points. The corresponding OpenTSDB storage size is 1.5GB. So in average a data point is compressed to 12.86 bytes.  Similarly, there are 7,776,720,000 data points for 4M time series. The corresponding TickTockDB data storage size is 8GB. So in average a data point is compressed to 1.03 bytes in TickTockDB.   
 
-Note that we used a v30 SanDisk SD card. We tested write and read bytes rate using `dd`, they are 89.3MB/s and 90.4MB/s, respectively. So the write rate in OpenTSDB and TickTockDB test cases are far from saturation yet.
+We tested our 5400rpm HDD write and read bytes rate using `dd`, they are 89.3MB/s and 90.4MB/s, respectively. So the write rate in OpenTSDB and TickTockDB test cases are far from saturation yet.
 
 ```
 [yi-IdeaPad ~]$ dd if=/dev/zero of=./test bs=512k count=40960
