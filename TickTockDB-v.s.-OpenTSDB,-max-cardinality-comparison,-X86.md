@@ -108,23 +108,22 @@ The above figure shows read and write rate (bytes per second). OpenTSDB's write 
 
 We also compared the data storage size of OpenTSDB and TickTockDB. With 60k time series running for 6 hours at 10 second interval and about 90% operations are writes, there are 116,622,400 data points. The corresponding OpenTSDB storage size is 1.5GB. So in average a data point is compressed to 12.86 bytes.  Similarly, there are 7,776,720,000 data points for 4M time series. The corresponding TickTockDB data storage size is 8GB. So in average a data point is compressed to 1.03 bytes in TickTockDB.   
 
-Note that we used a v30 SanDisk SD card. We tested write and read bytes rate using `dd`, they are 21.2MB/s and 44.1MB/s, respectively. 
+Note that we used a v30 SanDisk SD card. We tested write and read bytes rate using `dd`, they are 89.3MB/s and 90.4MB/s, respectively. So the write rate in OpenTSDB and TickTockDB test cases are far from saturation yet.
 
 ```
-ylin30@rpi4:~ $ dd if=/dev/zero of=./test bs=512k count=4096
-4096+0 records in
-4096+0 records out
-2147483648 bytes (2.1 GB, 2.0 GiB) copied, 101.088 s, 21.2 MB/s
-ylin30@rpi4:~ $
-ylin30@rpi4:~ $ ls -hl ./test
--rw-r--r-- 1 ylin30 ylin30 2.0G Apr  8 00:47 ./test
-ylin30@rpi4:~ $ sudo sysctl -w vm.drop_caches=3
+[yi-IdeaPad ~]$ dd if=/dev/zero of=./test bs=512k count=40960
+40960+0 records in
+40960+0 records out
+21474836480 bytes (21 GB, 20 GiB) copied, 240.49 s, 89.3 MB/s
+[yi-IdeaPad ~]$ ls -hl ./test
+-rw-rw-r-- 1 ylin30 ylin30 20G Apr 28 20:42 ./test
+[yi-IdeaPad ~]$ sudo sysctl -w vm.drop_caches=3
 vm.drop_caches = 3
-ylin30@rpi4:~ $ dd if=./test of=/dev/zero bs=512k count=4096
-4096+0 records in
-4096+0 records out
-2147483648 bytes (2.1 GB, 2.0 GiB) copied, 48.6926 s, 44.1 MB/s
-ylin30@rpi4:~ $
+[yi-IdeaPad ~]$ dd if=./test of=/dev/zero bs=512k count=40960
+40960+0 records in
+40960+0 records out
+21474836480 bytes (21 GB, 20 GiB) copied, 237.679 s, 90.4 MB/s
+[yi-IdeaPad ~]$
 ```
 
 Both TickTockDB and OpenTSDB read bytes rate were very small.
