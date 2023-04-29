@@ -80,7 +80,7 @@ In our tests, clients send a device's sensor data in one operation at every 10 s
 
 The above figures show cpu usage of OpenTSDB (in blue) and TickTockDB (in red) dockers during tests. 
 
-We used 5k, 6k, and 7k devices (corresponding to 50k, 60k, and 70k time series, respectively) for OpenTSDB, and 400k and 500k devices (4M and 5M time series, respectively) for TickTockDB. Each test is supposed to finish in 6 hours (21600 seconds). OpenTSDB finished in time with 50k and 60k time series, but took 22314 seconds with 70k time series. So we consider 70k as the max cardinality of OpenTSDB.
+We used 5k, 6k, and 7k devices (corresponding to 50k, 60k, and 70k time series, respectively) for OpenTSDB, and 400k and 500k devices (4M and 5M time series, respectively) for TickTockDB. Each test is supposed to finish in 6 hours (21600 seconds). OpenTSDB finished in time with 50k and 60k time series, but took 22314 seconds with 70k time series. So we consider 60k as the max cardinality of OpenTSDB.
 
 TickTockDB finished in time with 4M time series, but took 25587 seconds with 5M time series. So we consider 4M as the max cardinality of TickTockDB, 66x better than OpenTSDB. 
 
