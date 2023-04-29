@@ -191,8 +191,8 @@ When OpenTSDB reached its max cardinality 60k, its p999 read took 23952.48ms. Wh
 # 6. Conclusion
 
 * We compared TickTockDB with OpenTSDB on X86 (2 vCPUs, 4GB memory, 5400rpm HDD) in terms of max cardinality. Instead of using backfill scenarios, we simulated normal scenarios that a list of clients send a list of time series (100 devices per client and 10 sensors per device) at every 10 seconds interval.
-* OpenTSDB's max cardinality is 60K (i.e., 60k devices and 10 sensors/device). TickTockDB's max cardinality is 4M (i.e., 400k devices and 10 sensors/device).
-* OpenTSDB almost used all of CPU at the beginning but then dropped down to 0.5 vCPU. Its IO are still low. We think memory is on pressure for OpenTSDB due to HBase.
-* Memory is the bottleneck for TickTockDB. It leads to very high IO util if no much memory left for OS cache. CPU usage is also high which means TickTockDB balances memory and CPU resources well.
-* Data compression ratio is 12.86 and 1.03 byte/data point for OpenTSDB and TickTockDB, respectively. 
-* OpenTSDB's read and write response times are much higher than TickTockDB's, no matter average or P999.
+* OpenTSDB's max cardinality was 60K (i.e., 6k devices and 10 sensors/device). TickTockDB's max cardinality was 4M (i.e., 400k devices and 10 sensors/device).
+* OpenTSDB almost used all of CPU at the beginning but then dropped down to 0.5 vCPU. IO utils were still low. Memory was on pressure for OpenTSDB due to HBase and Java.
+* Memory was the bottleneck for TickTockDB. It lead to very high IO util since no much memory was left for OS cache. CPU usage was also high. It indicated that TickTockDB balanced memory and CPU resources well.
+* Data compression ratio was 12.86 and 1.03 byte/data point for OpenTSDB and TickTockDB, respectively. 
+* OpenTSDB's read and write response times were much higher than TickTockDB's, no matter average or P999.
