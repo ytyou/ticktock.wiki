@@ -1,32 +1,32 @@
 Table of Contents
 
-[1. Introduction]()
+[1. Introduction](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-max-cardinality-comparison,-X86#1-introduction)
 
-[2. IoTDB-benchmark Introduction]()
+[2. IoTDB-benchmark Introduction](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-max-cardinality-comparison,-X86#2-iotdb-benchmark-introduction)
 
-[3. Experiment Settings]()
+[3. Experiment Settings](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-max-cardinality-comparison,-X86#3-experiment-settings)
 
-[4. Resource consumption comparison]()
+[4. Resource consumption comparison](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-max-cardinality-comparison,-X86#4-max-cardinality-resource-consumption-comparison)
 
->[4.1 CPU]()
+>[4.1 CPU](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-max-cardinality-comparison,-X86#41-cpu)
 
->[4.2 IO Util]()
+>[4.2 IO Util](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-max-cardinality-comparison,-X86#42-io-util)
 
->[4.3 Write and read bytes rate]()
+>[4.3 Write and read bytes rate](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-max-cardinality-comparison,-X86#43-write-and-read-bytes-rate)
 
->[4.4 Memory]()
+>[4.4 Memory](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-max-cardinality-comparison,-X86#44-memory)
 
-[5. Response time comparison]()
+[5. Response time comparison](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-max-cardinality-comparison,-X86#5-response-time-comparison)
 
->[5.1 Average write response time]()
+>[5.1 Average write response time](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-max-cardinality-comparison,-X86#51-average-write-response-time)
 
->[5.2 Average read response time]()
+>[5.2 Average read response time](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-max-cardinality-comparison,-X86#52-average-read-response-time)
 
->[5.3 P999 write response time]()
+>[5.3 P999 write response time](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-max-cardinality-comparison,-X86#53-p999-write-response-time)
 
->[5.4 P999 read response time]()
+>[5.4 P999 read response time](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-max-cardinality-comparison,-X86#54-p999-read-response-time)
 
-[6. Conclusion]()
+[6. Conclusion](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-max-cardinality-comparison,-X86#6-conclusion)
 
 # 1. Introduction
 
