@@ -195,4 +195,4 @@ When OpenTSDB reached its max cardinality 60k, its p999 read took 23952.48ms. Wh
 * OpenTSDB almost used all of CPU at the beginning but then dropped down to 0.5 vCPU. IO utils were still low. Memory was on pressure for OpenTSDB due to HBase and Java.
 * Memory was the bottleneck for TickTockDB. It lead to very high IO util since no much memory was left for OS cache. CPU usage was also high. It indicated that TickTockDB balanced memory and CPU resources well.
 * Data compression ratio was 12.86 and 1.03 byte/data point for OpenTSDB and TickTockDB, respectively. 
-* OpenTSDB's read and write response times were much higher than TickTockDB's, no matter average or P999.
+* OpenTSDB's read and write response times were much higher than TickTockDB's. For example, P999 write response time was 264.67ms (OpenTSDB with 60k cardinality) v.s. 62.16ms (TickTockDB with 4M cardinality).
