@@ -2,7 +2,8 @@
 >## 1.1 [Docker demo](https://github.com/ytyou/ticktock/wiki/Docker-Demo)
 >## 1.2 [Success Stories](https://github.com/ytyou/ticktock/wiki/Success-Stories)
 
-# 2. [User Guide](https://github.com/ytyou/ticktock/wiki/User-Guide), 2.1 [Usage Examples](https://github.com/ytyou/ticktock/wiki/Usage-Examples)
+# 2. [User Guide](https://github.com/ytyou/ticktock/wiki/User-Guide)
+>## 2.1 [Usage Examples](https://github.com/ytyou/ticktock/wiki/Usage-Examples)
 
 # 3. [Developer Guide](https://github.com/ytyou/ticktock/wiki/Developer-Guide)
 
@@ -11,8 +12,8 @@
 >## 4.2 [TickTock on RaspberryPI (ARM 32bit)](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit))
 >## 4.3 [Scalability in Terms of CPU Number](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-Scalability-in-Terms-of-CPU-Number)
 >## 4.4 [Async v.s. sync writes](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-asynchronous-vs-synchronous-writes)
->## 4.5 TickTockDB v.s. InfluxDB: 
->## a) PI-0-w ([1](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)), [2](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2)), b) [OrangePI-zero2](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)), c) [RaspberryPI4](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-RaspberryPI4-(ARM-64-bit))
+>## 4.5 TickTockDB v.s. InfluxDB: a) PI-0-w ([1](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)), [2](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2)), b) [OrangePI-zero2](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)), c) [RaspberryPI4](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-RaspberryPI4-(ARM-64-bit))
+
 >## 4.6 TickTockDB v.s. OpenTSDB: [x86](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-max-cardinality-comparison,-X86)
 
 # 5. [Releases](https://github.com/ytyou/ticktock/wiki/Releases)
