@@ -1,38 +1,42 @@
 Table of Contents
 
-[1. Introduction]()
+[1. Introduction](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86#1-introduction)
 
-[2. IoTDB-benchmark Introduction]()
+[2. IoTDB-benchmark Introduction](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86#2-iotdb-benchmark-introduction)
 
-[3. Experiment Settings]()
+[3. Experiment Settings](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86#3-experiment-settings)
 
-[4. 2K cardinality, OpenTSDB v.s. TickTockDB]()
->[4.1 Throughput]()
+[4. 2K cardinality, OpenTSDB v.s. TickTockDB](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86#4-2k-cardinality-opentsdb-vs-ticktockdb)
 
->[4.2 Response time]()
+>[4.1 Throughput](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86#41-throughput)
 
->[4.3 CPU]()
+>[4.2 Response time](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86#42-response-time)
 
->[4.4 IO Util]()
+>[4.3 CPU](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86#43-cpu)
 
->[4.5 Write bytes rate]()
+>[4.4 IO Util](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86#44-io-util)
 
->[4.6 Memory]()
+>[4.5 Write bytes rate](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86#45-write-bytes-rate)
 
-[5. 100K cardinality, TickTockDB only]()
->[5.1 Throughput]()
+>[4.6 Memory](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86#46-memory)
 
->[5.2 Response time]()
+>[4.7 Summary](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86#47-summary)
 
->[5.3 CPU]()
+[5. 100K cardinality, TickTockDB only](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86#5-100k-cardinality-ticktockdb-only)
 
->[5.4 IO Util]()
+>[5.1 Throughput](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86#51-throughput)
 
->[5.5 Write bytes rate]()
+>[5.2 Response time](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86#52-response-time)
 
->[5.6 Memory]()
+>[5.3 CPU](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86#53-cpu)
 
-[6. Conclusion](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-max-cardinality-comparison,-X86#6-conclusion)
+>[5.4 IO Util](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86#54-io-util)
+
+>[5.5 Write bytes rate](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86#55-write-bytes-rate)
+
+>[5.6 Memory](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86#56-memory)
+
+[6. Conclusion](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86#6-conclusion)
 
 # 1. Introduction
 
