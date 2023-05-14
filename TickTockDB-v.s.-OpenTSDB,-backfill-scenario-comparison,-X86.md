@@ -92,7 +92,7 @@ With OpenTSDB default write format(i.e., Json), OpenTSDB write throughput is 696
 ## 4.2 Response time
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/2c4g/0.11.7/backfill/wo/resptime.2kcardinality.jpg" alt="Write response time">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/2c4g/0.11.7/backfill/wo/resptime.2kcardinality.jpg" alt="Write response time" width="600">
 </p>  
 
 If write requests are in Json format, OpenTSDB response time per request is 28.59ms while TickTockDB 2.77ms in average. P999 response time of OpenTSDB and TickTockDB are 2721.13ms (out of figure boundary) and 13.99ms, respectively.
@@ -137,9 +137,9 @@ TickTockDB is a single process. With 2k cardinality, it consumed very little RSS
 
 ## 4.7 Summary
 
-OpenTSDB is much more heavyweight than TickTockDB, in terms of CPU, memory, and IO resources. In backfill cases, CPU is the bottleneck. To OpenTSDB, memory is also a bottleneck. TickTockDB didn't use all CPUs in case of put and line format. We believe it was because our benchmark clients didn't send requests fast enough to saturate CPUs.
+OpenTSDB is much more heavyweight than TickTockDB, in terms of CPU, memory, and IO resources. In backfill cases, CPU is the bottleneck. To OpenTSDB, memory is also a bottleneck. TickTockDB didn't use all CPUs in the cases of put and line format. We believe it was because our benchmark clients didn't send requests fast enough to saturate CPUs.
 
-So in next section we will increase workloads by using higher cardinality (100k=10k devices * 10 sensors/device), and more data points in one write request (50 instead of 10). 
+So in next section we will increase workloads by using higher cardinality (100k=10k devices * 10 sensors/device), and more data points in one write request (50 instead of 10). We don't test OpenTSDB anymore since OpenTSDB can't sustain such loads.
 
 # 5. 100K cardinality, TickTockDB only
 
@@ -148,12 +148,16 @@ So in next section we will increase workloads by using higher cardinality (100k=
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/2c4g/0.11.7/backfill/wo/throughput.100kcardinality.jpg" alt="Write throughput" width="600">
 </p>
- 
+
+With higher cardinality and more data points in one request, throughput is higher. when requests are in Json format, the throughput is 1,430,167 data points/sec, compared with 688,141 in case 1 (2k cardinality, 10 data points/request) above. When requests are in line format, the throughput is increased the most. They are 3,016,147 and 824,698 data points/sec for case 2 (100k cardinality and 50 data points/request) and case 1, respectively. We think it is because case 2 completely uses all CPU resources, as shown in the CPU figure later. Throughput of Put format is in between Json and line format. 
+
 ## 5.2 Response time
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/2c4g/0.11.7/backfill/wo/resptime.100kcardinality.jpg" alt="Write response time">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/2c4g/0.11.7/backfill/wo/resptime.100kcardinality.jpg" alt="Write response time" width="600">
 </p>  
+
+Response time pattern is similar between case 1 and case 2. The largest average response time is Json format. The smallest average time is line format. P999 response time is the other way around.
 
 ## 5.3 CPU 
 
@@ -161,12 +165,15 @@ So in next section we will increase workloads by using higher cardinality (100k=
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/2c4g/0.11.7/backfill/wo/cpu.100kcardinality.jpg" alt="cpu">
 </p>  
 
-## 5.4 IO Util
+Now let's look at CPU usage. All three tests in Json, put, line format use almost 200% CPU in 2vCPU docker. Line format might have a little room left but we consider CPU saturated already. It is clear to us that, in case 1, TickTockDB did not reach max throughput yet with put and line format since clients didn't send request fast enough. With higher cardinality and more data points per request, TickTockDB can achieve higher throughput. The highest is about 3M data point/second when writes are in line format.     
 
+## 5.4 IO Util
 
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/2c4g/0.11.7/backfill/wo/ioutil.100kcardinality.jpg" alt="IO util">
 </p>  
+
+Similar to case 1, IO util is very low. Please note the spike (color blue) is caused by data verification after tests. We inspected data to make sure that data points were consistent with what the benchmark inserted.
 
 ## 5.5 Write bytes rate
 
@@ -174,13 +181,20 @@ So in next section we will increase workloads by using higher cardinality (100k=
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/2c4g/0.11.7/backfill/wo/writebytes.100kcardinality.jpg" alt="Write bytes rate">
 </p>  
 
+Similar to case 1, IO write rate is very low. 
+
 ## 5.6 Memory
 
 <p align="center">
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/2c4g/0.11.7/backfill/wo/mem.100kcardinality.jpg" alt="RSS Memory">
 </p>  
 
+Similar to case 1, RSS memory is very low. 
 
 # 6. Conclusion
 
-* We compared TickTockDB with OpenTSDB on X86 (2 vCPUs, 4GB memory, 5400rpm HDD) in backfill scenarios. 
+* We compared TickTockDB with OpenTSDB on X86 (2 vCPUs, 4GB memory, 5400rpm HDD) using backfill scenarios in which clients write data to TickTockDB back to back in three formats (i.e., Json, put, line) through HTTP.
+* In case 1 (2k cardinality, 10 data points/request), the throughputs of OpenTSDB and TickTockDB are 69,685 and 688,141 data points/second, respectively, in Json format. TickTockDB can reach 824,698 data points/second with line format. 
+* In case 2 (100k cardinality, 50 data points/request), TickTockDB can reach 3M data points/second with line format, as CPUs resource are completely taken advantage of.
+* In both cases, the bottleneck is CPU for both OpenTSDB and TickTockDB. Memory is also another bottleneck to OpenTSDB. 
+* We suggest to use Influx-line format in TickTockDB, as it is more efficient than the other two formats, hence higher throughput and lower response time in average. 
