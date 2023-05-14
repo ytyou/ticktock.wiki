@@ -14,6 +14,6 @@
 >## 4.4 [Async v.s. sync writes](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation:-asynchronous-vs-synchronous-writes)
 >## 4.5 TickTockDB v.s. InfluxDB: a) PI-0-w ([1](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-Wireless-(ARMv6,-32bit-OS)), [2](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2)), b) [OrangePI-zero2](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-OrangePI-zero2-(ARM-64-bit)), c) [RaspberryPI4](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-RaspberryPI4-(ARM-64-bit))
 
->## 4.6 TickTockDB v.s. OpenTSDB: [x86](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-max-cardinality-comparison,-X86)
+>## 4.6 TickTockDB v.s. OpenTSDB, x86, [cardinality](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-max-cardinality-comparison,-X86), [throughput](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86)
 
 # 5. [Releases](https://github.com/ytyou/ticktock/wiki/Releases)
