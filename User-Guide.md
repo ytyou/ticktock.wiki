@@ -104,6 +104,9 @@ ylin30@raspberrypi:~/ticktock $ sudo vim /etc/security/limits.conf
 ylin30           soft    nofile          1048576
 ylin30           hard    nofile          1048576
 # End of file
+ylin30@raspberrypi:~/ticktock $ sudo vim /etc/sysctl.conf
+# Add this line
+fs.file-max=1048576
 ylin30@raspberrypi:~/ticktock $ sudo shutdown -r now
 ```
 
