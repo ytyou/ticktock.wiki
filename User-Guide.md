@@ -107,6 +107,7 @@ ylin30           hard    nofile          1048576
 ylin30@raspberrypi:~/ticktock $ sudo vim /etc/sysctl.conf
 # Add this line
 fs.file-max=1048576
+fs.nr_open = 1048576
 ylin30@raspberrypi:~/ticktock $ sudo shutdown -r now
 ```
 
