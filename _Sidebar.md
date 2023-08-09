@@ -16,4 +16,4 @@
 
 >## 4.6 TickTockDB v.s. OpenTSDB on x86 : [cardinality](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-max-cardinality-comparison,-X86), [throughput](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-OpenTSDB,-backfill-scenario-comparison,-X86)
 
-# 5. [Releases](https://github.com/ytyou/ticktock/wiki/Releases)
+# 5. [FAQ](https://github.com/ytyou/ticktock/wiki/FAQ)
