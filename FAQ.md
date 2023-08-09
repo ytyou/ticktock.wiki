@@ -12,4 +12,4 @@
 
 4. What collector agents are supported?
 
-> TCollector (OpenTSDB default agent), Telegraf (InfluxDB default agent), StatsD  
+> TCollector (OpenTSDB default agent), Telegraf (InfluxDB default agent), StatsD, collectD 
