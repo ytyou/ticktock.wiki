@@ -6,7 +6,7 @@
 
 > No, only numerical values are supported. But you can use string and boolean in tag values.
 
-3. Does TT support Http pipelining as OpenTSDB?
+3. Does TT support HTTP pipelining as OpenTSDB?
 
 > No. You can use TCP as a workaround.
 
