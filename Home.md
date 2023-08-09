@@ -13,4 +13,4 @@
 
 # 6. [Performance Benchmarks](https://github.com/ytyou/ticktock/wiki/Performance-Benchmarks)
 
-# 7. [Releases](https://github.com/ytyou/ticktock/wiki/Releases)
+# 7. [FAQ](https://github.com/ytyou/ticktock/wiki/FAQ)
