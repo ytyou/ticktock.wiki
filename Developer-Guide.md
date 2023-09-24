@@ -18,11 +18,11 @@ Once you are inside the Docker container, you can find the TickTock source code 
 
     /home/ticktock/src/ticktock
 
-The code may not be up-to-date. To get the latest code, and build it, do
+The code may not be up-to-date. To get the latest code, and build it with appropriate Makefile, **e.g., on ubuntu/debian**, do
 
     cd /home/ticktock/src/ticktock
     git pull
-    make all
+    make -f Makefile.ubuntu clean all 
 
 ## 1.3. Running Tests
 
