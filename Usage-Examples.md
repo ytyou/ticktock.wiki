@@ -187,6 +187,8 @@ Also note the backslash in `\{` and `\}` are escape chars for curl commands in t
         res = requests.get(url)
 `````
 
+Also note that there is no `&` in between `m=avg:testM1` and `\{host=foo\}'`. If you add a `&` in between, then anything after `&` won't be considered as part of query parameters `m=aggregator:downsampler:metric{tag1=val1,tag2=val2...}`. The results would be like no tags is specified.
+
 ## 2.6 READ a metric cpu.usr with downsample aggregator 
 
     curl -v 'http://localhost:6182/api/query?start=1600000000&end=1600000060&m=avg:1m-avg:cpu.usr'
