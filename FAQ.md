@@ -25,3 +25,13 @@
 6. `Too many opened files`
 
 > If you see `Too many opened files` error in the log, or TT simply crashed due to too many opened files, please increase your `nofile` limit. For details, please read [increasing nofile in ulimit](https://github.com/ytyou/ticktock/wiki/User-Guide#11-runtime-requirements) in User Guide.
+
+7. Why header files are so big and data files are so small?
+
+> It is likely because the number of time series (i.e., cardinality) in your environment is very small and the default config `tsdb.page.count=32768` is not appropriate to your cases. 
+
+> The size of a data file is determined by your real data size in a TSDB (one per day). A data file can hold from 1 to `tsdb.page.count` pages. If you have a small amount of data, the data file size will be small. If you have a large amount of data to fit into `tsdb.page.count` pages, a new data file will be created. 
+
+> However, the size of a header file is predetermined by `tsdb.page.count` instead of your real data size. Even if you don't have many time series or data points, the size of a header file is the same. Some disk spaces will be wasted. 
+
+> So if your cardinality is very small, we suggest you to update `tsdb.page.count` to an appropriate number (e.g., a 10 multiple of your cardinality).
