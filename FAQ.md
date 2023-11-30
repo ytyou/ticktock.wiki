@@ -20,7 +20,7 @@
 ` 2023-11-30 11:50:58.307 [ERROR] [main] Failed to bind to any network interfaces, errno=98`.
 > It means ports (default 6180-6183) used by TT are occupied. It is very likely because 
 > * another TT is running in the same host. [Solution: Stop it.]
-> * or, a previous TT just exited ungracefully (killed) seconds ago. [Solution: wait for a while, or add `-r` in starting command, e.g., `bin/tt -c conf/tt.conf -r`]
+> * or, a previous TT just exited ungracefully (killed) seconds ago. OS network manager doesn't release the ports for immediately use yet.  [Solution: wait for a while, or add `-r` in starting command, e.g., `bin/tt -c conf/tt.conf -r`]
 
 6. `Too many opened files`
 
