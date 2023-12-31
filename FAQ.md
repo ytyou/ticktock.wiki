@@ -36,9 +36,9 @@
 
 > So if your cardinality is very small, we suggest you to update `tsdb.page.count` to an appropriate number (e.g., a 10 multiple of your cardinality).
 
-8. Why `ticktock.meta` files suddenly grow too big?
+8. Why index files suddenly grow too big?
 
-> The size of `ticktock.meta` is determined by number of time series. The symptom normally means the number of time series grows rapidly. 
+> The size of index files is determined by number of time series. The symptom normally means the number of time series grows rapidly. 
 
 > If this is not the case, then it might be caused by corrupted `ticktock.meta` files in your data dir. Please check the `ticktock.meta` file. The corruption of the meta might be due to some write requests in bad formats in either Opentsdb put protocol or Influx line protocol. We trust clients to send requests in correct formats. If not, clients should have found them during testing. 
 
