@@ -335,8 +335,16 @@ impact on performance.
 # 3. Writing Data to TickTock
 
 Use OpenTSDB's official [TCollector](https://github.com/OpenTSDB/tcollector),
-or [collectd](https://collectd.org/)'s write_tsdb plugin, or any other agent that is compatible with OpenTSDB.
+or [collectd](https://collectd.org/)'s write_tsdb plugin, or InfluxDB's [Telegraf](https://www.influxdata.com/time-series-platform/telegraf/), or any other agent that is compatible with OpenTSDB.
 Remember to change the port number from 4242 to 6181 (or whatever port number you are using).
+
+```diff
+! WARNING: (At least until v0.12.1-beta)
+
+! Please make sure your write requests are in correct formats of Opentsdb put protocol or Influx line protocol.
+! We trust clients to send requests in correct formats. If not, clients should have found them during testing. 
+! The consequence of write requests in weird formats might result TickTockDB's meta data in bad states and crashing TickTockDB.
+```
 
 ## 3.1 Using TCollector
 
