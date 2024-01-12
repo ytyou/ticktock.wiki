@@ -43,3 +43,10 @@
 > If this is not the case, then it might be caused by corrupted `ticktock.meta` files in your data dir. Please check the `ticktock.meta` file. The corruption of the meta might be due to some write requests in bad formats in either Opentsdb put protocol or Influx line protocol. We trust clients to send requests in correct formats. If not, clients should have found them during testing. 
 
 > At least until v0.12.1-beta, the consequence of write requests in weird formats might result TickTockDB's meta data in bad states and crashing TickTockDB. We plan to add more protections in the future releases after v0.12.1-beta.
+
+9. Why Grafana (v10.2.3) doesn't show any metrics in 'Metric Name' dropped-down input box? 
+
+> Grafana v10.2.3 doesn't call TT with correct parameters if the input box is empty. It is supposed to ask TT for all metrics by API `/api/suggest?type=metric&q=&max=1000` (note the parameter `q=`). But it sends `q=cpu`, which refers to metrics with the `cpu` prefix. If there is no such metrics in TT, its response will be empty.
+
+> Please refer to [Issue #65](https://github.com/ytyou/ticktock/issues/65).
+
