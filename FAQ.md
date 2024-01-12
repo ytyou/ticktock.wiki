@@ -36,6 +36,8 @@
 
 > So if your cardinality is very small, we suggest you to update `tsdb.page.count` to an appropriate number (e.g., a 10 multiple of your cardinality).
 
+> Please refer to [Issue #62](https://github.com/ytyou/ticktock/issues/62).
+
 8. Why index files suddenly grow too big?
 
 > The size of index files is determined by number of time series. The symptom normally means the number of time series grows rapidly. 
@@ -43,6 +45,8 @@
 > If this is not the case, then it might be caused by corrupted `ticktock.meta` files in your data dir. Please check the `ticktock.meta` file. The corruption of the meta might be due to some write requests in bad formats in either Opentsdb put protocol or Influx line protocol. We trust clients to send requests in correct formats. If not, clients should have found them during testing. 
 
 > At least until v0.12.1-beta, the consequence of write requests in weird formats might result TickTockDB's meta data in bad states and crashing TickTockDB. We plan to add more protections in the future releases after v0.12.1-beta.
+
+> Please refer to [Issue #64](https://github.com/ytyou/ticktock/issues/64).
 
 9. Why Grafana (v10.2.3) doesn't show any metrics in 'Metric Name' dropped-down input box? 
 
