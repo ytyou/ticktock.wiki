@@ -60,8 +60,8 @@ The quickest way to get TickTock up and running is to run TickTock inside a Dock
 
 To run TickTock, you will need,
 
-> * A Linux system (e.g. Ubuntu, CentOS, etc.). We tested both Ubuntu and CentOS. Other Linux systems are not tested yet.
-> * glibc 2.17 or up
+> * A Linux system (e.g. Ubuntu, CentOS, RaspberryPI OS Buster & Bullseye, etc). We tested both Ubuntu, CentOS, RPI. Other Linux systems are not tested yet.
+> * glibc 2.28 or up (Buster/Bullseye with 2.28 or higher are tested)
 > * zlib 1.2.11 or up
 
 Here's the list of shared object dependencies, from `ldd`.
