@@ -127,7 +127,7 @@ before running it.
 
 1. Download package here: 
 
-* Raspberry PI (ARMv6 32 bit): [ticktock.0.11.0-rpi-32bit.tar.gz](https://github.com/ylin30/ticktock-wiki/blob/master/binaries/ticktock.0.11.1-rpi-32bit.tar.gz)
+* Raspberry PI (ARMv7 32 bit): [ticktock.0.12.1-beta-glibc2.28-armv7l.tar.gz](https://github.com/ytyou/ticktock/releases/download/v0.12.1/ticktockdb-0.12.1-beta-glibc2.28-armv7l.tar.gz)
 * Raspberry PI (ARMv6 64 bit): [TBD]()
 * Ubuntu (X86 64bit): [TBD]()
 * Centos (X86 64bit): [TBD]()
