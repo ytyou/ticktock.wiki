@@ -50,7 +50,7 @@ ylin30@rpi4:~/ticktock $ ls ./data
 ylin30@rpi4:~/ticktock $ mv ./data /tmp/data.0.12.2
 ```
 
-2. [Download]() or build the v0.12.2 inspect binary and keep it as `<inspect binary>, e.g., /home/ylin30/inspect.0.12.2.arm.64bit`.
+2. [Download](https://github.com/ylin30/ticktock-wiki/tree/master/binaries/inspect) or build the v0.12.2 inspect binary and keep it as `<inspect binary>, e.g., /home/ylin30/inspect.0.12.2.arm.64bit`.
 
 3. Install `nc` (e.g., `sudo apt install netcat` in ubuntu) if not installed yet;
 
