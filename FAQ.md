@@ -1,6 +1,9 @@
 1. What is the latest release?
 
-> TickTockDB(TT in short) is being actively optimized. The latest version is v0.12.1-beta released on 7/30/2023. 
+> TickTockDB(TT in short) is being actively optimized. The latest version is **v0.20.0-beta** released on 4/21/2024.
+
+> _**Warning:** This release is **NOT backwards compatible** with previous releases. If you need to migrate existing data, please see [this wiki page](https://github.com/ytyou/ticktock/wiki/How-to-migrate-data-from-old-versions-to-new-one%3F) for instructions.
+This release contains query optimizations. It makes querying data for a long period of time faster._
 
 2. Does TT support string and boolean values as InfluxDB?
 
