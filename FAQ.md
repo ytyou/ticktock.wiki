@@ -60,7 +60,12 @@ This release contains query optimizations. It makes querying data for a long per
 # 10. Do we have to gracefully shutdown TT? 
 
 > We **STRONGLY** suggest you to gracefully shutdown TT by calling `<ticktock>/admin/stop.sh`, although TT can still survives with `kill -9` or host losing power suddenly. Without graceful shutdown, TT may lose data up to 5 minutes (default) in caches. 
-
+```
+ylin30@pi5:~/ticktock $ ./admin/stop.sh
+Exiting now.
+ylin30@pi5:~/ticktock $ Start shutdown process...
+Shutdown process complete
+```
 > Besides, it might lose some settings not flushed to files yet. E.g., in v0.20.0, if data are rolled up manually by `<ticktock>/admin/rollup.sh`, you must gracefully shutdown TT in order to update configs such that the newly rolled up data can work.
 
 # 11. How is query performance improved since v0.20.0?
