@@ -154,6 +154,18 @@ Note that the default data dir is `./data` and log dir is `./log`. You may also 
 
        pi@raspberrypi:~/tmp/ticktock $ bin/tt -c conf/tt.conf --tsdb.timestamp.resolution millisecond --tsdb.data.dir /tmp
 
+5. Gracefully stop ticktock:
+
+We **STRONGLY** suggest to **gracefully shutdown ticktock** using `<ticktock>/admin/stop.sh`, although TT can still survives with `kill -9` or host losing power suddenly. Without graceful shutdown, TT may lose data up to 5 minutes (default) in caches. Besides, there might be some loss of in-memory settings critical to TT.
+
+```
+ylin30@pi5:~/ticktock $ ./admin/stop.sh
+Exiting now.
+ylin30@pi5:~/ticktock $ Start shutdown process...
+Shutdown process complete
+
+[1]+  Done                    ./bin/tt -c conf/tt.conf --tsdb.timestamp.resolution millisecond --http.server.port 6182,6183
+```
 
 ## 1.4 Compile TickTock from Source
 
