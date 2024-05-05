@@ -57,11 +57,6 @@ The figure shows a RaspberryPI5, a Single Board Computer (SBC) with
 * OS: Raspbian 12 (bookworm),
 * Cost: $80 in Canakit.com (board only, not including the SD card)
 
-<p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi4/0.11.6/cardinality/rw19/rpi4.jpg" alt="RPI4 single board computer" width="500">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/orangepi0/0.11.5/cardinality/rw19/sdcard.jpg" alt="SanDisk" width="350">
-</p>
-
 We run IoTDB-benchmark on an Ubuntu laptop with 12 cores AMD Ryzen5 5600H cpu, 20GB of memory. We try to minimize network bottleneck by connecting the laptop with the RaspberryPI4 by a network cable directly. We assign static IPs to RaspberryPI5 and the laptop by running, e.g., in RaspberryPI5 
 
 ```
@@ -101,7 +96,7 @@ For comparison purpose, we pick InfluxDB since it is the most popular TSDB, and 
 >* 1 data point/minute
 * The above configs will simulate a list of clients collecting data points (DEVICE_NUMBER * 10 sensors per device, 1 data point per minute per sensor), and sending them to TickTockDB/InfluxDB back to back, as called backfill scenarios. 
 * For TT, we backfilled 5 years of data.
-* For InfluxDB, we only backfilled 6 months of data simply because it took too long (5 days to backfill 6 months of data) due to low throughput of InfluxDB. 
+* For InfluxDB, we only backfilled 6 months of data simply because it took too long (6 days to backfill 6 months of data) due to low throughput of InfluxDB. We also have to reduce the devices from 10K to 1k. We think InfluxDB must perform better with smaller cardinality since it uses much less disks. Nevertheless, TT still beats InfluxDB in this case.  
 * We measure how much time it takes to query 1 metric, which has 100 sensors (i.e.,time series) =10 devices * 10 sensors/device, in different settings, e.g., different downsamplings (30m-avg, 12h-avg, 1d-avg) and different time range (e.g., 1 month to 5 years).
 
 # 4. TT v0.20.0 Query performance
@@ -116,7 +111,7 @@ One of example query is as:
 
 For those who are not familiar with TT's APIs (i.e., OpenTSDB's APIs), let me explain it. The query above is meant to return the average (i.e., `avg:`) values of all time series of metric `g2_73` from `start=1420070400` (i.e., 01/01/2015-00:00:00z) to `end=1422748800` (i.e., (i.e., 02/01/2015-00:00:00z). The `1d-avg` means that all data points of one time series (i.e., sensor) within each day are downsampled to one data point with an average value.
 
-Notice there are 100 time series (i.e., 10 devices * 10 sensors/device) in one metric and 1000 metrics (i.e., 1000 groups) in our experimental setup. The total size of 5 year data in disk is 339GB.
+Notice there are 100 time series (i.e., 10 devices * 10 sensors/device) in one metric and 1000 metrics (i.e., 1000 groups) in our experimental setup. The total size of 5 year data in disk is 339GB, which almost exhausts the capacity of the 512GB MicroSD card. We will test higher cardinality in X86 which can plugin much higher capacity disks in the future.
 
 ```
 ylin30@pi5:~/ticktock $ du -hl -d 1 ./data
@@ -135,7 +130,7 @@ ylin30@pi5:~/ticktock $
 In order to avoid data already cached in OS, we reboot RPI5 before tests. For each data point in the following graphs, we run 6 queries to get low, high and average response time. Each time we use a different metric name (i.e., g2_73 in the example above) to avoid data in cache.
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi4/0.11.6/cardinality/rw19/cpu.idle.jpg" alt="CPU idle">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi5/v0.20.0/TTDataNotCached.jpg" alt="TT data not cached">
 </p>
 
 The figure above shows 3 lines, representing downsample granularities of 30-minutes average (30m-avg), 12-hour average (12h-avg), and 1-day average (1d-avg). In all 3 lines, query response time is almost linearly scaled based on query time range. The longer range of a query it is, the longer it takes, linearly. 
@@ -151,7 +146,7 @@ The figure shows that the data rollup feature is very effective to help reduce q
 ## 4.2 Data already cached
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi4/0.11.6/cardinality/rw19/cpu.idle.jpg" alt="CPU idle">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi5/v0.20.0/TTDataCached.jpg" alt="TT data cached">
 </p>
 
 The figure above shows query response time when data are already cached. We repeated a query multiple times and measure its response time in runs other than the first one. The pattern of the graphs is similar to the pattern in case of data not cached, i.e.,  
@@ -163,14 +158,31 @@ One noticeable symptom is that a query is much faster if its data are already in
 
 ## 4.3 Comparison of data not cached and already cached
 
+### 4.3.1 30m-avg
+
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi4/0.11.6/cardinality/rw19/cpu.idle.jpg" alt="CPU idle">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi5/v0.20.0/TT30m-avg.jpg" alt="TT 30m-avg">
 </p>
 
 The above figure compares 30m-avg queries with and without data in cache. For example, to query 1 year of data, it takes 19.34 seconds if no data in cache versus 3.36 seconds if data already in cache. Obviously it is much faster if its data are already in cache. We can assume it takes 15.98(=19.34-3.36) seconds to load data from a disk, ideally. So we can conclude that the majority response time of a query is spent in disk IO instead of computing in CPU. The data rollup feature is effective to query simply because it reduces data size and thus IO time.   
 
 Note that 30m-avg queries do not use the data rollup feature yet since its downsample granularity is smaller than 1 hour. But a query is fast enough if its data are already in cache, especially when query range is not too long, e.g., 3.36 sec for 1 year and 6.61 sec for 2 years. However, notice that to query 5 years of data, it takes 86.20 seconds, similar to the case of data not cached. We think the reason is that 5 years of data is too large to be kept in cache. OS is opt to discard the data from cache. Thus, there is not difference in response time even if a query is repeated. Its data will have to be read from disks upon each time.
 
+### 4.3.2 12h-avg
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi5/v0.20.0/TT12h-avg.jpg" alt="TT 12h-avg">
+</p>
+
+We have already known that, with 12h-avg downsampler, TT executes queries very fast even when data are not cached. For example, it takes only 2.84 second to query 5 years of data in average. When data are in cache, TT performs even better, only 0.54 seconds in average. 
+
+### 4.3.3 1d-avg
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi5/v0.20.0/TT1d-avg.jpg" alt="TT 1d-avg">
+</p>
+
+With 1d-avg downsampler, it is similar to 12h-avg. The data points are all less than half a second. Since queries are too fast, their low and high response time are in wider range relatively than 12h-avg and 30m-avg.
 
 # 5. InfluxDB v2 Query performance
 
@@ -179,7 +191,7 @@ Similar to TT, we present you two scenarios of InfluxDB, data not cached and dat
 ## 5.1 Data not cached
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi4/0.11.6/cardinality/rw19/cpu.idle.jpg" alt="CPU idle">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi5/v0.20.0/InfluxdbDataNotCached.jpg" alt="Influxdb data not cached">
 </p>
 
 Similar to TT, 30m-avg is the slowest and 1d-avg is the fastest. 12h-avg is very closed to 1d-avg. For example, to query 6 months of data, it takes 12h-avg and 1d-avg 3.60 and 3.10 seconds, respectively, while it take 30m-avg 20.59 seconds, much longer than 12-avg and 1d-avg. 
@@ -189,7 +201,7 @@ Query response time is linear scale to query range in 12h-avg and 1d-avg. It tak
 ## 5.2 Comparison of data not cached and already cached
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi4/0.11.6/cardinality/rw19/cpu.idle.jpg" alt="CPU idle">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi5/v0.20.0/Influxdb12h-avg.jpg" alt="Influxdb 12h-avg">
 </p>
 
 We find that data cached or not does not make any difference to query response time in InfluxDB v2. We show you the 12h-avg case as an example in the figure above, and skip the 30m-avg and 1d-avg cases.
@@ -201,7 +213,7 @@ We only compare them in the case of data not cached. As shown in the above secti
 # 6.1 Downsampler 30m-avg
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi4/0.11.6/cardinality/rw19/cpu.idle.jpg" alt="CPU idle">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi5/v0.20.0/TTvsInfluxdb30m-avg.jpg" alt="TT vs Influxdb 30m-avg">
 </p>
 
 When querying only 1 month of data, both TT and InfluxDB are very fast, 1.62 and 1.15 seconds, respectively. InfluxDB is even faster than TT. 
@@ -211,7 +223,7 @@ When querying 6 months of data, TT only uses 9.45 seconds while InfluxDB uses 20
 # 6.2 Downsampler 12h-avg
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi4/0.11.6/cardinality/rw19/cpu.idle.jpg" alt="CPU idle">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi5/v0.20.0/TTvsInfluxdb12h-avg.jpg" alt="TT vs Influxdb 12h-avg">
 </p>
 
 The figure above shows that TT is consistently faster than InfluxDB with 12h-avg downsampler. When querying 1 month of data, TT takes 0.12 seconds and InfluxDB 0.50 second in average. When querying 3 months of data, TT takes 0.54 second and InfluxDB 3.60 seconds in average. 
@@ -219,7 +231,7 @@ The figure above shows that TT is consistently faster than InfluxDB with 12h-avg
 # 6.3 Downsampler 1d-avg
 
 <p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi4/0.11.6/cardinality/rw19/cpu.idle.jpg" alt="CPU idle">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi5/v0.20.0/TTvsInfluxdb1d-avg.jpg" alt="TT vs Influxdb 1d-avg">
 </p>
 
 The figure above shows that TT is consistently faster than InfluxDB with 1d-avg downsampler. When querying 1 month of data, TT takes 0.07 second and InfluxDB 0.48 second in average. When querying 3 months of data, TT takes 0.06 second and InfluxDB 3.10 seconds in average. 
