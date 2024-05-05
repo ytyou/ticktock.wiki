@@ -242,7 +242,8 @@ The figure above shows that TT is consistently faster than InfluxDB with 1d-avg 
 * It takes just 0.24 second for TT to query 5 years of data which aggregates 100 time series if using `1d-avg` downsampler and 2.84 seconds if using `12h-avg` downsampler. 
 * If a query is using a downsampler less than 1 hour (e.g., 30m-avg), TT will read original data which is much slower than read rolled up data. It will take TT 9.45 seconds to read just 6 months of data of 100 time series. We would suggest to use `1h-avg` or larger downsamplers if your queries are longer than 6 months. Notice that there are 4380 hours in 6 months, which is already larger than the horizontal resolution 3840 in a 4K resolution monitor (=3840 * 2160).
 * TT also performs much better if data are already in cache (i.e., a query is repeated). For example, It will bring down response time of querying 5 years of data from 2.84 seconds to 0.53 seconds with `12h-avg`. It demonstrates that the majority of query response time is in disk IO. 
-* We compared TT with InfluxDB in RaspberryPI5. TT v0.20.0 is much faster than InfluxDB v2. When data is not cached,  
+* We compared TT with InfluxDB in RaspberryPI5. TT v0.20.0 is much faster than InfluxDB v2. When data are not cached,  
   * with `30m-avg`, TT is 2 times faster than InfluxDB (9.45 vs 20.59 seconds to query 6 months of data, respectively). 
   * with `12h-avg`, TT is 12 times faster than InfluxDB (0.29 vs 3.60 seconds to query 6 months of data, respectively). 
   * with `1d-avg`, TT is 51 times faster than InfluxDB (0.06 vs 3.10 seconds to query 6 months of data, respectively).
+* The gap between TT and InfluxDB will be wider when data are already in cache.
