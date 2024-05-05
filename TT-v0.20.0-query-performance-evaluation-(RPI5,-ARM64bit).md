@@ -38,11 +38,11 @@ Recently TickTock(TT) v0.20.0 was released on 4/21/2024. TT v0.20.0 dramatically
 2. Raw data is rolled up to hourly and daily data points;
 3. Memory usage is optimized.
 
-In this wiki, we want to show you how TT v0.20.0 performs in reads, especially large queries. We also compare it with InfluxDB v2.
+In this wiki, we want to show you how TT v0.20.0 performs in reads, especially large queries, on RPI5. We will also compare it with InfluxDB v2.
 
 # 2. IoTDB-benchmark Introduction
 
-We select [IoTDB-benchmark](https://github.com/ytyou/iotdb-benchmark) for performance evaluation. Basically IoTDB-benchmark simulates multiple groups (identified as metrics/measurements) of devices (as tags/fields), each of which has a list of sensors (as tags/fields). 
+We selected [IoTDB-benchmark](https://github.com/ytyou/iotdb-benchmark) for performance evaluation. Basically IoTDB-benchmark simulates multiple groups (identified as metrics/measurements) of devices (as tags/fields), each of which has a list of sensors (as tags/fields). 
 
 Please refer to [README](https://github.com/ytyou/iotdb-benchmark#readme) and [the introduction in the previous wiki](https://github.com/ytyou/ticktock/wiki/Performance-Evaluation-of-TickTock-on-RaspberryPI-(ARM-32bit)#2-iotdb-benchmark-introduction) for details. 
 
