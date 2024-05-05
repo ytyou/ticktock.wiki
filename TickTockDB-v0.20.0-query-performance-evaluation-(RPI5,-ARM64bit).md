@@ -93,7 +93,7 @@ For comparison purpose, we pick InfluxDB since it is the most popular TSDB, and 
 * For InfluxDB, we only backfilled 6 months of data simply because it took too long (6 days to backfill 6 months of data) due to low throughput of InfluxDB. We also have to reduce the devices from 10K to 1k. We think InfluxDB must perform better with smaller cardinality since it uses much less disks. Nevertheless, TT still beats InfluxDB in this case.  
 * We measure how much time it takes to query 1 metric, which has 100 sensors (i.e.,time series) =10 devices * 10 sensors/device, in different settings, e.g., different downsamplings (30m-avg, 12h-avg, 1d-avg) and different time range (e.g., 1 month to 5 years).
 
-# 4. TickTockDB v0.20.0 Query performance
+# 4. TickTockDB v0.20.0 query performance
 
 In general, if we repeat a query several times, the first run will be slower than the later runs. The reason is because data need to be loaded from disks to caches of OS and/or TSDB. So we present you two different scenarios, data not cached (i.e., the first run) and data already cached (i.e., the later runs). 
 
