@@ -1,34 +1,28 @@
 Table of Contents
 
-[1. Introduction]()
+[1. Introduction](https://github.com/ytyou/ticktock/wiki/TT-v0.20.0-query-performance-evaluation-(RPI5,-ARM64bit)#1-introduction)
 
-[2. IoTDB-benchmark Introduction]()
+[2. IoTDB-benchmark Introduction](https://github.com/ytyou/ticktock/wiki/TT-v0.20.0-query-performance-evaluation-(RPI5,-ARM64bit)#2-iotdb-benchmark-introduction)
 
-[3. Experiment Settings]()
+[3. Experiment Settings](https://github.com/ytyou/ticktock/wiki/TT-v0.20.0-query-performance-evaluation-(RPI5,-ARM64bit)#3-experiment-settings)
 
-[4. TT v0.20.0 Query performance]()
+[4. TT v0.20.0 Query performance](https://github.com/ytyou/ticktock/wiki/TT-v0.20.0-query-performance-evaluation-(RPI5,-ARM64bit)#4-tt-v0200-query-performance)
 
->[4.1 Data not cached]()
+>[4.1 Data not cached](https://github.com/ytyou/ticktock/wiki/TT-v0.20.0-query-performance-evaluation-(RPI5,-ARM64bit)#41-data-not-cached)
 
->[4.2 Data already cached]()
+>[4.2 Data already cached](https://github.com/ytyou/ticktock/wiki/TT-v0.20.0-query-performance-evaluation-(RPI5,-ARM64bit)#42-data-already-cached)
 
->[4.3 Comparison of data not cached and already cached]()
+>[4.3 Comparison of data not cached and already cached](https://github.com/ytyou/ticktock/wiki/TT-v0.20.0-query-performance-evaluation-(RPI5,-ARM64bit)#43-comparison-of-data-not-cached-and-already-cached)
 
-[5. InfluxDB v2 Query performance]()
+[5. InfluxDB v2 Query performance](https://github.com/ytyou/ticktock/wiki/TT-v0.20.0-query-performance-evaluation-(RPI5,-ARM64bit)#5-influxdb-v2-query-performance)
 
->[5.1 Data not cached]()
+>[5.1 Data not cached](https://github.com/ytyou/ticktock/wiki/TT-v0.20.0-query-performance-evaluation-(RPI5,-ARM64bit)#51-data-not-cached)
 
->[5.2 Comparison of data not cached and already cached]()
+>[5.2 Comparison of data not cached and already cached](https://github.com/ytyou/ticktock/wiki/TT-v0.20.0-query-performance-evaluation-(RPI5,-ARM64bit)#52-comparison-of-data-not-cached-and-already-cached)
 
-[6. Comparison of TT v0.20.0 and InfluxDB v2]()
+[6. Comparison of TT v0.20.0 and InfluxDB v2](https://github.com/ytyou/ticktock/wiki/TT-v0.20.0-query-performance-evaluation-(RPI5,-ARM64bit)#6-comparison-of-tt-v0200-and-influxdb-v2)
 
->[6.1 Downsampler 30m-avg]()
-
->[6.2 Downsampler 12h-avg]()
-
->[6.3 Downsampler 1d-avg]()
-
-[7. Conclusion]()
+[7. Conclusion](https://github.com/ytyou/ticktock/wiki/TT-v0.20.0-query-performance-evaluation-(RPI5,-ARM64bit)#7-conclusion)
 
 # 1. Introduction
 
