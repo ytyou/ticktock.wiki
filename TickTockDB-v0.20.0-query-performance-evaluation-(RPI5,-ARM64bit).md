@@ -234,7 +234,7 @@ When querying 6 months of data, TickTockDB only uses 9.45 seconds while InfluxDB
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi5/v0.20.0/TTvsInfluxdb12h-avg.jpg" alt="TickTockDB vs Influxdb 12h-avg">
 </p>
 
-The figure above shows that TickTockDB is consistently faster than InfluxDB with 12h-avg downsampler. When querying 1 month of data, TickTockDB takes 0.12 seconds and InfluxDB 0.50 second in average. When querying 3 months of data, TickTockDB takes 0.54 second and InfluxDB 3.60 seconds in average. 
+The figure above shows that TickTockDB is consistently faster than InfluxDB with 12h-avg downsampler. When querying 1 month of data, TickTockDB takes 0.12 seconds and InfluxDB 0.50 second in average. When querying 6 months of data, TickTockDB takes 0.29 second and InfluxDB 3.60 seconds in average, respectively. TickTockDB is almost 12x faster than InfluxDB. 
 
 # 6.3 Downsampler 1d-avg
 
@@ -242,7 +242,7 @@ The figure above shows that TickTockDB is consistently faster than InfluxDB with
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi5/v0.20.0/TTvsInfluxdb1d-avg.jpg" alt="TickTockDB vs Influxdb 1d-avg">
 </p>
 
-The figure above shows that TickTockDB is consistently faster than InfluxDB with 1d-avg downsampler. When querying 1 month of data, TickTockDB takes 0.07 second and InfluxDB 0.48 second in average. When querying 3 months of data, TickTockDB takes 0.06 second and InfluxDB 3.10 seconds in average. 
+The figure above shows that TickTockDB is consistently faster than InfluxDB with 1d-avg downsampler. When querying 1 month of data, TickTockDB takes 0.07 second and InfluxDB 0.48 second in average. When querying 6 months of data, TickTockDB takes 0.06 second and InfluxDB 3.10 seconds in average, respectively. TickTockDB is 51x faster than InfluxDB.
 
 # 7. Conclusion
 
