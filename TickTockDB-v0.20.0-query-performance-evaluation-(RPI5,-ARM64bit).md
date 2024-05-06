@@ -97,7 +97,7 @@ For comparison purpose, we pick InfluxDB since it is the most popular TSDB, and 
 
 In general, if we repeat a query several times, the first run will be slower than the later runs. The reason is because data need to be loaded from disks to caches of OS and/or TSDB. So we present you two different scenarios, data not cached (i.e., the first run) and data already cached (i.e., the later runs). 
 
-One of example query is as:
+One of query examples is as:
 
 ```
 [yi-IdeaPad ~]$ time curl -v -s 'http://10.0.0.5:6182/api/query?start=1420070400&end=1422748800&m=avg:1d-avg:g2_73'
@@ -181,6 +181,20 @@ With 1d-avg downsampler, it is similar to 12h-avg. The data points are all less 
 # 5. InfluxDB v2 Query performance
 
 Similar to TickTockDB, we present you two scenarios of InfluxDB, data not cached and data already cached. We only backfilled 6 months of data to InfluxDB since its throughput was too low and it would take too long to backfill 5 years of data.
+
+One of query examples is:
+
+```
+curl --request POST http://localhost:8086/api/v2/query?org=test \
+--header 'Authorization: Token token' \
+--header 'Accept: application/csv' \
+--header 'Content-type: application/vnd.flux' \
+--data 'from(bucket:"test")
+        |> range(start:1420070460, stop:1427760000)
+        |> filter(fn: (r) => r["_measurement"] == "g2_4")
+        |> group(columns:["_measurement"])
+        |> aggregateWindow(every: 12h, fn: mean)'
+```
 
 ## 5.1 Data not cached
 
