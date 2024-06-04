@@ -271,7 +271,6 @@ Here's a complete list of supported configurations, with descriptions.
 | append.log.rotation.frequency | Time      | Optional | How often to rotate append logs (create new)  | `1h` (2 hour)|
 | append.log.retention.count    | Integer   | Optional | How many append logs to keep                  | `2`          |
 | http.listener.count           | Integer   | Optional | #threads to monitor incoming HTTP requests (connection & requests) | `2` |
-| http.request.format           | String    | Optional | Either `plain` or `json`                      | `plain`      |
 | http.responders.per.listener  | Integer   | Optional | #threads to process requests, per listener    | `2`          |
 | http.server.port              | Integer   | Optional | HTTP Server port number                       | `6182`       |
 | log.file                      | File Path | Optional | Where to write logs to                        | `/var/log/ticktock.log` |
@@ -307,22 +306,33 @@ Here's a complete list of supported configurations, with descriptions.
 
 You can set configuration options when running a TickTock docker, e.g., 
     
-    docker run -d --name ticktock -h ticktock -p 6182:6182 -p 6181:6181 --cpus 1 -m 8GB --memory-reservation 6GB ytyou/ticktock:latest --tsdb.timestamp.resolution millisecond --http.request.format json
+    docker run -d --name ticktock -h ticktock -p 6182:6182 -p 6181:6181 --cpus 1 -m 8GB --memory-reservation 6GB ytyou/ticktock:latest --tsdb.timestamp.resolution millisecond
 
-The command above has two additional configuration options setup. Note that they must be after "ytyou/ticktock:latest".
+The command above has one additional configuration option setup. Note that they must be after "ytyou/ticktock:latest".
 
 * --tsdb.timestamp.resolution millisecond 
-> * Timestamp of data points in PUT and GET are in the millisecond format.
-* --http.request.format json
-> * PUT requests must be in json format:
+> * Timestamp of data points in PUT are in the millisecond format. Timestamps in GET can be either millisecond (13 digits) or seconds (10 digits).
 
-Now you can write a data point like this:
+_(note: some uncommon config options are not supported as argument in command line. You have to explicitly change them in config files. You can run `<tt>/admin/config.sh` to see what configs have been changed from their default values, after TT successfully runs.)_
+
+Now you can write a data point in json format:
     
-    curl -v -XPOST 'http://localhost:6182/api/put' -d '[{"metric":"testM1","value":2.33266,"timestamp":1514779734000,"tags":{"host":"foo"}}]'
+    curl -v -XPOST 'http://localhost:6182/api/put' -d '[{"metric":"testM1","value":2.33266,"timestamp":1514779680000,"tags":{"host":"foo"}}]'
 
-instead of plain format:
+You can query the result with: 
 
-    curl -v -XPOST 'http://localhost:6182/api/put' -d 'put testM1 1633412175 123 host=foo'
+    curl -v -s 'http://127.0.0.1:6182/api/query?start=1514779680&m=avg:1m-avg:testM5'
+or
+
+    curl -v -s 'http://127.0.0.1:6182/api/query?start=1514779680000&m=avg:1m-avg:testM5'
+
+or you can write a data point in plain format:
+
+    curl -v -XPOST 'http://localhost:6182/api/put' -d 'put testM2 1633412175 123 host=foo'
+
+query with:
+
+    curl -v -s 'http://127.0.0.1:6182/api/query?start=1633412175&m=avg:1m-avg:testM2'
 
 ## 2.4 Performance Tuning
 
