@@ -10,9 +10,9 @@ Table of Contents
 
 >[2.3 Timestamps with 11 to 13 digits treated as milliseconds](https://github.com/ytyou/ticktock/wiki/Timestamp-precision-by-examples#23-timestamps-with-11-to-13-digits-treated-as-milliseconds)
 
->[2.4 Timestamps with 14 or more digits: BAD REQUEST]()
+>[2.4 Timestamps with 14 or more digits: BAD REQUEST](https://github.com/ytyou/ticktock/wiki/Timestamp-precision-by-examples#24-timestamps-with-14-or-more-digits-bad-request)
 
->[2.5 Multiple data points in a request]()
+>[2.5 Multiple data points in a request](https://github.com/ytyou/ticktock/wiki/Timestamp-precision-by-examples#25-multiple-data-points-in-a-request)
 
 [3 With tsdb.timestamp.resolution=millisecond](https://github.com/ytyou/ticktock/wiki/Timestamp-precision-by-examples#3-with-tsdbtimestampresolutionmillisecond)
 
