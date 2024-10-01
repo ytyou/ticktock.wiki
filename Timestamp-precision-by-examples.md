@@ -1,30 +1,30 @@
 Table of Contents
 
-[1 Timestamp resolution feature]()
+[1 Timestamp resolution feature](https://github.com/ytyou/ticktock/wiki/Timestamp-precision-by-examples#1-timestamp-resolution-feature)
 
-[2 With tsdb.timestamp.resolution=second]()
+[2 With tsdb.timestamp.resolution=second](https://github.com/ytyou/ticktock/wiki/Timestamp-precision-by-examples#2-with-tsdbtimestampresolutionsecond)
 
->[2.1 Start a fresh TickTock]()
+>[2.1 Start a fresh TickTock](https://github.com/ytyou/ticktock/wiki/Timestamp-precision-by-examples#21-start-a-fresh-ticktock)
 
->[2.2 Timestamps with 10 digits or less treated as seconds]()
+>[2.2 Timestamps with 10 digits or less treated as seconds](https://github.com/ytyou/ticktock/wiki/Timestamp-precision-by-examples#22-timestamps-with-10-digits-or-less-treated-as-seconds)
 
->[2.3 Timestamps with 11 to 13 digits treated as milliseconds]()
+>[2.3 Timestamps with 11 to 13 digits treated as milliseconds](https://github.com/ytyou/ticktock/wiki/Timestamp-precision-by-examples#23-timestamps-with-11-to-13-digits-treated-as-milliseconds)
 
 >[2.4 Timestamps with 14 or more digits: BAD REQUEST]()
 
 >[2.5 Multiple data points in a request]()
 
-[3 With tsdb.timestamp.resolution=millisecond]()
+[3 With tsdb.timestamp.resolution=millisecond](https://github.com/ytyou/ticktock/wiki/Timestamp-precision-by-examples#3-with-tsdbtimestampresolutionmillisecond)
 
->[3.1 Start a fresh TickTock]()
+>[3.1 Start a fresh TickTock](https://github.com/ytyou/ticktock/wiki/Timestamp-precision-by-examples#31-start-a-fresh-ticktock)
 
->[3.2 Timestamps with 10 digits or less treated as seconds]()
+>[3.2 Timestamps with 10 digits or less treated as seconds](https://github.com/ytyou/ticktock/wiki/Timestamp-precision-by-examples#32-timestamps-with-10-digits-or-less-treated-as-seconds)
 
->[3.3 Timestamps with 11 to 13 digits treated as milliseconds]()
+>[3.3 Timestamps with 11 to 13 digits treated as milliseconds](https://github.com/ytyou/ticktock/wiki/Timestamp-precision-by-examples#33-timestamps-with-11-to-13-digits-treated-as-milliseconds)
 
->[3.4 Timestamps with 14 or more digits: BAD REQUEST]()
+>[3.4 Timestamps with 14 or more digits: BAD REQUEST](https://github.com/ytyou/ticktock/wiki/Timestamp-precision-by-examples#34-timestamps-with-14-or-more-digits-bad-request)
 
->[3.5 Multiple data points in a request]()
+>[3.5 Multiple data points in a request](https://github.com/ytyou/ticktock/wiki/Timestamp-precision-by-examples#35-multiple-data-points-in-a-request)
 
 # 1 Timestamp resolution feature
 
@@ -145,7 +145,7 @@ We continued to insert 2 more data points with 12 and 13 digits timestamps. They
 [{"metric":"testM4","tags":{"host":"host1"},"aggregateTags":[],"dps":{"12345678000":11.0,"123456789000":12.0,"1234567890000":13.0}}]
 ```
 
-2.4 Timestamps with 14 or more digits: BAD REQUEST
+## 2.4 Timestamps with 14 or more digits: BAD REQUEST
 
 All requests with 14 or more digits timestamps would be rejected as BAD REQUEST (400 status code). 
 
@@ -178,7 +178,7 @@ If we issued another query, the result do not contain any data points with value
 [{"metric":"testM4","tags":{"host":"host1"},"aggregateTags":[],"dps":{"12345678000":11.0,"123456789000":12.0,"1234567890000":13.0}}][yi-IdeaPad ~]$
 ```
 
-2.5 Multiple data points in a request
+## 2.5 Multiple data points in a request
 
 Note that there is only one single data point in a request in the above write examples. If you tried to insert multiple data points in a request, and the request has some data points in bad format (e.g., with 14 digits timestamps), then TickTock will try its best effort to insert all data points in good format, and still return a 400 status code. We say BEST EFFORT because sometimes a previous badly formatted data point might confuse TickTock in interpreting the rest of the request.
 
@@ -213,7 +213,7 @@ For example, the above write request tried to insert 4 data points (with 9, 10, 
 [yi-IdeaPad ~]$
 ```
 
-# 3 With tsdb.timestamp.resolution=millisecond]
+# 3 With tsdb.timestamp.resolution=millisecond
 
 ## 3.1 Start a fresh TickTock
 
