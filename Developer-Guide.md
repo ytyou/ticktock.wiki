@@ -84,9 +84,9 @@ Your log file will output DEBUG level logs without restarting TickTock.
 
 # 2. Setup Your Own Environment
 
-Currently we support CentOS and Ubuntu (or Debian-based OS) only.
+Currently we support CentOS (or Redhat-based OS) and Ubuntu (or Debian-based OS) only.
 
-## 2.1 Setup CentOS
+## 2.1 Setup on CentOS (or Redhat-based OS)
 
 First, install necessary tools and libraries,
 
@@ -97,7 +97,7 @@ Then, under the root directory of the TickTock repo, run
 
     make -f Makefile.centos clean all
 
-## 2.2. Setup Ubuntu (or Debian-based OS)
+## 2.2. Setup on Ubuntu (or Debian-based OS)
 
 First, install necessary tools and libraries,
 
