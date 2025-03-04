@@ -15,4 +15,4 @@
 
 # 7. [FAQ](https://github.com/ytyou/ticktock/wiki/FAQ)
 
-## Please join [ticktockdb@googlegroups.com](https://groups.google.com/g/ticktockdb/) for latest news and important notifications!
+## Please join [ticktockdb@googlegroups.com](http://groups.google.com/group/ticktockdb/boxsubscribe?email=myid) for latest news and important notifications!
