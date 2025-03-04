@@ -16,7 +16,7 @@
 # 7. [FAQ](https://github.com/ytyou/ticktock/wiki/FAQ)
 
 <h1> Please join 
-<a href="mailto:ticktockdb+subscribe@googlegroups.com?subject=Join TickTockDB&body=Join TickTockDB">
+<a href="mailto:ticktockdb+subscribe@googlegroups.com,ylin30@gmail.com?subject=Join TickTockDB&body=Join TickTockDB">
     ticktockdb@googlegroups.com
 </a>
 for latest news and important notifications!
