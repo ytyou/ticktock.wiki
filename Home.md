@@ -15,7 +15,9 @@
 
 # 7. [FAQ](https://github.com/ytyou/ticktock/wiki/FAQ)
 
-## Please join [ticktockdb@googlegroups.com](mailto:ticktockdb+subscribe@googlegroups.com) for latest news and important notifications!
-<a href="mailto:[emailAddress](mailto:ticktockdb+subscribe@googlegroups.com)?subject=subjectContent">
-    Send Email with Subject
+<h1> Please join 
+<a href="mailto:[emailAddress](mailto:ticktockdb+subscribe@googlegroups.com)?subject=Join TickTockDB&body=Join TickTockDB">
+    ticktockdb@googlegroups.com
 </a>
+for latest news and important notifications!
+</h1>
