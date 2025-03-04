@@ -14,3 +14,5 @@
 # 6. [Performance Benchmarks](https://github.com/ytyou/ticktock/wiki/Performance-Benchmarks)
 
 # 7. [FAQ](https://github.com/ytyou/ticktock/wiki/FAQ)
+
+## Please join [ticktockdb@googlegroups.com](https://groups.google.com/g/ticktockdb/)for latest news and important notifications!
