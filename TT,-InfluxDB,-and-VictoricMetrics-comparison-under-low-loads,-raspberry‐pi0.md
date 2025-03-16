@@ -1,24 +1,20 @@
 Table of Contents
 
-[1. Introduction](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#1-introduction)
+[1. Introduction](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#1-introduction)
 
-[2. IoTDB-benchmark Introduction](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#2-iotdb-benchmark-introduction)
+[2. Experiment Settings](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#2-experiment-settings)
 
-[3. Experiment Settings](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#3-experiment-settings)
+[3. Resource consumption comparison](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#3-resource-consumption-comparison)
 
-[4. Max cardinality: Resource consumption comparison](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#4-max-cardinality-resource-consumption-comparison)
+>[3.1 100 time series](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#31-100-time-series-10-devices--10-sensordevice)
 
->[4.1 CPU](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#41-cpu)
+>[3.2 1000 time series](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#32-1000-time-series-100-devices--10-sensordevice)
 
->[4.2 IO Util](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#42-io-util)
+>[3.3 10,000 time series](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#33-10000-time-series-1000-devices--10-sensordevice)
 
->[4.3 Write bytes rate](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#43-write-bytes-rate)
+>[4. Response time comparison](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#4-response-time-comparison)
 
->[4.4 Read bytes rate](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#44-read-bytes-rate)
-
->[4.5 Memory](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#45-memory)
-
-[5. Conclusion](https://github.com/ytyou/ticktock/wiki/TickTockDB-v.s.-InfluxDB,-max-cardinality-comparison-in-PI-0-w-(ARMv6,-32bit-OS)-2#5-conclusion)
+[5. Conclusion](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#5-conclusion)
 
 # 1. Introduction
 
@@ -195,18 +191,21 @@ TT's write rate was below 20 kB\/s for most of the times, but with a spike up to
 
 Note that we applied three workloads (100, 1000, and 10000 time series) to all three TSDBs. The following two figures show read and write average response times per operation, respectively. A write operation will insert 10 data points. A read operation will read up to last 2500 seconds of data. Note that each data point in the figures has mean, low, and high values. We ran at least 3 times (36 hours=3*12 hours) for each data point to gather these information. Also note the figures use logarithmic scale in Y axis since the difference between TT and others are too big. 
 
-<p align="center">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi0/0.20.7/lowloads/http_line_r_avg.jpg" alt="read average response time">
-<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi0/0.20.7/lowloads/http_line_w_avg.jpg" alt="write average response time">
-</p>
-
 Both figures show that TT is significantly faster than VictoriaMetrics which is faster than InfluxDB. 
 
 At a very low cardinality (i.e., number of time series), 10, the read average response times of TT, VictoriaMetrics, and InfluxDB are 33.94, 60.46, and 128.36 milliseconds, respectively. At 1000 cardinality, InfluxDB and TT remain flat as 126.41 and 37.44 ms, respectively. VictoriaMetrics's response time is increased to 98.84ms. We kept increasing cardinality to 10000. InfluxDB saturated the PI-0-w so we didn't record a number. VictoriaMetrics took 473.75 ms in average. TT ran even faster, only 12.5 ms, than reading 1000 cardinality. We think it might be because data are kept in OS cache longer with more frequent access to data at higher read loads. 
 
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi0/0.20.7/lowloads/http_line_r_avg.jpg" alt="read average response time">
+</p>
+
 Similarly TT is fastest in terms of average write response time, and InfluxDB is slowest. Note that even with 10 cardinality, InfluxDB took 136.12 ms per operation, while VictoriaMetrics 52.36 and TT only 13.73 ms. TT is almost 10 times faster than InfluxDB and 4.5 times faster than VictoriaMetrics. 
 
 InfluxDB couldn't handle 10000 cardinality at all. VictoriaMetrics's write response time bumped up significantly at 10000 cardinality. Actually hardware resource usage (cpu etc) of VictoriaMetric at the workload was very high already. We will show you resource consumption figures later. 
+
+<p>
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi0/0.20.7/lowloads/http_line_w_avg.jpg" alt="write average response time">
+</p>
 
 
 # 5. Conclusion
