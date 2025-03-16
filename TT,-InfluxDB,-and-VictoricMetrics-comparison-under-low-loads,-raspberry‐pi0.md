@@ -28,7 +28,7 @@ Table of Contents
 
 We have evaluated max cardinalities (i.e., time series number) and throughputs of TT in various settings (see [wiki](https://github.com/ytyou/ticktock/wiki/)). In this experiment, we want to see how TT performs under low loads. After all, we won't collect too many metrics in daily scenarios. We want to see how much hardware resources needed by TSDBs to handle daily scenarios. 
 
-We will compare usages of CPU, Memory, and IO by InfluxDB, VictoriaMetrics, and TT under 100, 1000, 10000 time series. We will also show read and write response times, and disk spaces used by different TSDBs.
+We will compare CPU, Memory, and IO usage of InfluxDB, VictoriaMetrics, and TT under 100, 1000, 10000 time series. We will also show read and write response times, and disk spaces used by different TSDBs.
 
 # 2. Experiment settings
 
