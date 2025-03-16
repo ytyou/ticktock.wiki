@@ -20,7 +20,9 @@ Table of Contents
 
 [4. Response time comparison](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#4-response-time-comparison)
 
-[5. Conclusion](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#5-conclusion)
+[5. Data compression comparison]()
+
+[6. Conclusion](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#5-conclusion)
 
 # 1. Introduction
 
@@ -213,8 +215,17 @@ InfluxDB couldn't handle 10000 cardinality at all. VictoriaMetrics's write respo
 <img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi0/0.20.7/lowloads/http_line_w_avg.jpg" alt="write average response time">
 </p>
 
+# 5. Data compression comparison
 
-# 5. Conclusion
+We also compare how well data are compressed in different TSDBs. We used the average size of data points at the load of 10,000 time series for TT and VictoriaMetrics, and at the load of 1000 time series for InfluxDB (since it could handle 10,000 time series). We averaged all data in all tests (note that we ran at least 3 times for each test load).  
+
+InfluxDB has the largest byte per data point (6.4) while VictoriaMetrics has the least (0.4 byte per data point). TT is in the middle (1.6 byte per data point). Note that TT generates rollup data for faster queries from its original data. If we exclude rollup data, the size is reduced to 0.5, closed to VictoriaMetrics. Currently rollup data of TT is not compressed at all so their size is huge. We are currently working on compressing rollup data of TT.
+
+<p align="center">
+<img src="https://github.com/ylin30/ticktock-wiki/blob/master/perf/iotdb/pi0/0.20.7/lowloads/bytePerDP.jpg" alt="byte per data point">
+</p>
+
+# 6. Conclusion
 
 * We compared TickTockDB with InfluxDB and VictoriaMetrics in PI-zero-wireless (ARMv6, 32bit OS) under low loads (100, 1000, 10000 time series). 
 * At the load of 100 time series, all three TSDBs behaved well. There were lots of rooms in cpu, memory, and IO. 
