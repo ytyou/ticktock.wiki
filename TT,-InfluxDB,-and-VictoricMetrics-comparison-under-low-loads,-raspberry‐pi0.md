@@ -8,11 +8,17 @@ Table of Contents
 
 >[3.1 100 time series](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#31-100-time-series-10-devices--10-sensordevice)
 
+>>[3.1.1 CPU](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#311-cpu)
+
+>>[3.1.2 Memory](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#312-memory)
+
+>>[3.1.3 IO](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#313-io)
+
 >[3.2 1000 time series](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#32-1000-time-series-100-devices--10-sensordevice)
 
 >[3.3 10,000 time series](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#33-10000-time-series-1000-devices--10-sensordevice)
 
->[4. Response time comparison](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#4-response-time-comparison)
+[4. Response time comparison](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#4-response-time-comparison)
 
 [5. Conclusion](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#5-conclusion)
 
