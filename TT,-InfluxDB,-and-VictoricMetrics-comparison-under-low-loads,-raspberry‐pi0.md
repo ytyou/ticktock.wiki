@@ -20,7 +20,7 @@ Table of Contents
 
 [4. Response time comparison](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#4-response-time-comparison)
 
-[5. Data compression comparison]()
+[5. Data compression comparison](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#5-data-compression-comparison)
 
 [6. Conclusion](https://github.com/ytyou/ticktock/wiki/TT,-InfluxDB,-and-VictoricMetrics-comparison-under-low-loads,-raspberry%E2%80%90pi0#5-conclusion)
 
@@ -232,4 +232,5 @@ InfluxDB has the largest byte per data point (6.4) while VictoriaMetrics has the
 * At the load of 1000 time series, you can see the obvious difference between the three TSDBs. TT used 10\% of cpu while InfluxDB used 30 and VictoriaMetrics 20\%, respectively. TT only used 1/10 of memory and IO usages of the other two.
 * At the load of 10,000 time series, InfluxDB was saturated in terms of CPU and disk utilization. VictoriaMetrics ran short of CPU, 50\% of usage. It's memory and IO were still low. TT handled 10,000 without any pressure on hardware resource. 
 * TT's write and read are significantly faster than those of InfluxDB and VictoriaMetrics. InfluxDB is the slowest while VictoriaMetrics was in the middle. The gap is even bigger when the number of time series was increased to 10,000. 
+* VictoriaMetrics compresses data better than InfluxDB and TT. TT is closed to VictoriaMetrics if excluding rollup data. InfluxDB has the worst compression rate.
  
