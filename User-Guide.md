@@ -503,11 +503,19 @@ E.g.,
 
     mem,host=yi-IdeaPad active=6915649536i,low_total=0i,slab=851771392i,vmalloc_chunk=0i,available=18955440128i,free=3993980928i,used=1474494464i,available_percent=91.03309480336719,cached=14902673408i,high_total=0i,huge_pages_total=0i,sreclaimable=638746624i,swap_cached=1097728i,dirty=40960i,huge_page_size=2097152i,vmalloc_used=72032256i,inactive=8697843712i,mapped=299307008i,shared=8257536i,vmalloc_total=35184372087808i,write_back=0i,committed_as=5844856832i,swap_total=2147479552i,write_back_tmp=0i,total=20822581248i,used_percent=7.081228049676236,buffered=451432448i,commit_limit=12558770176i,high_free=0i,huge_pages_free=0i,page_tables=19402752i,swap_free=2126630912i,low_free=0i,sunreclaim=213024768i 1678404420000000000
 
-## 3.3 Doing it Yourself
+## 3.3 From MQTT Broker
+
+Add the following entry in the configuration file:
+
+    mqtt.settings = [{"broker":"hostname", "port":1883, "topics":[{"name":"topic1","format":""}]}]
+
+This will instruct TickTockDB to pull data from "hostname:1883", where a MQTT broker should be running already, into itself. The data will be pulled from "topic1", and its format should be one of the following: "line" (InfluxDB line), "json" (OpenTSDB Json), or "plain" (OpenTSDB Telnet). Multiple brokers and or multiple topics are supported.
+
+## 3.4 Doing it Yourself
 
 Please refer to [Usage Examples](https://github.com/ytyou/ticktock/wiki/Usage-Examples).
 
-### 3.3.0 using InfluxDB line protocol for writes
+### 3.4.0 using InfluxDB line protocol for writes
 
 TickTockDB supports [InfluxDB line protocol](https://docs.influxdata.com/influxdb/v1.8/write_protocols/line_protocol_reference/) since v0.11-beta. The syntax is:
 
@@ -549,7 +557,7 @@ ylin30@raspberrypi:~/ticktock.0.11.1/admin $ ./query3.sh
 ylin30@raspberrypi:~/ticktock.0.11.1/admin $
 ```
 
-### 3.3.1 by default, data point in Opentdb plain format 
+### 3.4.1 by default, data point in Opentdb plain format 
 
 If you are interested in send data to TickTockDB yourself, the TCP Server inside TickTockDB accepts
 data in the following format by default (default configuration option: `--http.request.format=plain`):
@@ -585,7 +593,7 @@ Metric names, tag names, and tag values all has to be ASCII encoded. TickTockDB 
 > * There may be more than 1 data file for a day if there are more data points than a data file size. They will be postfixed as ".1", ".2", etc. The data file size is determined by `tsdb.page.count` (each page 4kB) in conf/tt.conf. There will be only meta file for a day no matter how may data files in a day.
 > * You can specify the granularity you want to start a new meta file as `tsdb.rotation.frequency` (default: 1d). 
 
-### 3.3.2 data point in json format
+### 3.4.2 data point in json format
 
 If you want to use json format in PUT requests as Opentsdb APIs, you can run TickTock with configuration `--http.request.format=json`. Please refer to [section 2.3](https://github.com/ytyou/ticktock/wiki/User-Guide#23-set-configuration-options-in-ticktock-docker) above.
 
