@@ -93,7 +93,7 @@ First, install necessary tools and libraries,
     yum install zlib-devel
     yum groupinstall "Development Tools"
     yum install epel-release
-    yum install mosquitto mosquitto-devel
+    yum install mosquitto-devel
 
 Then, under the root directory of the TickTock repo, run
 
