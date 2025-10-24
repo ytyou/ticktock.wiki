@@ -51,6 +51,8 @@ Table of Contents
 
 >>[3.4.0 Using InfluxDB Line Protocol for Writes](https://github.com/ytyou/ticktock/wiki/User-Guide#340-using-influxdb-line-protocol-for-writes)
 
+>>[3.4.1 By Default Data Point in OpenTSDB Plain Format](https://github.com/ytyou/ticktock/wiki/User-Guide#341-by-default-data-point-in-opentdb-plain-format)
+
 [4 Querying from TickTock](https://github.com/ytyou/ticktock/wiki/User-Guide#4-querying-data-from-ticktock)
 
 >[4.1 Querying TickTock on command line](https://github.com/ytyou/ticktock/wiki/User-Guide#41-querying-ticktock-on-command-line)
