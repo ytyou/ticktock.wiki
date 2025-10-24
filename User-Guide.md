@@ -534,7 +534,7 @@ To inject data into MQTT broker, configure Telegraf's MQTT outputs:
       servers = ["hostname:1883"]
       topic = 'telegraf/topic1'
 
-This will instruct [Telegraf](https://www.influxdata.com/time-series-platform/telegraf/) to inject data into the MQTT broker running at "hostname:1883", and topic "telegraf/topic". The data format in this case should be "line".
+This will instruct [Telegraf](https://www.influxdata.com/time-series-platform/telegraf/) to inject data into the MQTT broker running at "hostname:1883", and topic "telegraf/topic1". The data format in this case should be "line".
 
 ## 3.4 Doing it Yourself
 
