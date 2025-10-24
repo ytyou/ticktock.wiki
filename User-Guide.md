@@ -43,8 +43,11 @@ Table of Contents
 
 >>> [3.2.2.4 Query examples](https://github.com/ytyou/ticktock/wiki/User-Guide#3224-query-examples-note-the-_field-keyword)
 
+>[3.3 From MQTT Broker](https://github.com/ytyou/ticktock/wiki/User-Guide#33-from-mqtt-broker)
 
->[3.3 Doing it yourself](https://github.com/ytyou/ticktock/wiki/User-Guide#33-doing-it-yourself)
+>>[3.3.1 Running MQTT Broker](https://github.com/ytyou/ticktock/wiki/User-Guide#331-running-mqtt-broker)
+
+>[3.4 Doing it yourself](https://github.com/ytyou/ticktock/wiki/User-Guide#34-doing-it-yourself)
 
 [4 Querying from TickTock](https://github.com/ytyou/ticktock/wiki/User-Guide#4-querying-data-from-ticktock)
 
