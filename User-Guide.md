@@ -507,9 +507,17 @@ E.g.,
 
 Add the following entry in the configuration file:
 
-    mqtt.settings = [{"broker":"hostname", "port":1883, "topics":[{"name":"topic1","format":""}]}]
+    mqtt.settings = [{"broker":"hostname", "port":1883, "topics":[{"name":"topic1","format":"line"}]}]
 
-This will instruct TickTockDB to pull data from "hostname:1883", where a MQTT broker should be running already, into itself. The data will be pulled from "topic1", and its format should be one of the following: "line" (InfluxDB line), "json" (OpenTSDB Json), or "plain" (OpenTSDB Telnet). Multiple brokers and or multiple topics are supported.
+This will instruct TickTockDB to pull data from "hostname:1883", where a MQTT broker should be running already, into itself. The data will be pulled from "topic1", and its format should be one of the following: "line" (InfluxDB line), "json" (OpenTSDB Json), or "plain" (OpenTSDB Telnet). Multiple brokers and/or multiple topics are supported.
+
+### 3.3.1 Running MQTT Broker
+
+If you are current not yet have a MQTT broker running, the quickest way to start one is to run a MQTT broker inside a docker container:
+
+    $ docker run -it -p 1883:1883 eclipse-mosquitto
+
+For details, please see [Eclipse-Mosquitto](https://hub.docker.com/_/eclipse-mosquitto).
 
 ## 3.4 Doing it Yourself
 
