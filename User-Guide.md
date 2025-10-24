@@ -528,6 +528,14 @@ If you are current not yet have a MQTT broker running, the quickest way to start
 
 For details, please see [Eclipse-Mosquitto](https://hub.docker.com/_/eclipse-mosquitto).
 
+To inject data into MQTT broker, configure Telegraf's MQTT outputs:
+
+    [[outputs.mqtt]]
+      servers = ["hostname:1883"]
+      topic = 'telegraf/topic1'
+
+This will instruct [Telegraf](https://www.influxdata.com/time-series-platform/telegraf/) to inject data into the MQTT broker running at "hostname:1883", and topic "telegraf/topic". The data format in this case should be "line".
+
 ## 3.4 Doing it Yourself
 
 Please refer to [Usage Examples](https://github.com/ytyou/ticktock/wiki/Usage-Examples).
