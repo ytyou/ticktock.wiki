@@ -49,7 +49,7 @@ Table of Contents
 
 >[3.4 Doing it yourself](https://github.com/ytyou/ticktock/wiki/User-Guide#34-doing-it-yourself)
 
->>[3.4.1 Using InfluxDB Line Protocol for Writes](https://github.com/ytyou/ticktock/wiki/User-Guide#340-using-influxdb-line-protocol-for-writes)
+>>[3.4.0 Using InfluxDB Line Protocol for Writes](https://github.com/ytyou/ticktock/wiki/User-Guide#340-using-influxdb-line-protocol-for-writes)
 
 [4 Querying from TickTock](https://github.com/ytyou/ticktock/wiki/User-Guide#4-querying-data-from-ticktock)
 
