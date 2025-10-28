@@ -92,12 +92,16 @@ First, install necessary tools and libraries,
 
     yum install zlib-devel
     yum groupinstall "Development Tools"
-    yum install epel-release
-    yum install mosquitto-devel
+    yum install epel-release    (if you need MQTT support)
+    yum install mosquitto-devel (if you need MQTT support)
 
 Then, under the root directory of the TickTock repo, run
 
     make -f Makefile.centos clean all
+
+Or, if you want to build TickTockDB with MQTT support, run
+
+    make -f Makefile.centos clean all EXTRA="-DENABLE_MQTT"
 
 ## 2.2. Setup on Ubuntu (or Debian-based OS)
 
@@ -105,8 +109,12 @@ First, install necessary tools and libraries,
 
     apt install zlib1g-dev
     apt install build-essential
-    apt install libmosquitto-dev
+    apt install libmosquitto-dev (if you need MQTT support)
 
 Then, under the root directory of the TickTock repo, run
 
     make -f Makefile.ubuntu clean all
+
+Or, if you want to build TickTockDB with MQTT support, run
+
+    make -f Makefile.ubuntu clean all EXTRA="-DENABLE_MQTT"
