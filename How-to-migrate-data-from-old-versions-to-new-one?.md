@@ -49,6 +49,7 @@ ylin30@rpi4:~/ticktock $ ls ./data
 2022  ticktock.meta
 ylin30@rpi4:~/ticktock $ mv ./data /tmp/data.0.12.2
 ```
+> **NOTE**: If you see any `.back` directories, delete them before proceed.
 
 2. [Download](https://github.com/ylin30/ticktock-wiki/tree/master/binaries/inspect) or build the v0.12.2 inspect binary and keep it as `<inspect binary>, e.g., /home/ylin30/inspect.0.12.2.arm.64bit`.
 
