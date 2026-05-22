@@ -30,6 +30,8 @@ Table of Contents
 
 >[2.9 Write and read several data points in InfluxDB line protocol](https://github.com/ytyou/ticktock/wiki/Usage-Examples#29-write-and-read-several-data-points-in-influxdb-line-protocol)
 
+>[2.10 Write and read in UDP]()
+
 [3 Python examples](https://github.com/ytyou/ticktock/wiki/Usage-Examples#3-python-examples)
 >[3.1 Write with TCP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#31-write-with-tcp)
 
@@ -281,6 +283,19 @@ ylin30@raspberrypi:~/ticktock.0.11.1/admin $ ./query3.sh
 [{"metric":"test.measurement","tags":{"_field":"field2","host":"host1","sensor":"sensor1"},"aggregateTags":[],"dps":{"1677959400":2.0}}]
 [{"metric":"test.measurement2","tags":{"_field":"field4","host":"host1","sensor":"sensor2"},"aggregateTags":[],"dps":{"1677959400":4.0}}]
 ylin30@raspberrypi:~/ticktock.0.11.1/admin $
+```
+
+### 2.10 Write and Read in UDP
+
+Note that as of 5/22/2026, TT has a bug in UDP. You have to drop 'put' in writes. Please see the following example.
+
+```
+[Yi-MBP ~]$ echo "test2.metric $(date +%s) 199 host=test" | nc -u localhost 6181
+^C
+[Yi-MBP ~]$
+[Yi-MBP ~]$ curl -s 'http://localhost:6182/api/query?start=1633412275&m=avg:test2.metric'
+[{"metric":"test2.metric","tags":{"host":"test"},"aggregateTags":[],"dps":{"1779492523":199.0}}]
+[Yi-MBP ~]$
 ```
 
 # 3 Python Examples
