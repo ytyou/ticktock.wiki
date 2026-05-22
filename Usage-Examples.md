@@ -287,7 +287,7 @@ ylin30@raspberrypi:~/ticktock.0.11.1/admin $
 
 ### 2.10 Write and Read in UDP
 
-** Note that as of 5/22/2026, TT v 1.0.2 has a bug in UDP. You have to drop 'put' in writes. Please see the following example.**
+** Note that as of 5/22/2026, TT v1.1.1 and before have a bug in UDP. You have to drop 'put' in writes. Please see the following example.**
 
 ```
 [Yi-MBP ~]$ echo "test2.metric $(date +%s) 199 host=test" | nc -u localhost 6181
@@ -342,7 +342,7 @@ This example writes two data points in plain format with TCP request. The code i
 
 ## 3.2 WRITE with UDP
 
-** Note that as of 5/22/2026, TT v 1.0.2 has a bug in UDP. You have to drop 'put' in writes. Please see [2.10](https://github.com/ytyou/ticktock/wiki/Usage-Examples#210-write-and-read-in-udp) for an example. **
+**Note that as of 5/22/2026, TT v1.1.1 and before have a bug in UDP. You have to drop 'put' in writes. Please see [2.10](https://github.com/ytyou/ticktock/wiki/Usage-Examples#210-write-and-read-in-udp) for an example.**
 
 This example writes two data points in plain format with UDP request. The code is checked in source code dir as `ticktock/api-examples/python/udp_plain_writer.py`. **Note that you need to enable UDP write in TickTock config, `udp.server.enabled = true`**
 
