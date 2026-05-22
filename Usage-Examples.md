@@ -30,7 +30,7 @@ Table of Contents
 
 >[2.9 Write and read several data points in InfluxDB line protocol](https://github.com/ytyou/ticktock/wiki/Usage-Examples#29-write-and-read-several-data-points-in-influxdb-line-protocol)
 
->[2.10 Write and read in UDP]()
+>[2.10 Write and read in UDP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#210-write-and-read-in-udp)
 
 [3 Python examples](https://github.com/ytyou/ticktock/wiki/Usage-Examples#3-python-examples)
 >[3.1 Write with TCP](https://github.com/ytyou/ticktock/wiki/Usage-Examples#31-write-with-tcp)
@@ -287,7 +287,7 @@ ylin30@raspberrypi:~/ticktock.0.11.1/admin $
 
 ### 2.10 Write and Read in UDP
 
-Note that as of 5/22/2026, TT has a bug in UDP. You have to drop 'put' in writes. Please see the following example.
+** Note that as of 5/22/2026, TT v 1.0.2 has a bug in UDP. You have to drop 'put' in writes. Please see the following example.**
 
 ```
 [Yi-MBP ~]$ echo "test2.metric $(date +%s) 199 host=test" | nc -u localhost 6181
@@ -341,6 +341,8 @@ This example writes two data points in plain format with TCP request. The code i
 
 
 ## 3.2 WRITE with UDP
+
+** Note that as of 5/22/2026, TT v 1.0.2 has a bug in UDP. You have to drop 'put' in writes. Please see [2.10](https://github.com/ytyou/ticktock/wiki/Usage-Examples#210-write-and-read-in-udp) for an example. **
 
 This example writes two data points in plain format with UDP request. The code is checked in source code dir as `ticktock/api-examples/python/udp_plain_writer.py`. **Note that you need to enable UDP write in TickTock config, `udp.server.enabled = true`**
 
